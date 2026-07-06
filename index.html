@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide di Viaggio — Alsazia &amp; Foresta Nera / Normandia &amp; Bretagna / Camargue</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   GLOBAL RESET + TAB SWITCHER
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; font-size: 17px; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #fefaf6;
+  color: #2c1810;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #2563eb; outline-offset: 2px; border-radius: 4px;
+}
+
+/* ── Tab Switcher ── */
+.tab-bar {
+  position: sticky; top: 0; z-index: 10000;
+  background: #1e293b;
+  display: flex; justify-content: center; gap: 0;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+}
+.tab-bar button {
+  flex: 1; max-width: 360px;
+  padding: 14px 24px;
+  font-size: 0.85rem; font-weight: 700; font-family: 'Inter', sans-serif;
+  letter-spacing: 0.02em;
+  border: none; cursor: pointer;
+  color: #94a3b8;
+  background: transparent;
+  border-bottom: 3px solid transparent;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+.tab-bar button:hover { color: #e2e8f0; background: rgba(255,255,255,0.04); }
+.tab-bar button.active {
+  color: #fff;
+  border-bottom-color: #f59e0b;
+  background: rgba(255,255,255,0.06);
+}
+.tab-bar .tab-icon { margin-right: 6px; font-size: 1rem; }
+
+.trip-container { display: none; }
+.trip-container.active { display: block; }
+
+/* ── Back to Top (shared) ── */
+.back-top {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; border: 1px solid #e8ddd0;
+  box-shadow: 0 2px 16px rgba(44,24,16,0.1); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; opacity: 0; transform: translateY(20px);
+  transition: all 0.3s; pointer-events: none;
+}
+.back-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+/* ═══════════════════════════════════════════
+   TRIP 1: ALSAZIA & FORESTA NERA
+   ═══════════════════════════════════════════ */
+#alsace-trip {
+  --bg: #fefaf6;
+  --surface: #ffffff;
+  --text: #2c1810;
+  --text-muted: #6b5b4e;
+  --text-light: #8c7b6e;
+  --alsace: #8b2252;
+  --alsace-light: #f8e8ef;
+  --forest: #2d5a27;
+  --forest-light: #e8f5e6;
+  --gold: #c9a96e;
+  --gold-light: #fdf6eb;
+  --warning-bg: #fff8e1;
+  --warning-border: #f9a825;
+  --danger: #c0392b;
+  --danger-light: #fdedec;
+  --border: #e8ddd0;
+  --shadow: 0 2px 16px rgba(44,24,16,0.06);
+  --shadow-lg: 0 8px 40px rgba(44,24,16,0.10);
+  --radius: 16px;
+  --radius-sm: 10px;
+  background: var(--bg);
+}
+
+#alsace-trip nav {
+  position: sticky; top: var(--tab-bar-height, 52px); z-index: 1000;
+  background: rgba(254,250,246,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#alsace-trip nav::-webkit-scrollbar { height: 0; }
+#alsace-trip .nav-inner {
+  display: flex; gap: 0;
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 20px;
+}
+#alsace-trip .nav-inner a {
+  display: block; padding: 14px 16px;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+#alsace-trip .nav-inner a:hover,
+#alsace-trip .nav-inner a.active { color: var(--text); border-bottom-color: var(--gold); }
+
+#alsace-trip .hero {
+  position: relative;
+  padding: 100px 24px 80px;
+  text-align: center;
+  background: linear-gradient(135deg, #fefaf6 0%, #f8ece0 30%, #e8ddd0 60%, #fefaf6 100%);
+  overflow: hidden;
+}
+#alsace-trip .hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%238b225215"/><stop offset="100%" stop-color="%232d5a2715"/></linearGradient></defs><rect fill="url(%23g)" width="1200" height="600"/></svg>') center/cover;
+  opacity: 0.5;
+}
+#alsace-trip .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+#alsace-trip .hero-badge {
+  display: inline-block;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--alsace);
+  background: var(--alsace-light);
+  padding: 6px 20px; border-radius: 100px;
+  margin-bottom: 24px;
+}
+#alsace-trip .hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 900; line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+#alsace-trip .hero h1 span { color: var(--alsace); }
+#alsace-trip .hero .subtitle {
+  font-size: 1.1rem; color: var(--text-muted); font-weight: 400;
+  margin-bottom: 32px;
+}
+#alsace-trip .hero-meta {
+  display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+  font-size: 0.85rem; color: var(--text-light);
+}
+#alsace-trip .hero-meta span {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface); padding: 8px 16px;
+  border-radius: 100px; box-shadow: var(--shadow);
+}
+
+#alsace-trip .date-bar {
+  max-width: 840px; margin: -20px auto 40px; padding: 0 24px;
+  position: relative; z-index: 10;
+}
+#alsace-trip .date-bar-inner {
+  background: var(--surface); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+  padding: 20px 24px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  justify-content: center;
+}
+#alsace-trip .date-bar-inner label {
+  font-size: 0.9rem; font-weight: 600; color: var(--text);
+  white-space: nowrap;
+}
+#alsace-trip .date-bar-inner input[type=date] {
+  padding: 8px 14px; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+  border: 2px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg); color: var(--text);
+  cursor: pointer; outline: none;
+}
+#alsace-trip .date-bar-inner input[type=date]:focus { border-color: var(--gold); }
+#alsace-trip .date-bar-inner .day-slots {
+  display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+}
+#alsace-trip .date-bar-inner .day-slot {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; text-align: center;
+  font-size: 0.72rem; line-height: 1.3; min-width: 42px;
+  transition: all 0.2s;
+}
+#alsace-trip .date-bar-inner .day-slot.warn { background: var(--warning-bg); border-color: var(--warning-border); }
+#alsace-trip .date-bar-inner .day-slot.danger { background: var(--danger-light); border-color: var(--danger); }
+#alsace-trip .date-bar-inner .day-slot small { display: block; font-weight: 600; color: var(--text); font-size: 0.7rem; }
+#alsace-trip .date-bar-inner .day-slot span { color: var(--text-light); font-size: 0.65rem; }
+
+#alsace-trip .global-alerts { max-width: 840px; margin: 0 auto 20px; padding: 0 24px; }
+#alsace-trip .global-alert {
+  margin: 8px 0; padding: 12px 18px; border-radius: var(--radius-sm);
+  font-size: 0.85rem; line-height: 1.6;
+  display: none;
+}
+#alsace-trip .global-alert.visible { display: block; }
+#alsace-trip .global-alert.danger { background: var(--danger-light); border-left: 4px solid var(--danger); }
+#alsace-trip .global-alert.warning { background: var(--warning-bg); border-left: 4px solid var(--warning-border); }
+#alsace-trip .global-alert.info { background: #eaf2f8; border-left: 4px solid #2980b9; }
+
+#alsace-trip section { max-width: 840px; margin: 0 auto; padding: 60px 24px; }
+#alsace-trip .section-header {
+  text-align: center; margin-bottom: 40px;
+}
+#alsace-trip .section-header h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem; font-weight: 700;
+  margin-bottom: 8px;
+}
+#alsace-trip .section-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+#alsace-trip .kit-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 16px;
+}
+#alsace-trip .kit-card {
+  background: var(--surface); border-radius: var(--radius-sm);
+  padding: 20px 22px; box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  display: flex; gap: 14px; align-items: flex-start;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+#alsace-trip .kit-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+#alsace-trip .kit-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+}
+#alsace-trip .kit-card.level-danger::before { background: var(--danger); }
+#alsace-trip .kit-card.level-warning::before { background: var(--warning-border); }
+#alsace-trip .kit-card.level-ok::before { background: var(--forest); }
+#alsace-trip .kit-icon { font-size: 1.6rem; flex-shrink: 0; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 10px; }
+#alsace-trip .kit-card .kit-badge {
+  position: absolute; top: 8px; right: 10px;
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 6px;
+}
+#alsace-trip .kit-badge.badge-danger { background: var(--danger-light); color: var(--danger); }
+#alsace-trip .kit-badge.badge-warning { background: var(--warning-bg); color: #b8860b; }
+#alsace-trip .kit-badge.badge-ok { background: var(--forest-light); color: var(--forest); }
+#alsace-trip .kit-card h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 2px; padding-right: 50px; }
+#alsace-trip .kit-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+#alsace-trip .kit-card .kit-action {
+  display: inline-block; margin-top: 8px;
+  font-size: 0.72rem; font-weight: 600; color: var(--alsace);
+  text-decoration: none;
+  padding: 4px 10px; border-radius: 6px;
+  background: var(--alsace-light); transition: background 0.2s;
+}
+#alsace-trip .kit-card .kit-action:hover { background: #f0d0df; }
+
+#alsace-trip #map { height: 480px; border-radius: var(--radius); box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+#alsace-trip .map-legend {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  margin-top: 16px; font-size: 0.78rem; color: var(--text-muted);
+}
+#alsace-trip .legend-dot {
+  display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  margin-right: 4px; vertical-align: middle;
+}
+
+#alsace-trip .day-card {
+  background: var(--surface); border-radius: var(--radius);
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  margin-bottom: 28px; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#alsace-trip .day-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+#alsace-trip .day-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 22px 28px;
+  cursor: pointer; user-select: none;
+  transition: background 0.15s;
+}
+#alsace-trip .day-header:hover { background: #fdfaf7; }
+#alsace-trip .day-badge {
+  flex-shrink: 0;
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.5rem; font-weight: 900; color: #fff;
+}
+#alsace-trip .day-badge.alsace { background: var(--alsace); }
+#alsace-trip .day-badge.forest { background: var(--forest); }
+#alsace-trip .day-badge.return { background: var(--gold); }
+#alsace-trip .day-title-group { flex: 1; min-width: 0; }
+#alsace-trip .day-title-group h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem; font-weight: 700;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+#alsace-trip .day-title-group .day-route {
+  font-size: 0.8rem; color: var(--text-light);
+  display: flex; align-items: center; gap: 4px;
+}
+#alsace-trip .day-chevron {
+  flex-shrink: 0; font-size: 1.2rem; color: var(--text-light);
+  transition: transform 0.3s;
+}
+#alsace-trip .day-card.open .day-chevron { transform: rotate(180deg); }
+#alsace-trip .day-body { display: none; padding: 0 28px 28px; }
+#alsace-trip .day-card.open .day-body { display: block; }
+#alsace-trip .day-card.open .day-header { border-bottom: 1px solid var(--border); }
+
+#alsace-trip .day-body ul { list-style: none; padding: 0; }
+#alsace-trip .day-body ul li {
+  padding: 8px 0; padding-left: 20px;
+  position: relative;
+  font-size: 0.92rem; line-height: 1.6;
+}
+#alsace-trip .day-body ul li::before {
+  content: ''; position: absolute; left: 0; top: 14px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold);
+}
+#alsace-trip .day-body p { margin-bottom: 10px; font-size: 0.92rem; line-height: 1.7; }
+#alsace-trip .day-body strong { font-weight: 600; }
+#alsace-trip .day-body ol { padding-left: 24px; margin: 8px 0; }
+#alsace-trip .day-body ol li { padding: 4px 0; font-size: 0.92rem; line-height: 1.6; }
+
+#alsace-trip .gps-link {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 0.78rem; font-weight: 600; color: #3498db;
+  text-decoration: none; cursor: pointer;
+  border-bottom: 1px dashed transparent;
+  margin-left: 2px;
+  transition: all 0.15s;
+}
+#alsace-trip .gps-link:hover { color: #1a6fb5; border-bottom-color: #1a6fb5; }
+#alsace-trip .gps-link-inline { vertical-align: middle; font-size: 0.85rem; }
+
+#alsace-trip .day-name-tag {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 6px;
+  background: var(--bg); color: var(--text-muted);
+  display: inline-block;
+}
+#alsace-trip .day-name-tag.warn { background: var(--warning-bg); color: #b8860b; }
+#alsace-trip .day-name-tag.danger { background: var(--danger-light); color: var(--danger); }
+
+#alsace-trip .alert {
+  margin: 14px 0; padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem; line-height: 1.6;
+}
+#alsace-trip .alert-warning { background: var(--warning-bg); border-left: 4px solid var(--warning-border); }
+#alsace-trip .alert-info { background: var(--alsace-light); border-left: 4px solid var(--alsace); }
+#alsace-trip .alert-green { background: var(--forest-light); border-left: 4px solid var(--forest); }
+#alsace-trip .alert-gold { background: var(--gold-light); border-left: 4px solid var(--gold); }
+#alsace-trip .alert-danger { background: var(--danger-light); border-left: 4px solid var(--danger); }
+
+#alsace-trip .food-highlight {
+  background: linear-gradient(135deg, #fdf6eb, #fefaf6);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px; margin: 14px 0;
+  font-size: 0.88rem;
+}
+#alsace-trip .food-highlight strong { color: var(--alsace); }
+
+#alsace-trip .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+#alsace-trip .plan-box {
+  background: var(--bg); border-radius: var(--radius-sm);
+  padding: 16px 18px; border: 1px solid var(--border);
+}
+#alsace-trip .plan-box h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+#alsace-trip .plan-box h4.recommended { color: var(--forest); }
+#alsace-trip .plan-box p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+
+#alsace-trip .table-wrap { overflow-x: auto; margin: 14px 0; }
+#alsace-trip table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+#alsace-trip th, #alsace-trip td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+#alsace-trip th { font-weight: 600; background: var(--bg); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+#alsace-trip tr:hover td { background: #fefaf6; }
+
+#alsace-trip .checklist { list-style: none; padding: 0; }
+#alsace-trip .checklist li {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+  font-size: 0.9rem; cursor: pointer;
+  transition: opacity 0.2s;
+}
+#alsace-trip .checklist li.checked { opacity: 0.5; text-decoration: line-through; }
+#alsace-trip .checklist li input[type=checkbox] {
+  margin-top: 3px; width: 18px; height: 18px;
+  accent-color: var(--forest); cursor: pointer;
+}
+
+#alsace-trip .collapse-actions {
+  display: flex; gap: 10px; justify-content: center;
+  margin-bottom: 20px;
+}
+#alsace-trip .collapse-actions button {
+  font-size: 0.78rem; font-weight: 600; font-family: 'Inter', sans-serif;
+  padding: 8px 18px; border-radius: 100px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-muted); transition: all 0.2s;
+}
+#alsace-trip .collapse-actions button:hover { border-color: var(--gold); color: var(--text); }
+
+#alsace-trip footer {
+  text-align: center; padding: 48px 24px;
+  color: var(--text-light); font-size: 0.82rem;
+}
+#alsace-trip footer a { color: var(--alsace); text-decoration: none; }
+
+@media (max-width: 640px) {
+  #alsace-trip section { padding: 40px 16px; }
+  #alsace-trip .day-header { padding: 16px 18px; }
+  #alsace-trip .day-body { padding: 0 18px 18px; }
+  #alsace-trip #map { height: 320px; }
+  #alsace-trip .hero { padding: 60px 16px 48px; }
+  #alsace-trip .hero h1 { font-size: 1.8rem; }
+  #alsace-trip .plan-options { grid-template-columns: 1fr; }
+  #alsace-trip .table-wrap table,
+  #alsace-trip .table-wrap thead,
+  #alsace-trip .table-wrap tbody,
+  #alsace-trip .table-wrap th,
+  #alsace-trip .table-wrap td,
+  #alsace-trip .table-wrap tr { display: block; }
+  #alsace-trip .table-wrap thead { display: none; }
+  #alsace-trip .table-wrap tr {
+    background: var(--surface); border-radius: var(--radius-sm);
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  #alsace-trip .table-wrap td {
+    padding: 6px 0; border-bottom: 1px solid #f0ebe0; font-size: .85rem;
+    text-align: left; display: flex; justify-content: space-between; align-items: center;
+  }
+  #alsace-trip .table-wrap td:last-child { border-bottom: none; }
+  #alsace-trip .table-wrap td::before {
+    content: attr(data-label);
+    font-weight: 700; font-size: .75rem; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--text-muted);
+    flex-shrink: 0; margin-right: 12px;
+  }
+  #alsace-trip .table-wrap td[data-label=""]::before { content: ''; }
+}
+
+/* ═══════════════════════════════════════════
+   TRIP 2: NORMANDIA & BRETAGNA (ZOE)
+   ═══════════════════════════════════════════ */
+#france-trip {
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --brand-blue: #2563eb;
+  --brand-blue-light: #eff6ff;
+  --emerald-500: #10b981;
+  --emerald-500-light: #ecfdf5;
+  --amber-500: #f59e0b;
+  --amber-500-light: #fffbeb;
+  --rose-600: #dc2626;
+  --rose-500-light: #fff5f5;
+  --bg-main: #f8fafc;
+  --card-shadow: 0 10px 25px -5px rgba(15,23,42,0.04),0 8px 10px -6px rgba(15,23,42,0.04);
+  --border-smooth: 1px solid #e2e8f0;
+  background-color: var(--bg-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--slate-700);
+}
+
+#france-trip #skip-link {
+  position: absolute; top: -100px; left: 1rem;
+  background: var(--brand-blue); color: #fff;
+  padding: 0.5rem 1rem; border-radius: 0 0 8px 8px;
+  z-index: 9999; font-weight: 700; text-decoration: none;
+  transition: top .2s;
+}
+#france-trip #skip-link:focus { top: 0; }
+
+#france-trip header.france-hero {
+  background: radial-gradient(circle at top right,rgba(37,99,235,0.2),transparent),linear-gradient(135deg,var(--slate-900) 0%,#1e1b4b 100%);
+  color: #fff; padding: 4rem 2rem; text-align: center;
+  position: relative; overflow: hidden;
+  border-bottom: 4px solid var(--brand-blue);
+}
+#france-trip header.france-hero::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%232563eb' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+#france-trip header.france-hero h1 {
+  font-size: clamp(1.8rem,4vw,3rem); font-weight: 800; letter-spacing: -1px;
+  margin-bottom: .75rem;
+  background: linear-gradient(to right,#fff,#93c5fd);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+#france-trip header.france-hero p { font-size: 1.1rem; opacity: .8; max-width: 700px; margin: 0 auto; font-weight: 400; }
+#france-trip .badge-driver {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+  color: #fff; padding: .5rem 1.5rem; border-radius: 30px;
+  font-size: .85rem; margin-top: 1.5rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; backdrop-filter: blur(4px);
+}
+
+#france-trip #toc-sticky {
+  position: sticky; top: var(--tab-bar-height, 52px); z-index: 500;
+  background: #fff; border-bottom: var(--border-smooth);
+  display: flex; gap: 0; overflow-x: auto;
+  scrollbar-width: none; box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  -ms-overflow-style: none;
+}
+#france-trip #toc-sticky::-webkit-scrollbar { display: none; }
+#france-trip #toc-sticky a {
+  flex-shrink: 0; padding: .7rem 1rem; font-size: .8rem; font-weight: 600;
+  color: var(--slate-700); text-decoration: none;
+  border-bottom: 3px solid transparent; transition: all .15s; white-space: nowrap;
+}
+#france-trip #toc-sticky a:hover,
+#france-trip #toc-sticky a.active { color: var(--brand-blue); border-bottom-color: var(--brand-blue); background: var(--brand-blue-light); }
+#france-trip #toc-sticky a span { display: block; font-size: .65rem; color: var(--brand-blue); font-weight: 800; }
+
+#france-trip #map-section { padding: 1rem 1.5rem; max-width: 1300px; margin: 0 auto; }
+#france-trip #map-section h2 { font-size: 1.4rem; font-weight: 800; color: var(--slate-900); margin-bottom: .75rem; display: flex; align-items: center; gap: .5rem; }
+#france-trip #map-wrapper { width: 100%; height: 400px; border-radius: 16px; overflow: hidden; border: var(--border-smooth); box-shadow: var(--card-shadow); }
+#france-trip #route-map { width: 100%; height: 100%; }
+#france-trip .map-legend { display: flex; gap: 1.5rem; margin-top: .75rem; font-size: .8rem; flex-wrap: wrap; }
+#france-trip .map-legend span { display: flex; align-items: center; gap: .35rem; color: var(--slate-700); }
+#france-trip .map-legend .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+#france-trip .map-legend .dot.tappa { background: var(--brand-blue); }
+#france-trip .map-legend .dot.ricarica { background: var(--emerald-500); }
+#france-trip .map-legend .dot.pericolo { background: var(--rose-600); }
+#france-trip .map-legend .dot.variante { background: var(--amber-500); }
+
+#france-trip .container {
+  max-width: 1300px; margin: 2rem auto; padding: 0 1.5rem;
+  display: grid; grid-template-columns: 2.8fr 1.2fr; gap: 2.5rem;
+}
+
+#france-trip .sidebar { display: flex; flex-direction: column; gap: 2rem; position: sticky; top: 3.5rem; height: fit-content; }
+
+#france-trip .card {
+  background: #fff; border-radius: 16px; padding: 2rem;
+  box-shadow: var(--card-shadow); border: var(--border-smooth);
+  position: relative; overflow: hidden;
+}
+#france-trip .card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 6px; height: 100%; background: var(--brand-blue);
+}
+#france-trip .card-tech::before { background: var(--brand-blue); }
+#france-trip .card-charging::before { background: var(--emerald-500); }
+#france-trip .card-danger::before { background: var(--rose-600); }
+#france-trip .card h3 {
+  margin-bottom: 1.25rem; color: var(--slate-900); font-size: 1.1rem;
+  text-transform: uppercase; letter-spacing: .75px; font-weight: 700;
+  display: flex; align-items: center; gap: .5rem;
+}
+#france-trip .spec-list { list-style: none; }
+#france-trip .spec-list li { padding: .75rem 0; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; font-size: .95rem; align-items: center; }
+#france-trip .spec-list li:last-child { border-bottom: none; }
+#france-trip .spec-list span.label { color: #64748b; font-weight: 500; }
+#france-trip .spec-list span.val { font-weight: 700; color: var(--slate-900); }
+
+#france-trip .main-content { display: flex; flex-direction: column; gap: 2.5rem; }
+#france-trip .timeline-title { color: var(--slate-900); font-size: 2rem; font-weight: 800; letter-spacing: -.5px; margin-bottom: .5rem; }
+
+#france-trip .day-card {
+  background: #fff; border-radius: 20px; padding: 2.5rem;
+  box-shadow: var(--card-shadow); border: var(--border-smooth);
+  scroll-margin-top: 60px;
+}
+#france-trip .day-header {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 2px solid #f1f5f9; padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;
+}
+#france-trip .day-number {
+  background: linear-gradient(135deg,var(--brand-blue) 0%,#1d4ed8 100%);
+  color: #fff; padding: .5rem 1.25rem; border-radius: 10px;
+  font-weight: 800; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(37,99,235,.2);
+}
+#france-trip .day-title { font-size: 1.4rem; color: var(--slate-900); font-weight: 800; flex-grow: 1; letter-spacing: -.3px; }
+#france-trip .day-km { background: var(--brand-blue-light); color: var(--brand-blue); padding: .3rem 1rem; border-radius: 30px; font-size: .85rem; font-weight: 700; letter-spacing: .5px; }
+
+#france-trip .guide-section { background: #fafafa; border: 1px dashed #cbd5e1; border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; }
+#france-trip .guide-section h4 { color: var(--slate-900); font-weight: 800; font-size: 1.1rem; margin-bottom: .75rem; display: flex; align-items: center; gap: .5rem; }
+#france-trip .guide-section ul { padding-left: 1.25rem; margin-top: .5rem; }
+#france-trip .guide-section li { margin-bottom: .4rem; font-size: .95rem; }
+
+#france-trip .section-block { margin-top: 1.25rem; padding: 1.25rem; border-radius: 12px; font-size: .95rem; display: flex; gap: .75rem; align-items: flex-start; }
+#france-trip .section-block h4 { font-weight: 700; font-size: 1rem; margin-bottom: .25rem; }
+#france-trip .section-block svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; }
+#france-trip .block-charging { background: var(--emerald-500-light); border: 1px solid #bbf7d0; color: #065f46; }
+#france-trip .block-charging h4 { color: #0f766e; }
+#france-trip .block-hotel { background: var(--brand-blue-light); border: 1px solid #bfdbfe; color: #1e40af; }
+#france-trip .block-planb { background: var(--amber-500-light); border: 1px solid #fef08a; color: #9a3412; }
+#france-trip .block-planb h4 { color: #c2410c; }
+#france-trip .insider-tip { background: #fffaf0; border-left: 4px solid var(--amber-500); padding: 1.25rem; border-radius: 0 12px 12px 0; margin-top: 1.25rem; font-size: .95rem; display: flex; gap: .75rem; color: #7c2d12; }
+
+#france-trip .image-cover { width: 100%; height: 280px; border-radius: 14px; margin: 1.5rem 0; background-size: cover; background-position: center; position: relative; overflow: hidden; box-shadow: inset 0 -60px 120px rgba(15,23,42,.5); }
+#france-trip .img-caption { position: absolute; bottom: 15px; left: 20px; color: #fff; font-weight: 700; font-size: 1.1rem; text-shadow: 0 2px 4px rgba(0,0,0,.4); }
+
+#france-trip .data-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 1.5rem; max-width: 1300px; margin: 3rem auto 0; padding: 0 1.5rem; }
+#france-trip .data-grid h2 { grid-column: 1/-1; font-size: 1.4rem; font-weight: 800; color: var(--slate-900); margin-bottom: 0; }
+#france-trip .info-card { background: #fff; border-radius: 14px; padding: 1.5rem; box-shadow: var(--card-shadow); border: var(--border-smooth); }
+#france-trip .info-card h4 { color: var(--slate-900); font-weight: 700; font-size: .95rem; margin-bottom: .75rem; display: flex; align-items: center; gap: .4rem; }
+#france-trip .info-card ul { list-style: none; font-size: .85rem; }
+#france-trip .info-card li { padding: .35rem 0; border-bottom: 1px solid #f1f5f9; }
+#france-trip .info-card li:last-child { border-bottom: none; }
+#france-trip .info-card li strong { color: var(--slate-900); }
+
+#france-trip footer.france-footer {
+  background: var(--slate-900); color: #fff; text-align: center;
+  padding: 3rem; margin-top: 4rem; border-top: 4px solid var(--brand-blue);
+}
+#france-trip footer.france-footer p { opacity: .6; }
+
+#france-trip .sidebar summary { display: none; }
+
+/* ── France Responsive ── */
+@media (max-width: 1024px) {
+  #france-trip .container { grid-template-columns: 1fr; }
+  #france-trip .sidebar { position: static !important; flex-direction: column; }
+  #france-trip .sidebar summary { display: block; background: var(--brand-blue); color: #fff; padding: .75rem 1.25rem; border-radius: 10px; font-weight: 700; font-size: .9rem; cursor: pointer; list-style: none; }
+  #france-trip .sidebar summary::-webkit-details-marker { display: none; }
+}
+@media (max-width: 768px) {
+  #france-trip header.france-hero { padding: 2.5rem 1rem; }
+  #france-trip .container { padding: 0 .75rem; gap: 1.5rem; }
+  #france-trip .day-card { padding: 1.25rem; }
+  #france-trip .day-header { flex-direction: column; align-items: flex-start; }
+  #france-trip .day-title { font-size: 1.1rem; }
+  #france-trip #map-wrapper { height: 280px; }
+  #france-trip .guide-section, #france-trip .section-block, #france-trip .insider-tip { font-size: .9rem; }
+}
+
+/* ═══════════════════════════════════════════
+   TRIP 3: CAMARGUE
+   ═══════════════════════════════════════════ */
+#camargue-trip {
+  --sand: #f4e4c1; --terracotta: #c1663b; --deep: #1a3c40;
+  --teal: #2d6a4f; --cream: #fdf6ec; --flamingo: #e8836e;
+  --gold: #d4a853; --text: #2c2c2c; --muted: #6b6b6b;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: #fdf6ec; color: #2c2c2c; line-height: 1.7;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+#camargue-trip *, #camargue-trip *::before, #camargue-trip *::after { margin:0; padding:0; box-sizing:border-box; }
+#camargue-trip .reveal { opacity:0; transform:translateY(40px); transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1); }
+#camargue-trip .reveal.visible { opacity:1; transform:translateY(0); }
+#camargue-trip .reveal-delay-1 { transition-delay:.1s; }
+#camargue-trip .reveal-delay-2 { transition-delay:.2s; }
+#camargue-trip .reveal-delay-3 { transition-delay:.3s; }
+#camargue-trip .hero { position:relative; min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+#camargue-trip .hero-bg { position:absolute; inset:0; background:linear-gradient(160deg,#0d2326 0%,#1a3c40 30%,#2d6a4f 60%,#1a3c40 100%); }
+#camargue-trip .hero-bg::after { content:''; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1598903251860-69314d5d8ccd?w=1400&q=85') center/cover; opacity:.25; mix-blend-mode:soft-light; animation:camHeroBreath 12s ease-in-out infinite alternate; }
+@keyframes camHeroBreath { 0%{opacity:.2;transform:scale(1)} 100%{opacity:.35;transform:scale(1.06)} }
+#camargue-trip .hero-particles { position:absolute; inset:0; overflow:hidden; }
+#camargue-trip .hero-particles span { position:absolute; width:2px; height:2px; background:rgba(255,255,255,.3); border-radius:50%; animation:camFloatUp linear infinite; }
+#camargue-trip .hero-particles span:nth-child(1){left:10%;animation-duration:14s;animation-delay:0s}
+#camargue-trip .hero-particles span:nth-child(2){left:25%;animation-duration:18s;animation-delay:2s}
+#camargue-trip .hero-particles span:nth-child(3){left:40%;animation-duration:12s;animation-delay:4s}
+#camargue-trip .hero-particles span:nth-child(4){left:55%;animation-duration:16s;animation-delay:1s}
+#camargue-trip .hero-particles span:nth-child(5){left:70%;animation-duration:20s;animation-delay:3s}
+#camargue-trip .hero-particles span:nth-child(6){left:85%;animation-duration:15s;animation-delay:5s}
+@keyframes camFloatUp { 0%{transform:translateY(100vh) scale(0);opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{transform:translateY(-10vh) scale(1.5);opacity:0} }
+#camargue-trip .hero-content { position:relative; z-index:2; text-align:center; padding:2rem; }
+#camargue-trip .hero-badge { display:inline-block; background:rgba(255,255,255,.08); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.15); color:rgba(255,255,255,.9); padding:.5rem 1.4rem; border-radius:50px; font-size:.8rem; letter-spacing:4px; text-transform:uppercase; margin-bottom:2rem; font-weight:500; }
+#camargue-trip .hero h1 { font-size:clamp(3rem,8vw,6rem); font-weight:200; color:#fff; letter-spacing:3px; line-height:1.05; margin-bottom:.3rem; }
+#camargue-trip .hero h1 strong { font-weight:800; display:block; background:linear-gradient(135deg,#e8836e,#d4a853); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+#camargue-trip .hero-line { width:60px; height:2px; background:#e8836e; margin:1.5rem auto; opacity:.6; }
+#camargue-trip .hero-sub { color:rgba(255,255,255,.7); font-size:1.1rem; font-weight:300; max-width:480px; margin:0 auto 2.5rem; line-height:1.6; }
+#camargue-trip .hero-stats { display:flex; gap:2.5rem; justify-content:center; flex-wrap:wrap; }
+#camargue-trip .hero-stat { color:#fff; text-align:center; }
+#camargue-trip .hero-stat .num { font-size:2.8rem; font-weight:800; display:block; line-height:1; background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.6) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+#camargue-trip .hero-stat .lbl { font-size:.7rem; text-transform:uppercase; letter-spacing:3px; opacity:.5; font-weight:600; margin-top:.3rem; }
+#camargue-trip .scroll-hint { position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); color:rgba(255,255,255,.4); font-size:.75rem; letter-spacing:2px; text-transform:uppercase; animation:camBounceHint 2.5s ease-in-out infinite; }
+@keyframes camBounceHint { 0%,100%{transform:translateX(-50%) translateY(0);opacity:.4} 50%{transform:translateX(-50%) translateY(10px);opacity:1} }
+#camargue-trip nav.camargue-nav { position:sticky; top:var(--tab-bar-height,52px); z-index:100; background:rgba(253,246,236,.8); backdrop-filter:blur(20px) saturate(1.5); -webkit-backdrop-filter:blur(20px) saturate(1.5); border-bottom:1px solid rgba(0,0,0,.05); display:flex; gap:.2rem; padding:.6rem .8rem; overflow-x:auto; -webkit-overflow-scrolling:touch; justify-content:center; scrollbar-width:none; }
+#camargue-trip nav.camargue-nav::-webkit-scrollbar { display:none; }
+#camargue-trip nav.camargue-nav a { text-decoration:none; color:#6b6b6b; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; padding:.5rem .8rem; border-radius:50px; white-space:nowrap; transition:all .25s; }
+#camargue-trip nav.camargue-nav a:hover { color:#1a3c40; background:rgba(26,60,64,.06); }
+#camargue-trip nav.camargue-nav a.active { background:#1a3c40; color:#fff; }
+#camargue-trip section.cam-section { padding:5rem 1.5rem; max-width:920px; margin:0 auto; overflow:hidden; }
+#camargue-trip .section-kicker { font-size:.75rem; text-transform:uppercase; letter-spacing:4px; color:#c1663b; font-weight:700; margin-bottom:.8rem; }
+#camargue-trip .section-title { font-size:clamp(1.8rem,4vw,2.6rem); font-weight:200; letter-spacing:1px; line-height:1.2; color:#1a3c40; margin-bottom:.3rem; }
+#camargue-trip .section-title strong { font-weight:800; }
+#camargue-trip .section-sub { color:#6b6b6b; font-size:.95rem; margin-bottom:2.5rem; line-height:1.6; }
+#camargue-trip .photo-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; margin-bottom:2.5rem; }
+#camargue-trip .photo-strip .strip-img { border-radius:14px; aspect-ratio:4/3; background-color:#e8dcc8; background-size:cover; background-position:center; transition:transform .4s cubic-bezier(.16,1,.3,1); box-shadow:0 4px 20px rgba(0,0,0,.06); }
+#camargue-trip .photo-strip .strip-img:hover { transform:scale(1.03); }
+#camargue-trip .map-card { background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 4px 35px rgba(0,0,0,.05); margin-bottom:2rem; min-width:0; }
+#camargue-trip .map-container { height:320px; width:100%; z-index:1; background:#e8dcc8; }
+#camargue-trip .map-footer { display:flex; align-items:center; justify-content:space-between; padding:.8rem 1.2rem; gap:.8rem; flex-wrap:wrap; }
+#camargue-trip .map-footer .map-label { font-size:.78rem; font-weight:700; color:#6b6b6b; letter-spacing:1px; text-transform:uppercase; }
+#camargue-trip .map-footer .nav-btn { display:inline-flex; align-items:center; gap:.4rem; background:linear-gradient(135deg,#4285F4,#34A853); color:#fff; text-decoration:none; padding:.55rem 1.1rem; border-radius:50px; font-size:.78rem; font-weight:700; letter-spacing:.5px; transition:transform .25s,box-shadow .25s; box-shadow:0 4px 15px rgba(66,133,244,.3); white-space:nowrap; }
+#camargue-trip .nav-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(66,133,244,.4); }
+#camargue-trip .nav-btn .g-icon { width:18px; height:18px; flex-shrink:0; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.65rem; color:#4285F4; font-weight:900; }
+#camargue-trip .intro-card { background:#fff; border-radius:24px; padding:2.2rem; box-shadow:0 2px 40px rgba(0,0,0,.04); display:flex; gap:2rem; align-items:flex-start; flex-wrap:wrap; min-width:0; overflow-wrap:break-word; }
+#camargue-trip .intro-card .icon-big { font-size:3.5rem; line-height:1; background:linear-gradient(135deg,#e8836e,#c1663b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+#camargue-trip .intro-card h3 { font-size:1.2rem; margin-bottom:.5rem; color:#1a3c40; font-weight:700; }
+#camargue-trip .intro-card p { font-size:.92rem; color:#6b6b6b; line-height:1.7; }
+#camargue-trip .day-card { background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 4px 35px rgba(0,0,0,.05); margin-bottom:2rem; transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1); }
+#camargue-trip .day-card:hover { transform:translateY(-6px); box-shadow:0 12px 45px rgba(0,0,0,.1); }
+#camargue-trip .day-img { height:220px; background-size:cover; background-position:center; position:relative; overflow:hidden; }
+#camargue-trip .day-img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.4) 100%); }
+#camargue-trip .day-img .day-tag { position:absolute; top:1rem; left:1rem; z-index:1; background:rgba(0,0,0,.55); backdrop-filter:blur(8px); color:#fff; padding:.35rem 1rem; border-radius:50px; font-size:.72rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+#camargue-trip .day-body { padding:1.8rem; overflow-wrap:break-word; word-break:break-word; }
+#camargue-trip .day-body h3 { font-size:1.3rem; font-weight:800; color:#1a3c40; margin-bottom:.2rem; }
+#camargue-trip .day-body .day-route { color:#c1663b; font-size:.75rem; text-transform:uppercase; letter-spacing:2px; margin-bottom:1.2rem; font-weight:700; opacity:.8; }
+#camargue-trip .stop { display:flex; gap:.8rem; align-items:flex-start; margin-bottom:.7rem; min-width:0; }
+#camargue-trip .stop .emoji { font-size:1.1rem; min-width:26px; text-align:center; padding-top:1px; }
+#camargue-trip .stop .txt { font-size:.88rem; color:#444; line-height:1.55; }
+#camargue-trip .stop .txt strong { color:#1a3c40; font-weight:700; }
+#camargue-trip .stop.warning { background:linear-gradient(135deg,#fff8f0,#fff3e6); border-radius:12px; padding:.7rem .9rem; border-left:4px solid #e8a850; margin:.9rem 0; }
+#camargue-trip .stop.warning .txt { font-size:.82rem; }
+#camargue-trip .stop.warning .txt strong { color:#b8731f; }
+#camargue-trip .price-tag { display:inline-block; background:#f4e4c1; color:#c1663b; padding:.15rem .55rem; border-radius:6px; font-size:.72rem; font-weight:800; margin-left:.3rem; }
+#camargue-trip .custom-marker { width:28px; height:28px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); border:3px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.3); }
+#camargue-trip .marker-day1 { background:#c1663b; }
+#camargue-trip .marker-day2 { background:#2d6a4f; }
+#camargue-trip .marker-day3 { background:#7b2d8b; }
+#camargue-trip .marker-day4 { background:#d4a853; }
+#camargue-trip .marker-base { background:#1a3c40; }
+#camargue-trip .resto-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
+#camargue-trip .resto-card { background:#fff; border-radius:18px; padding:1.4rem; box-shadow:0 2px 20px rgba(0,0,0,.04); transition:transform .3s,box-shadow .3s; position:relative; overflow:hidden; }
+#camargue-trip .resto-card:hover { transform:translateY(-4px); box-shadow:0 8px 30px rgba(0,0,0,.08); }
+#camargue-trip .resto-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,#c1663b,#e8836e); }
+#camargue-trip .resto-card .evening { font-size:.68rem; text-transform:uppercase; letter-spacing:3px; color:#c1663b; margin-bottom:.5rem; font-weight:700; }
+#camargue-trip .resto-card h4 { font-size:1rem; color:#1a3c40; margin-bottom:.3rem; font-weight:800; }
+#camargue-trip .resto-card .desc { font-size:.82rem; color:#6b6b6b; margin-bottom:.6rem; line-height:1.5; }
+#camargue-trip .resto-card .price { font-weight:800; font-size:1.1rem; background:linear-gradient(135deg,#2d6a4f,#40916c); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+#camargue-trip .taste-strip { display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; }
+#camargue-trip .taste-chip { background:#fff; border:1.5px solid #e8dcc8; padding:.55rem 1.1rem; border-radius:50px; font-size:.78rem; font-weight:600; white-space:nowrap; transition:all .25s; cursor:default; }
+#camargue-trip .taste-chip:hover { border-color:#c1663b; color:#c1663b; transform:translateY(-2px); box-shadow:0 4px 15px rgba(193,102,59,.12); }
+#camargue-trip .budget-row { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; flex-wrap:wrap; }
+#camargue-trip .budget-row .budget-label { min-width:180px; font-weight:700; font-size:.85rem; color:#1a3c40; }
+#camargue-trip .budget-row .budget-bar-wrap { flex:1; min-width:200px; height:28px; background:#f0ebe0; border-radius:50px; overflow:hidden; }
+#camargue-trip .budget-row .budget-bar { height:100%; border-radius:50px; display:flex; align-items:center; justify-content:flex-end; padding-right:.8rem; font-size:.75rem; font-weight:800; color:#fff; min-width:60px; transition:width 1.2s cubic-bezier(.16,1,.3,1); }
+#camargue-trip .budget-bar.food { background:linear-gradient(90deg,#c1663b,#e8836e); }
+#camargue-trip .budget-bar.activities { background:linear-gradient(90deg,#2d6a4f,#40916c); }
+#camargue-trip .budget-total { text-align:center; margin-top:1.5rem; padding:1rem; background:#1a3c40; border-radius:16px; color:#fff; }
+#camargue-trip .budget-total .big-num { font-size:2.2rem; font-weight:800; display:block; }
+#camargue-trip .budget-total .per-day { font-size:.8rem; opacity:.6; }
+#camargue-trip .safety-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+#camargue-trip .safety-card { background:#fff; border-radius:18px; padding:1.3rem; box-shadow:0 2px 20px rgba(0,0,0,.04); transition:transform .3s; }
+#camargue-trip .safety-card:hover { transform:translateY(-3px); }
+#camargue-trip .safety-card .emoji { font-size:2rem; margin-bottom:.5rem; display:block; }
+#camargue-trip .safety-card h4 { font-size:.95rem; color:#1a3c40; margin-bottom:.5rem; font-weight:800; }
+#camargue-trip .safety-card p { font-size:.8rem; color:#6b6b6b; line-height:1.55; }
+#camargue-trip .tip-box { background:#fff; border-radius:16px; padding:1.4rem; border-left:5px solid #e8836e; font-size:.88rem; color:#555; line-height:1.65; box-shadow:0 2px 20px rgba(0,0,0,.03); }
+#camargue-trip .cam-footer { text-align:center; padding:4rem 1rem 3rem; background:linear-gradient(180deg,#1a3c40,#0d2326); color:rgba(255,255,255,.5); font-size:.82rem; margin:0; }
+#camargue-trip .cam-footer .footer-tagline { font-size:1.2rem; color:rgba(255,255,255,.8); font-weight:300; margin-bottom:.5rem; }
+@media (max-width:640px) {
+  #camargue-trip section.cam-section { padding:3.5rem 1rem; }
+  #camargue-trip .hero { min-height:60dvh; }
+  #camargue-trip .hero h1 { font-size:2.6rem; }
+  #camargue-trip .hero-stats { gap:1.4rem; }
+  #camargue-trip .hero-stat .num { font-size:2rem; }
+  #camargue-trip nav.camargue-nav { padding:.3rem .2rem; gap:0; top:var(--tab-bar-height,52px); }
+  #camargue-trip nav.camargue-nav a { font-size:.8rem; padding:.5rem .7rem; letter-spacing:.5px; min-height:44px; display:inline-flex; align-items:center; }
+  #camargue-trip .day-img { height:160px; }
+  #camargue-trip .day-body { padding:1.3rem; }
+  #camargue-trip .resto-grid { grid-template-columns:1fr; }
+  #camargue-trip .section-title { font-size:1.5rem; }
+  #camargue-trip .intro-card { padding:1.5rem; }
+  #camargue-trip .budget-row .budget-label { min-width:100%; margin-bottom:.3rem; }
+  #camargue-trip .photo-strip { grid-template-columns:repeat(2,1fr); }
+  #camargue-trip .photo-strip .strip-img:nth-child(3) { display:none; }
+  #camargue-trip .map-container { height:240px; }
+  #camargue-trip .map-footer { padding:.6rem .9rem; }
+  #camargue-trip .map-footer .map-label { font-size:.7rem; }
+  #camargue-trip .nav-btn { font-size:.72rem; padding:.45rem .9rem; }
+}
+
+/* ═══════════════════════════════════════════
+   PRINT (both trips)
+   ═══════════════════════════════════════════ */
+@media print {
+  .tab-bar, .back-top { display: none !important; }
+  body { font-size: 13px; color: #000; background: #fff; }
+  #alsace-trip nav, #alsace-trip #map, #alsace-trip .map-legend,
+  #alsace-trip .date-bar, #alsace-trip .collapse-actions, #alsace-trip .gps-link { display: none; }
+  #alsace-trip .day-body { display: block !important; }
+  #alsace-trip .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  #alsace-trip .day-header { cursor: default; }
+  #alsace-trip .day-chevron { display: none; }
+  #alsace-trip .hero { padding: 20px 0; background: none; }
+  #france-trip header.france-hero { padding: 1.5rem; background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #france-trip header.france-hero h1 { font-size: 1.5rem; -webkit-text-fill-color: #fff; }
+  #france-trip #toc-sticky, #france-trip #map-section { display: none; }
+  #france-trip .container { display: block; max-width: 100%; padding: 0; }
+  #france-trip .sidebar { display: none; }
+  #france-trip .day-card { page-break-inside: avoid; box-shadow: none; border: 1px solid #ddd; padding: 1.5rem; margin-bottom: 1rem; }
+  #france-trip .image-cover { height: 150px; page-break-inside: avoid; }
+  #france-trip .data-grid { display: none; }
+  #france-trip footer.france-footer { background: #1a1a2e !important; padding: 1.5rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #france-trip .section-block, #france-trip .insider-tip { page-break-inside: avoid; }
+  #camargue-trip nav.camargue-nav, #camargue-trip .scroll-hint, #camargue-trip .hero-particles, #camargue-trip .map-card { display: none; }
+  #camargue-trip .hero { min-height: auto; padding: 10px 0; }
+  #camargue-trip .hero-bg { background: none; }
+  #camargue-trip .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+  #camargue-trip .resto-card, #camargue-trip .safety-card, #camargue-trip .intro-card, #camargue-trip .tip-box { box-shadow: none; break-inside: avoid; border: 1px solid #ddd; }
+  #camargue-trip .reveal, #camargue-trip .reveal-delay-1, #camargue-trip .reveal-delay-2, #camargue-trip .reveal-delay-3 { opacity:1; transform:none; }
+  .trip-container { display: block !important; }
+  #camargue-trip, #france-trip, #alsace-trip { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ TAB SWITCHER ═══════════════════ -->
+<div class="tab-bar" id="tabBar">
+  <button class="active" data-trip="alsace" onclick="switchTrip('alsace')">
+    <span class="tab-icon">🍇</span> Alsazia &amp; Foresta Nera
+  </button>
+  <button data-trip="france" onclick="switchTrip('france')">
+    <span class="tab-icon">🚗⚡</span> Normandia &amp; Bretagna
+  </button>
+  <button data-trip="camargue" onclick="switchTrip('camargue')">
+    <span class="tab-icon">🦩</span> Camargue
+  </button>
+</div>
+
+
+<!-- ═══════════════════ TRIP 1: ALSAZIA & FORESTA NERA ═══════════════════ -->
+<div class="trip-container active" id="alsace-trip">
+
+<nav>
+  <div class="nav-inner">
+    <a href="#kit">🎒 Kit</a>
+    <a href="#alloggi">🛏️ Alloggi</a>
+    <a href="#budget">💰 Budget</a>
+    <a href="#mappa">🗺️ Mappa</a>
+    <a href="#giorni">📅 Giorni</a>
+    <a href="#checklist">✅ Checklist</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Fine Settembre · 8 Giorni · On The Road</div>
+    <h1>Alsazia &amp; <span>Foresta Nera</span></h1>
+    <p class="subtitle">Tra borghi medievali, vigne dorate, strade panoramiche e laghi selvaggi. Da Capriate San Gervasio attraverso Svizzera, Francia e Germania.</p>
+    <div class="hero-meta">
+      <span>🚗 ~20 ore totali di guida</span>
+      <span>📅 8 giorni / 7 notti</span>
+      <span>🌍 4 nazioni attraversate</span>
+    </div>
+  </div>
+</header>
+
+<div class="date-bar">
+  <div class="date-bar-inner">
+    <label for="startDate">📅 Data di partenza (Giorno 1):</label>
+    <input type="date" id="startDate" value="">
+    <div class="day-slots" id="daySlots"></div>
+  </div>
+</div>
+
+<div class="global-alerts" id="globalAlerts"></div>
+
+<section id="kit">
+  <div class="section-header">
+    <h2>🧳 Kit di Sopravvivenza</h2>
+    <p>Essenziale per fine settembre. Non partire senza.</p>
+  </div>
+  <div class="kit-grid">
+    <div class="kit-card level-danger">
+      <span class="kit-badge badge-danger">Obbligatorio</span>
+      <div class="kit-icon">🪪</div>
+      <div>
+        <h3>Vignetta Svizzera</h3>
+        <p>40 CHF. Multa 200 CHF senza. Opzione "Visibile al pubblico".</p>
+        <a href="https://www.e-vignette.ch" target="_blank" rel="noopener" class="kit-action">Acquista su e-vignette.ch →</a>
+      </div>
+    </div>
+    <div class="kit-card level-danger">
+      <span class="kit-badge badge-danger">Obbligatorio</span>
+      <div class="kit-icon">⛓️</div>
+      <div>
+        <h3>Catene a Bordo</h3>
+        <p>A 2000 m la neve notturna a fine settembre è un rischio concreto. Portale.</p>
+      </div>
+    </div>
+    <div class="kit-card level-warning">
+      <span class="kit-badge badge-warning">Attenzione</span>
+      <div class="kit-icon">💵</div>
+      <div>
+        <h3>Franchi Svizzeri</h3>
+        <p>Contanti per benzina o emergenze in Svizzera. Gli euro hanno cambio sfavorevole.</p>
+      </div>
+    </div>
+    <div class="kit-card level-warning">
+      <span class="kit-badge badge-warning">Attenzione</span>
+      <div class="kit-icon">💶</div>
+      <div>
+        <h3>Contanti Euro</h3>
+        <p>In Germania Straußenwirtschaften e mercati non accettano carte. Porta cash.</p>
+      </div>
+    </div>
+    <div class="kit-card level-ok">
+      <span class="kit-badge badge-ok">Consiglio</span>
+      <div class="kit-icon">🥾</div>
+      <div>
+        <h3>Scarpe da Trekking</h3>
+        <p>Impermeabili. Nella Foresta Nera fango e pioggia sono la norma. Niente tela.</p>
+      </div>
+    </div>
+    <div class="kit-card level-ok">
+      <span class="kit-badge badge-ok">Consiglio</span>
+      <div class="kit-icon">🧥</div>
+      <div>
+        <h3>A Cipolla Pesante</h3>
+        <p>18-22°C di giorno, sotto i 10°C dopo le 19:00. Felpa e antivento sempre nello zaino.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="alloggi">
+  <div class="section-header">
+    <h2>🛏️ Alloggi Budget</h2>
+    <p>Due basi per 7 notti. Nessuna pretesa di lusso, tutto funzionale con parcheggio.</p>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge alsace">🏨</div>
+      <div class="day-title-group">
+        <h2>Alloggi in Alsazia — 4 notti (Giorno 1→5)</h2>
+        <div class="day-route">Zona Colmar — base strategica per tutta la Route des Vins</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p>La regola base: <strong>Colmar e Riquewihr costano tanto</strong>, ma bastano 5-10 minuti di auto per trovare prezzi umani. Dormire fuori dal centro storico e spostarsi in auto è la strategia vincente — i borghi alsaziani sono a 15 minuti l'uno dall'altro.</p>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4 class="recommended">💰 Budget (~45-67€/notte)</h4>
+          <p><strong>Cit'Hotel Primo Colmar Centre</strong> 🏆 Migliore rapporto qualità/prezzo<br>
+          ~56€, 7.8/10. Centralissimo a pochi passi dalla zona pedonale. Camere moderne ed essenziali, tariffe imbattibili per il centro.<br>
+          <strong>Logis Hôtel Domaine de Rouffach</strong><br>
+          ~67€. A 15 minuti da Colmar nel borgo tranquillo di Rouffach. Camere confortevoli, parcheggio agevole, qualità Logis garantita.<br>
+          <strong>Ibis Budget Colmar Centre Gare</strong><br>
+          ~55€, 8.2/10. Zona stazione, 10 min a piedi dal centro. Camere compatte ma pulite.</p>
+        </div>
+        <div class="plan-box">
+          <h4>🎯 Medio (~70-97€/notte)</h4>
+          <p><strong>Colmar Hotel</strong> 🏆 Migliore qualità<br>
+          ~97€, 9.2/10. Parcheggio privato gratuito, colazione eccezionale con spremute fresche, camere insonorizzate. Vale ogni euro.<br>
+          <strong>Hôtel Le Riquewihr</strong><br>
+          ~75-85€. Dentro Riquewihr, parcheggio disponibile. Atmosfera autentica, centro storico sotto casa.<br>
+          <strong>Ibis Styles Colmar Centre</strong><br>
+          ~70-85€. Colazione inclusa, posizione centrale, arredato a tema alsaziano.</p>
+        </div>
+      </div>
+      <div class="alert alert-info">
+        <strong>💡 Consigli budget:</strong> Prenota con almeno 1 mese di anticipo (vendemmia = tutto pieno). Prenota <strong>direttamente dal sito dell'hotel</strong>, non da Booking/OTA: elimini le commissioni e spesso trovi tariffe scontate o colazione inclusa. Se alloggi fuori Colmar (Rouffach, Horbourg-Wihr), risparmi 20-40€ a notte.<br>
+        <strong>🎫 Pass'Alsace:</strong> Se visiti più di 3 attrazioni a pagamento, valuta il Pass'Alsace: sconti su castelli, musei e degustazioni nella regione. Disponibile online o agli uffici turistici.
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge forest">🏨</div>
+      <div class="day-title-group">
+        <h2>Alloggi a Friburgo — 3 notti (Giorno 5→8)</h2>
+        <div class="day-route">Zona Friburgo — base per Foresta Nera e Kaiserstuhl</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p>Friburgo è città universitaria = <strong>tanti alloggi economici</strong>, specie fuori dal centro storico. Il tram funziona benissimo, quindi anche stare a 10-15 minuti dal centro non è un problema.</p>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4 class="recommended">💰 Budget (~43-78€/notte)</h4>
+          <p><strong>Hostel Waldblick</strong> 🏆 Miglior budget<br>
+          ~43€, 8.4/10. Guesthouse moderna con camere in parquet, Wi-Fi gratuito e <strong>cucina comune attrezzata</strong> (risparmi sulle cene). A 10 minuti dal centro.<br>
+          <strong>Black Forest Hostel</strong> (Kartäuserstraße)<br>
+          Singola ~58€, doppia ~78€. 8 min a piedi dal Duomo. Atmosfera giovane, cucina in comune, calcetto balilla. Camere doppie private a tariffe modiche.<br>
+          <strong>B&B Hotel Freiburg</strong><br>
+          ~55-70€. Catena affidabile, parcheggio gratuito.</p>
+        </div>
+        <div class="plan-box">
+          <h4>🎯 Medio (~76-95€/notte)</h4>
+          <p><strong>Hotel Libertas elements pure</strong> 🏆 Miglior design per il prezzo<br>
+          ~76€. Design hotel 3 stelle, arredi moderni, ottima pulizia. Tariffe sotto la media dei 3 stelle friburghesi.<br>
+          <strong>Hotel Barbara</strong><br>
+          ~75-90€. Gestione familiare, vicino alla stazione, silenzioso. Colazione inclusa.<br>
+          <strong>Motel One Freiburg</strong><br>
+          ~80-95€. Design moderno, posizione centrale. Parcheggio vicino (a pagamento).<br>
+          <strong>Rommelehof</strong> (Gutach, ~30 min da Friburgo)<br>
+          ~82€, 8.8/10. Maso tradizionale della Foresta Nera, colazione a buffet inclusa. Per chi vuole dormire immerso nel bosco.</p>
+        </div>
+      </div>
+      <div class="alert alert-green">
+        <strong>🎫 Carta KONUS — Trasporti GRATIS in tutta la Foresta Nera:</strong> Se il tuo alloggio aderisce al circuito KONUS, viaggi gratis su treni e bus regionali da Pforzheim fino a Basilea per tutto il soggiorno. Vale per la tratta Friburgo ➔ Schluchsee, Todtnau, Kaiserstuhl. <strong>Verifica all'arrivo se il tuo hotel la rilascia</strong>: ti eviti benzina, parcheggi e stress. In alcune zone montane (zona Feldberg/Todtnau), la <strong>Hochschwarzwald Red Card</strong> dà anche sconti su funivie e attrazioni.
+      </div>
+      <div class="alert alert-info">
+        <strong>💡 Consiglio budget:</strong> Prenota <strong>direttamente dal sito dell'hotel</strong>, non da Booking. Risparmi le commissioni OTA e spesso ottieni colazione inclusa o tariffe non rimborsabili scontate. Se l'hotel è fuori centro, il tram costa 2,90€ a corsa: irrisorio rispetto ai 30€/notte che risparmi.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mappa">
+  <div class="section-header">
+    <h2>🗺️ Mappa del Percorso</h2>
+    <p>Tutte le tappe, giorno per giorno. Clicca sui marker per i dettagli.</p>
+  </div>
+  <div id="map"></div>
+  <div class="map-legend">
+    <span><span class="legend-dot" style="background:#8b2252"></span> Alsazia (Giorni 1–4)</span>
+    <span><span class="legend-dot" style="background:#2d5a27"></span> Foresta Nera (Giorni 5–7)</span>
+    <span><span class="legend-dot" style="background:#c9a96e"></span> Rientro (Giorno 8)</span>
+    <span><span class="legend-dot" style="background:#e74c3c"></span> Partenza/Arrivo</span>
+  </div>
+</section>
+
+<div class="collapse-actions" id="giorni">
+  <button onclick="expandAllAlsace()">📖 Espandi tutti</button>
+  <button onclick="collapseAllAlsace()">📕 Comprimi tutti</button>
+</div>
+
+<section id="giorno1">
+  <div class="day-card open">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge alsace">1</div>
+      <div class="day-title-group">
+        <h2>Capriate ➔ Alsazia <span class="day-name-tag" id="dayName1"></span></h2>
+        <div class="day-route">🚗 5 ore (5h30 via San Bernardino) · Partenza 7:30 · Arrivo 13:00-14:00</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p><strong>Trasferimento strategico</strong> attraverso la Svizzera. La decisione chiave si prende a Chiasso. <a href="#" class="gps-link" onclick="openNavAlsace(45.8333,9.0333);return false;">🧭 Naviga a Chiasso</a></p>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4 class="recommended">🎯 Gottardo ≤ 30 min coda</h4>
+          <p>Tunnel A2. Arrivo in Alsazia per le 13:00.</p>
+        </div>
+        <div class="plan-box">
+          <h4>🔄 Gottardo > 30 min + meteo OK</h4>
+          <p>A13 Passo del San Bernardino. +30-40 min ma zero code e panorama alpino spettacolare.</p>
+        </div>
+      </div>
+      <div class="alert alert-warning">
+        <strong>⚠️ Info operative 2026:</strong> Il Gottardo ha 34 chiusure notturne programmate (marzo, giugno, settembre, inizio ottobre, lun-gio 20:00/22:00–05:00). Non impattano il transito diurno.<br>
+        Sulla A13 del San Bernardino, tra aprile e ottobre 2026, lavori di risanamento tra Ghiffa e Malabarba: possibili rallentamenti diurni, sensi unici alternati di notte.
+      </div>
+      <p><strong>Rifornimento:</strong> Pieno in Italia prima del confine. Benzina svizzera ~2,02-2,06 €/L, diesel ~2,21 €/L. Pausa caffè rapida, niente soste pranzo.</p>
+      <p>Check-in a Colmar o Riquewihr.</p>
+      <div class="food-highlight">
+        🍽️ <strong>Cena — opzioni budget:</strong> <em>Winstub</em> dopo le 19:30.
+      </div>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4>💰 Budget (10-15€/persona)</h4>
+          <p><strong>Tarte Flambée economica:</strong> Cerca una <em>Winstub</em> semplice fuori dal centro (es. zona stazione o periferia Colmar). Una <em>Flammekueche</em> (Tarte Flambée) + calice di Pinot Blanc = <strong>10-14€ a persona</strong>. I menu pranzo/cena nelle Winstub di quartiere partono da 13-18€, piatto e bevanda inclusi.</p>
+        </div>
+        <div class="plan-box">
+          <h4>🍽️ Nomi precisi</h4>
+          <p><strong>Le Fer Rouge</strong> (Colmar) — Winstub informale, Flammekueche 9-12€, birra locale. <a href="#" class="gps-link" onclick="openNavAlsace(48.0755,7.3568);return false;">🧭 Naviga</a><br>
+          <strong>Winstub Brenner</strong> (Colmar) — punto di riferimento per piatti tradizionali, menu completo da 21.90€ a pranzo. <a href="#" class="gps-link" onclick="openNavAlsace(48.0767,7.3580);return false;">🧭 Naviga</a><br>
+          <strong>La Terrasse Du Marché</strong> (dentro il mercato coperto di Colmar). Aperto mar-sab solo a pranzo. Materie prime fresche dai banchi del mercato, piatti del giorno a prezzi ridotti. Perfetto per il Giorno 2 o 3. <a href="#" class="gps-link" onclick="openNavAlsace(48.0794,7.3585);return false;">🧭 Naviga</a><br>
+          <strong>Au Trotthus</strong> (Riquewihr) — se vuoi il Baeckeoffe, prenota qui con anticipo. ~20-25€.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="giorno2">
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge alsace">2</div>
+      <div class="day-title-group">
+        <h2>Colmar all'Alba, Mura Medievali e Presepe Notturno <span class="day-name-tag" id="dayName2"></span></h2>
+        <div class="day-route">🚗 < 30 minuti totali</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <ul>
+        <li><strong>8:00</strong> — Colmar a piedi. Petite Venise deserta, luce radente perfetta per foto. <a href="#" class="gps-link" onclick="openNavAlsace(48.0794,7.3585);return false;">🧭 Naviga</a></li>
+        <li><strong>11:30</strong> — <strong>Bergheim</strong> (5 min da Ribeauvillé). Borgo medievale con mura intatte. 30-45 minuti, un decimo dei turisti di Riquewihr. <a href="#" class="gps-link" onclick="openNavAlsace(48.2053,7.3619);return false;">🧭 Naviga</a></li>
+        <li><strong>Pomeriggio</strong> — Riquewihr, passeggiata tra case a graticcio. <a href="#" class="gps-link" onclick="openNavAlsace(48.1667,7.2970);return false;">🧭 Naviga</a></li>
+      </ul>
+      <div class="alert alert-warning">
+        <strong>🍷 Degustazione ore 17:00 — Due piani:</strong>
+      </div>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4 class="recommended">Piano A (Consigliato)</h4>
+          <p><strong>Vigneron locale</strong> a Kientzheim o Kaysersberg. Prenota con 2-3 giorni di anticipo. Contatto diretto col produttore, prezzi contenuti, vini non reperibili altrove. <a href="#" class="gps-link" onclick="openNavAlsace(48.1358,7.2856);return false;">🧭 Zona Kientzheim</a></p>
+        </div>
+        <div class="plan-box">
+          <h4>Piano B (Backup)</h4>
+          <p><strong>Confrérie Saint-Étienne</strong> a Kientzheim. Museo storico (enoteca con 60.000 bottiglie, alcune del 1834). Degustazioni walk-in non garantite in vendemmia. <a href="#" class="gps-link" onclick="openNavAlsace(48.1358,7.2856);return false;">🧭 Naviga</a></p>
+        </div>
+      </div>
+      <ul><li><strong>Dopo cena (20:30)</strong> — <strong>Eguisheim</strong>. Vie concentriche illuminate e vuote: un presepe a grandezza naturale. <a href="#" class="gps-link" onclick="openNavAlsace(48.0428,7.3064);return false;">🧭 Naviga</a></li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="giorno3">
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge alsace">3</div>
+      <div class="day-title-group">
+        <h2>Haut-Kœnigsbourg e la Cena Pesante <span class="day-name-tag" id="dayName3"></span></h2>
+        <div class="day-route">🚗 ~40 minuti totali</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div id="alertG3Lun" class="alert alert-danger" style="display:none">
+        <strong>⚠️ Oggi è lunedì!</strong> Entrambe le pasticcerie (Gilg e Marx) sono chiuse. Colazione in hotel o boulangerie generica di paese.
+      </div>
+      <div id="alertG3OK" class="alert alert-info">
+        <strong>✅ Pastry day:</strong> Le pasticcerie sono aperte. Scegli tra le due opzioni.
+      </div>
+      <p><strong>Colazione — due opzioni:</strong></p>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4 class="recommended">Piano A: Pâtisserie Gilg</h4>
+          <p>Rue des Tanches 1, <strong>Ribeauvillé</strong>. Tre generazioni di maestri pasticceri. Kougelhopf, Langhopf, Beerawecka. A 14 km dal castello. Chiuso lunedì. Mar-ven 8:30-18:45, sab-dom 8:30-18:00. <a href="#" class="gps-link" onclick="openNavAlsace(48.1953,7.3183);return false;">🧭 Naviga</a></p>
+        </div>
+        <div class="plan-box">
+          <h4>Piano B: Pâtisserie Marx</h4>
+          <p>39 Grand Rue, <strong>Eguisheim</strong>. Forno di paese autentico. ⚠️ ~30 km dal castello. Sceglila solo se alloggi in zona Eguisheim. Chiuso lunedì. <a href="#" class="gps-link" onclick="openNavAlsace(48.0428,7.3064);return false;">🧭 Naviga</a></p>
+        </div>
+      </div>
+      <p><strong>Mattina:</strong> <strong>Castello di Haut-Kœnigsbourg</strong>. Nebbia mattutina che si dirada sui vigneti dorati. Arriva presto. <a href="#" class="gps-link" onclick="openNavAlsace(48.2494,7.3439);return false;">🧭 Naviga</a></p>
+      <div class="food-highlight">
+        🍽️ <strong>Cena — Baeckeoffe:</strong> stufato di maiale, manzo e agnello marinato 24h nel vino bianco, cotto per ore con patate in terrina. <strong>Prenota il ristorante con 2-3 giorni di anticipo</strong> specificando il piatto. Cibo pesante, perfetto per dormire.
+      </div>
+      <div class="alert alert-gold">
+        <strong>💰 Budget cena (Giorno 3):</strong> Il Baeckeoffe è un piatto impegnativo, aspettati 18-28€ a porzione. È la cena più cara del viaggio — tutte le altre serate stai sotto i 15€. Se vuoi contenere il budget, salta il Baeckeoffe e vai di <em>Choucroute</em> (crauti e salsicce, 12-16€) o <em>Fleischnacka</em> (involtini di carne, 10-14€). Per il Baeckeoffe, prenota da <strong>Au Trotthus</strong> (Riquewihr) o <strong>Wistub de la Petite Venise</strong> (Colmar).
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="giorno4">
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge alsace">4</div>
+      <div class="day-title-group">
+        <h2>Strasburgo in Treno (Zero Auto) <span class="day-name-tag" id="dayName4"></span></h2>
+        <div class="day-route">🚗 0 km · 🚂 TER Colmar ➔ Strasburgo (30 min)</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p>Lascia l'auto in garage. Treno regionale TER da Colmar: corse frequenti, zero stress per parcheggi e ZTL.</p>
+      <ul>
+        <li><strong>Mattina:</strong> Cattedrale gotica di Notre-Dame. Salita alla torre prima delle code. <a href="#" class="gps-link" onclick="openNavAlsace(48.5833,7.7458);return false;">🧭 Naviga</a></li>
+        <li><strong>Pomeriggio:</strong> Canali della Petite France, ponti coperti, case dei conciatori.</li>
+      </ul>
+      <p>Rientro in treno nel tardo pomeriggio. Cena libera in Alsazia.</p>
+      <div class="alert alert-gold">
+        <strong>💰 Budget cena (Giorno 4):</strong> Se resti a Strasburgo per cena: <strong>Au Pont Corbeau</strong> (Flammekueche ~10-12€), <strong>Le Clou</strong> (menu ~16-20€), oppure <strong>Au Bon Coin d'Alsace</strong> — consigliato dai residenti per le ricette tradizionali autentiche a prezzi onesti. Se rientri a Colmar, ripeti le opzioni dei giorni precedenti. Per risparmiare al massimo: supermercato + panini sulla piazza della Cattedrale.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="giorno5">
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge forest">5</div>
+      <div class="day-title-group">
+        <h2>Trasferimento in Foresta Nera + Schwarzwaldhochstraße <span class="day-name-tag" id="dayName5"></span></h2>
+        <div class="day-route">🚗 4-5 ore totali · ⚠️ DRIVING DAY — non pianificare visite</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="alert alert-info">
+        <strong>📍 Correzione geografica:</strong> La B500 va da Baden-Baden a Freudenstadt/Kniebis. NON arriva a Friburgo — a Kniebis devi prendere B294/B31 verso ovest. Il tratto spettacolare è Baden-Baden ➔ Freudenstadt.
+      </div>
+      <ol>
+        <li>Check-out dall'Alsazia, attraversamento del Reno.</li>
+        <li><strong>Baden-Baden</strong> (~1h15 da Colmar verso nord). <a href="#" class="gps-link" onclick="openNavAlsace(48.7606,8.2400);return false;">🧭 Naviga</a></li>
+        <li><strong>B500</strong> verso sud fino a Freudenstadt/Kniebis: tornanti, pini che ingialliscono, punti panoramici.</li>
+        <li>Sosta al <strong>Mummelsee</strong> (lago glaciale a 1036 m, ristorante panoramico). <a href="#" class="gps-link" onclick="openNavAlsace(48.5825,8.2033);return false;">🧭 Naviga</a></li>
+        <li><strong>Lotharpfad</strong>: 900 m su passerelle nella foresta rigenerata dopo l'uragano Lothar (1999). 30 minuti. ✅ Lavori terminati maggio 2026. <a href="#" class="gps-link" onclick="openNavAlsace(48.5333,8.2500);return false;">🧭 Naviga</a></li>
+        <li>A Kniebis abbandoni la B500, prendi B294/B31 verso ovest fino a <strong>Friburgo</strong>.</li>
+      </ol>
+      <p>Parcheggia allo <strong>Schlossberggarage</strong> (sotterraneo, sotto la collina). Check-in. <a href="#" class="gps-link" onclick="openNavAlsace(47.9947,7.8497);return false;">🧭 Naviga al parcheggio</a></p>
+      <div class="food-highlight">
+        🍽️ <strong>Cena a Friburgo:</strong> <em>Lange Rote</em> (salsiccia rossa alla griglia) o <em>Flammkuchen</em>. Dessert: <em>Schwarzwälder Kirschtorte</em> (la vera torta Foresta Nera).
+      </div>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4>💰 Budget (8-15€/persona)</h4>
+          <p><strong>Münstermarkt</strong> — le bancarelle del mercato vendono <em>Lange Rote</em> (salsiccia rossa lunga) nel panino a <strong>3-4€</strong>. È lo street food di Friburgo, autentico ed economico.<br>
+          <strong>Markthalle</strong> (vicino alla stazione) — mercato coperto riconvertito con decine di stand gastronomici (cucina persiana, afghana, locale). Piatti da 6-10€, molto frequentato da studenti. Chiuso la domenica.<br>
+          <strong>Kantine</strong> (mensa universitaria) — se viaggi in giorni feriali, le mense dell'università servono pasti completi a <strong>4-7€</strong> e sono aperte al pubblico.</p>
+        </div>
+        <div class="plan-box">
+          <h4>🍽️ Ristoranti economici</h4>
+          <p><strong>Hausbrauerei Feierling</strong> 🍺 Istituzione dal 1877. Birra artigianale biologica "Inselhopf", piatti del Baden a prezzi contenuti. Biergarten all'aperto. <strong>Chicca:</strong> compra un boccione da 2 litri di birra da asporto, lo riporti i giorni dopo e te lo ricaricano al solo costo della birra. <a href="#" class="gps-link" onclick="openNavAlsace(47.9933,7.8528);return false;">🧭 Naviga</a><br>
+          <strong>Martin's Bräu</strong> — birrificio sotterraneo accanto alla Martinstor. Spätzle al formaggio, stinco di maiale. Atmosfera gioviale, porzioni abbondanti, prezzi competitivi. <a href="#" class="gps-link" onclick="openNavAlsace(47.9938,7.8489);return false;">🧭 Naviga</a><br>
+          <strong>Ganter Brauereiausschank</strong> (Münsterplatz) — birreria storica, <em>Flammkuchen</em> 9-13€. Resta sui piatti base, alcuni sono cari. <a href="#" class="gps-link" onclick="openNavAlsace(47.9956,7.8522);return false;">🧭 Naviga</a></p>
+        </div>
+      </div>
+      <div class="alert alert-gold">
+        <strong>🍰 Schwarzwälder Kirschtorte autentica:</strong> Vai al <strong>Café Schmidt</strong>, il caffè più antico di Friburgo. È qui che assaggi la vera torta Foresta Nera, non quella industriale. Perfetto per merenda o dopo cena. <a href="#" class="gps-link" onclick="openNavAlsace(47.9953,7.8505);return false;">🧭 Naviga</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="giorno6">
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge forest">6</div>
+      <div class="day-title-group">
+        <h2>Cascate, Feldberg e Tramonto sullo Schlossberg <span class="day-name-tag" id="dayName6"></span></h2>
+        <div class="day-route">🚗 ~1h15 totali</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div id="alertG6Dom" class="alert alert-danger" style="display:none">
+        <strong>⚠️ Oggi è domenica!</strong> Il Münstermarkt è <strong>chiuso</strong> (aperto lun-ven 7:30-13:30, sab 7:30-14:00). Colazione in caffetteria del centro, cibo da asporto dal supermercato il giorno prima.
+      </div>
+      <div id="alertG6OK" class="alert alert-info">
+        <strong>✅ Il Münstermarkt è aperto oggi.</strong> Approfittane per pretzel e Lange Rote!
+      </div>
+      <ul>
+        <li><strong>Mattina:</strong> <strong>Münstermarkt</strong> (piazza del Duomo). Compra pretzel gigante + <em>Lange Rote</em> da asporto. <a href="#" class="gps-link" onclick="openNavAlsace(47.9947,7.8497);return false;">🧭 Naviga al Duomo</a></li>
+        <li><strong>Mattina/Pomeriggio:</strong> <strong>Cascate di Todtnau</strong> (portata minima a fine settembre, ma bosco suggestivo). Se sereno, sali al <strong>Feldberg</strong> (1493 m) — torre panoramica con vista su Alpi svizzere e Vosgi. <a href="#" class="gps-link" onclick="openNavAlsace(47.8392,7.9439);return false;">🧭 Cascate</a> · <a href="#" class="gps-link" onclick="openNavAlsace(47.8736,8.0058);return false;">🧭 Feldberg</a></li>
+      </ul>
+      <div class="alert alert-green">
+        <strong>🌧️ Variante Pioggia:</strong> Salta tutto e vai alle <strong>Vita Classica Therme</strong> a Bad Krozingen (20 min da Friburgo). Piscine calde all'aperto sotto la pioggia. <a href="#" class="gps-link" onclick="openNavAlsace(47.9167,7.7000);return false;">🧭 Naviga</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th></th><th>Vita Classica (Bad Krozingen)</th><th>Caracalla (Baden-Baden)</th></tr>
+          <tr><td data-label="">Distanza</td><td data-label="Vita Classica">20 km</td><td data-label="Caracalla">110 km</td></tr>
+          <tr><td data-label="">Solo terme</td><td data-label="Vita Classica">21,90 € (feriali) / +3 € weekend</td><td data-label="Caracalla">21 € (2 ore) / 35 € giornaliero</td></tr>
+          <tr><td data-label="">Terme + Sauna</td><td data-label="Vita Classica">31,90 € (feriali) / +4 € weekend</td><td data-label="Caracalla">26 € (2 ore) / 40 € giornaliero</td></tr>
+          <tr><td data-label="">Atmosfera</td><td data-label="Vita Classica">Moderna, clientela locale, relax</td><td data-label="Caracalla">Monumentale, affollamento turistico</td></tr>
+        </table>
+      </div>
+      <div class="alert alert-gold">
+        <strong>🌅 Tramonto (18:30-19:00):</strong> <strong>Schlossberg</strong> — funicolare fino alle 22:00 (mer-dom) o 10 min a piedi. Il <strong>Kastaniengarten</strong> (Biergarten) a fine settembre potrebbe essere chiuso. Se aperto: birra + pretzel + tramonto. Se chiuso: porta tutto da sotto e goditi Kanonenplatz. Felpa pesante obbligatoria. <a href="#" class="gps-link" onclick="openNavAlsace(47.9947,7.8497);return false;">🧭 Naviga</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="giorno7">
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge forest">7</div>
+      <div class="day-title-group">
+        <h2>Lago Selvaggio e Osteria di Stagione <span class="day-name-tag" id="dayName7"></span></h2>
+        <div class="day-route">🚗 ~1 ora</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div id="alertG7Strau" class="alert alert-warning">
+        <strong>🍷 Straußenwirtschaften oggi:</strong> <span id="strauStatus">Verifica con il selettore data qui sopra.</span>
+      </div>
+      <ul>
+        <li><strong>Mattina:</strong> <strong>Schluchsee</strong>. Salta Titisee (trappola commerciale). Schluchsee è più grande, selvaggio, foliage autunnale. Giro a piedi sulle sponde. <a href="#" class="gps-link" onclick="openNavAlsace(47.8167,8.1833);return false;">🧭 Naviga</a></li>
+      </ul>
+      <p><strong>Pomeriggio:</strong> Caccia alla <strong>Straußenwirtschaft</strong> nella zona del <strong>Kaiserstuhl</strong> (colline vinicole tra Friburgo e il Reno). Osterie stagionali segnalate da una scopa di saggina appesa. Due opzioni verificate:</p>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4>Sonnenbrunnen Strauße</h4>
+          <p>Freiburg-Opfingen, Unterdorf 30<br>
+          📅 17 set – 25 ott 2026<br>
+          🕐 Gio (18), Ven-Sab (17), Dom (16)<br>
+          ❌ Chiuso Lun-Mer<br>
+          🍽️ Maultaschen fatte in casa, Flammkuchen <a href="#" class="gps-link" onclick="openNavAlsace(48.0167,7.7167);return false;">🧭 Naviga</a></p>
+        </div>
+        <div class="plan-box">
+          <h4>Vogelstrauße</h4>
+          <p>Vogtsburg-Oberbergen<br>
+          📅 29 ago – 1 nov 2026<br>
+          🕐 Lun, Gio, Ven (17), Sab (13), Dom (12)<br>
+          ❌ Chiuso Mar-Mer<br>
+          🍽️ Piatti freddi tradizionali, grandi bianchi <a href="#" class="gps-link" onclick="openNavAlsace(48.0833,7.6833);return false;">🧭 Naviga</a></p>
+        </div>
+      </div>
+      <div class="food-highlight">
+        🍷 <strong>Da ordinare:</strong> <em>Federweißer</em> (mosto in fermentazione, dolce e frizzantino — continua a fermentare nello stomaco) + <em>Zwiebelkuchen</em> (torta calda di cipolle). <strong>Solo contanti.</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="giorno8">
+  <div class="day-card">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge return">8</div>
+      <div class="day-title-group">
+        <h2>Rientro a Capriate <span class="day-name-tag" id="dayName8"></span></h2>
+        <div class="day-route">🚗 5 ore minime, 6-7 con traffico di rientro</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div id="alertG8Dom" class="alert alert-danger" style="display:none">
+        <strong>⚠️ Rientro domenicale!</strong> Il Gottardo è un disastro (code di ore a Göschenen). <strong>Partenza tassativamente entro le 8:30</strong> o deviazione via A13 San Bernardino.
+      </div>
+      <div id="alertG8OK" class="alert alert-info">
+        <strong>✅ Rientro infrasettimanale:</strong> traffico gestibile. Parti con calma, controlla comunque Waze prima di partire.
+      </div>
+      <p>Sveglia con calma. Carica casse di Riesling e Munster.</p>
+      <div class="alert alert-info">
+        <strong>🧀 Munster:</strong> fallo confezionare <strong>sottovuoto</strong> (<em>mise sous vide</em>) al momento dell'acquisto. 5 ore in auto con Munster maturo in carta cerata = abitacolo irrespirabile. Qualsiasi fromagerie lo fa.
+      </div>
+      <p>Accendi Waze, controlla il Gottardo. Attraversa la Svizzera senza fermarti (prezzi folli). Benzina prima del confine o appena rientrato in Italia.</p>
+      <p>Arrivo a Capriate nel pomeriggio.</p>
+    </div>
+  </div>
+</section>
+
+<section id="budget">
+  <div class="section-header">
+    <h2>💰 Stima Budget Totale</h2>
+    <p>Per 2 persone, 8 giorni. Prezzi indicativi, tutto dipende da quanto vino compri.</p>
+  </div>
+  <div class="day-card open">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge return">€</div>
+      <div class="day-title-group">
+        <h2>Riepilogo Costi Stimati (2 persone)</h2>
+        <div class="day-route">Range: budget consapevole → comfort medio</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="table-wrap">
+        <table>
+          <tr><th>Voce</th><th>Budget (€)</th><th>Medio (€)</th><th>Note</th></tr>
+          <tr><td data-label="Voce">Carburante (~1600 km)</td><td data-label="Budget">120-150</td><td data-label="Medio">150-180</td><td data-label="Note">Diesel ~1.90/L in Italia, pieno prima del confine</td></tr>
+          <tr><td data-label="Voce">Vignetta Svizzera</td><td data-label="Budget">42</td><td data-label="Medio">42</td><td data-label="Note">40 CHF, obbligatoria</td></tr>
+          <tr><td data-label="Voce">Pedaggi autostradali</td><td data-label="Budget">30-50</td><td data-label="Medio">40-60</td><td data-label="Note">Italia + Francia (Svizzera già coperta da vignetta)</td></tr>
+          <tr><td data-label="Voce">Alloggi (7 notti)</td><td data-label="Budget">350-420</td><td data-label="Medio">500-630</td><td data-label="Note">Alsazia 4 notti + Friburgo 3 notti</td></tr>
+          <tr><td data-label="Voce">Cene (7 sere)</td><td data-label="Budget">140-200</td><td data-label="Medio">200-300</td><td data-label="Note">10-15€ vs 15-22€ a testa a cena</td></tr>
+          <tr><td data-label="Voce">Pranzi e colazioni</td><td data-label="Budget">80-120</td><td data-label="Medio">120-180</td><td data-label="Note">Panifici, mercati, supermercati vs bistrot</td></tr>
+          <tr><td data-label="Voce">Degustazioni vino</td><td data-label="Budget">0-20</td><td data-label="Medio">20-60</td><td data-label="Note">Vigneron gratuito/5€ vs Confrérie 40-60€</td></tr>
+          <tr><td data-label="Voce">Castello Haut-Kœnigsbourg</td><td data-label="Budget">18</td><td data-label="Medio">18</td><td data-label="Note">9€ a biglietto</td></tr>
+          <tr><td data-label="Voce">Treno TER Colmar-Strasburgo</td><td data-label="Budget">28-40</td><td data-label="Medio">28-40</td><td data-label="Note">14-20€ andata/ritorno a testa</td></tr>
+          <tr><td data-label="Voce">Parcheggi</td><td data-label="Budget">20-40</td><td data-label="Medio">40-60</td><td data-label="Note">Schlossberggarage ~15€/giorno a Friburgo</td></tr>
+          <tr><td data-label="Voce">Varie (caffè, snack, mance)</td><td data-label="Budget">40-60</td><td data-label="Medio">60-100</td><td data-label="Note"></td></tr>
+          <tr style="font-weight:700;border-top:2px solid var(--gold)"><td data-label="Voce"><strong>TOTALE (2 persone)</strong></td><td data-label="Budget"><strong>~870-1160 €</strong></td><td data-label="Medio"><strong>~1220-1630 €</strong></td><td data-label="Note">Da 54 a 102 €/giorno a persona</td></tr>
+        </table>
+      </div>
+      <div class="alert alert-green" style="margin-top:14px">
+        <strong>💡 Dove risparmiare di più:</strong><br>
+        1. <strong>Pernottamento:</strong> fuori dai centri storici risparmi 20-40€ a notte. Su 7 notti sono 140-280€ in meno.<br>
+        2. <strong>Cena:</strong> supermercato + panini 3 sere su 7 invece del ristorante = risparmi ~100€.<br>
+        3. <strong>Pranzo:</strong> panificio/mercato invece del ristorante ogni giorno = risparmi ~70€.<br>
+        4. <strong>Vino:</strong> compra dal vigneron, non al ristorante. Una bottiglia che al ristorante paghi 25€, dal produttore la porti via a 8-12€.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="section-header">
+    <h2>✅ Checklist Pre-Partenza</h2>
+    <p>Spunta man mano che prepari tutto. Le spunte si salvano automaticamente.</p>
+  </div>
+  <div class="day-card open">
+    <div class="day-header" onclick="toggleDayAlsace(this)">
+      <div class="day-badge return" style="background:var(--forest)">✓</div>
+      <div class="day-title-group">
+        <h2>Checklist Interattiva</h2>
+        <div class="day-route">12 cose da fare prima di partire</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <ul class="checklist" id="checklist-items">
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Vignetta svizzera acquistata su e-vignette.ch (opzione "Visibile al pubblico")</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Catene nel baule</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Contanti: franchi svizzeri + euro</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Scarpe da trekking impermeabili</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Verifica meteo San Bernardino (24h prima del Giorno 1)</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Imposta la data di partenza nel selettore qui sopra e controlla gli alert</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Prenotazione ristorante per Baeckeoffe (Giorno 3, 2-3 giorni prima)</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Prenotazione degustazione vigneron (Giorno 2, 2-3 giorni prima)</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Verifica orari Münstermarkt se Giorno 6 è domenica</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Verifica apertura Kastaniengarten (Giorno 6)</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Verifica giorni Straußenwirtschaften in base al Giorno 7</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Munster: chiedere confezionamento sottovuoto</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Itinerario creato con cura artigianale. <strong>Si parte.</strong> 🚗💨</p>
+  <p style="margin-top:6px;">Pronto per essere pubblicato su GitHub Pages — singolo file HTML, zero dipendenze server.</p>
+</footer>
+
+</div><!-- /#alsace-trip -->
+
+<!-- ═══════════════════ TRIP 2: NORMANDIA & BRETAGNA ═══════════════════ -->
+<div class="trip-container" id="france-trip">
+
+<a href="#main-content" id="skip-link">Salta al contenuto</a>
+
+<header class="france-hero" role="banner">
+  <h1 itemprop="name">Master Guida & Road Book</h1>
+  <p itemprop="description">Unione perfetta tra l'ingegneria di viaggio elettrica per la Zoe e una profonda guida turistica culturale ed enogastronomica della Francia del Nord.</p>
+  <div class="badge-driver">
+    <svg aria-hidden="true" style="width:16px;height:16px;fill:currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3.005 3.005 0 013.75-2.906z" clip-rule="evenodd"/></svg>
+    Equipaggio: Francesco + Gruppo (2-4 Persone) & Renault Zoe
+  </div>
+</header>
+
+<nav id="toc-sticky" aria-label="Navigazione giorni" role="navigation">
+  <a href="#g1"><span>G1</span> Chambéry</a>
+  <a href="#g2"><span>G2-G3</span> Bourges/Rouen</a>
+  <a href="#g4"><span>G4</span> Étretat</a>
+  <a href="#g5"><span>G5</span> D-Day</a>
+  <a href="#g6"><span>G6</span> Mt St-Michel</a>
+  <a href="#g7"><span>G7</span> Saint-Malo</a>
+  <a href="#g8"><span>G8</span> Carnac</a>
+  <a href="#g9"><span>G9-G12</span> Rientro</a>
+</nav>
+
+<section id="map-section" aria-label="Mappa del percorso">
+  <h2>🗺️ Mappa Interattiva del Percorso</h2>
+  <div id="map-wrapper"><div id="route-map"></div></div>
+  <div class="map-legend" aria-label="Legenda mappa">
+    <span><span class="dot tappa"></span> Tappa</span>
+    <span><span class="dot ricarica"></span> Ricarica consigliata</span>
+    <span><span class="dot pericolo"></span> Attenzione/Zona critica</span>
+    <span><span class="dot variante"></span> Variante/Piano B</span>
+  </div>
+</section>
+
+<div class="container" id="main-content">
+<main class="main-content" itemprop="hasPart" itemscope itemtype="https://schema.org/TouristTrip">
+  <h2 class="timeline-title">L'Itinerario Culturale & Logistico</h2>
+
+  <article class="day-card" id="g1" itemprop="subTrip" itemscope itemtype="https://schema.org/TouristTrip">
+    <div class="day-header">
+      <span class="day-number">G1</span>
+      <h3 class="day-title" itemprop="name">Capriate ➔ Chambéry</h3>
+      <span class="day-km">315 KM</span>
+    </div>
+    <div class="guide-section">
+      <h4>🏛️ Guida Culturale: Chambéry e i Duchi di Savoia</h4>
+      <p>Superate le Alpi si entra a Chambéry, l'antica e nobile capitale storica del Ducato di Savoia prima del trasferimento della corte a Torino nel 1563. Il centro storico è un labirinto di vicoli medievali e palazzi signorili dal fascino tipicamente torinese e parigino.</p>
+      <ul>
+        <li><strong>Da non perdere:</strong> La celebre <i>Fontana degli Elefanti</i> (monumento simbolo della città), il maestoso Castello dei Duchi di Savoia e la Sainte-Chapelle, che ospitò la Sacra Sindone prima del suo arrivo in Italia.</li>
+        <li><strong>Sapori Locali:</strong> Per cena in gruppo, festeggiate la prima sera oltreconfine con una tipica <i>Fondue Savoyarde</i> o una <i>Tartiflette</i> a base di formaggio Reblochon fuso, patate e pancetta.</li>
+      </ul>
+    </div>
+    <div class="image-cover" style="background-image:url('https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1200&q=80')" role="img" aria-label="La catena alpina protettiva della Savoia">
+      <span class="img-caption">La catena alpina protettiva della Savoia</span>
+    </div>
+    <div class="section-block block-charging">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+      <div><h4>⚡ Logistica Zoe: Hub Susa</h4><strong>Susa (TO):</strong> Ricarica tassativa al 100% in AC 22 kW prima dell'ascesa in montagna. La pendenza consumerà molta energia; scollinerai il Moncenisio con circa il 45% di batteria, recuperando elettroni preziosi in discesa.</div>
+    </div>
+    <div class="section-block block-planb">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+      <div><h4>🔄 Variante Traffico Ferragosto</h4>Il valico alpino ad agosto può essere congestionato dai vacanzieri. Se riscontrate blocchi gravi, virate sul <strong>Tunnel del Fréjus</strong> (Pedaggio ~55€). Piatto, veloce e privo di incognite altimetriche.</div>
+    </div>
+  </article>
+
+  <article class="day-card" id="g2" itemprop="subTrip" itemscope itemtype="https://schema.org/TouristTrip">
+    <div class="day-header">
+      <span class="day-number">G2-G3</span>
+      <h3 class="day-title" itemprop="name">Trasferimento Nazionale verso la Normandia (Bourges/Rouen)</h3>
+      <span class="day-km">650 KM TOT</span>
+    </div>
+    <div class="guide-section">
+      <h4>🏛️ Guida Culturale: Il Gotico Splendente di Bourges e Rouen</h4>
+      <p>Questa tratta attraversa il cuore geografico e storico della Francia medievale.</p>
+      <ul>
+        <li><strong>Bourges (G2):</strong> Famosa per la mastodontica Cattedrale di Saint-Étienne (UNESCO), un capolavoro architettonico privo di transetto che regala un senso di spazio infinito. Bellissimo anche il Palazzo Jacques Cœur, dimora del tesoriere del Re e superbo esempio di architettura gotica civile.</li>
+        <li><strong>Rouen (G3):</strong> La "Città dai cento campanili", come la battezzò Victor Hugo. Qui la storia si respira in ogni angolo: camminerete sotto il <i>Gros-Horloge</i> (un immenso orologio astronomico del XIV secolo) e visiterete la Piazza del Mercato Vecchio, luogo esatto dove nel 1431 fu bruciata viva sul rogo <strong>Giovanna d'Arco</strong>. La Cattedrale di Notre-Dame è immortale grazie ai trenta dipinti con cui Claude Monet ne ritrasse la facciata a diverse ore del giorno per studiarne la luce.</li>
+        <li><strong>Sapori Locali:</strong> A Rouen entrate in una <i>Brasserie</i> e assaggiate il celebre anatroccolo alla rouennaise o fate scorta di <i>Sucre de Pomme</i> (caramelle tradizionali alla mela).</li>
+      </ul>
+    </div>
+    <div class="image-cover" style="background-image:url('https://images.unsplash.com/photo-1509840191024-457dd0088d64?auto=format&fit=crop&w=1200&q=80')" role="img" aria-label="La Cattedrale di Notre-Dame a Rouen">
+      <span class="img-caption">La Cattedrale di Notre-Dame a Rouen</span>
+    </div>
+    <div class="section-block block-charging">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+      <div><h4>⚡ Logistica Zoe: Crociera e Carica</h4>Velocità fissa a <strong>95 km/h</strong>. Ricarica del Giorno 2 a Roanne (parcheggio commerciale stabile). Ricarica del Giorno 3 a <strong>Chartres</strong>: agganciate l'auto in centro e usate il tempo per ammirare le celebri vetrate medievali dal colore unico ("Blu di Chartres").</div>
+    </div>
+  </article>
+
+  <article class="day-card" id="g4" itemprop="subTrip" itemscope itemtype="https://schema.org/TouristTrip">
+    <div class="day-header">
+      <span class="day-number">G4</span>
+      <h3 class="day-title" itemprop="name">Rouen ➔ Falesie di Étretat ➔ Honfleur ➔ Caen</h3>
+      <span class="day-km">180 KM</span>
+    </div>
+    <div class="guide-section">
+      <h4>🏛️ Guida Culturale: L'Impressionismo tra Mare e Storia</h4>
+      <p>Oggi si tocca la costa atlantica della Normandia, musa ispiratrice dei più grandi pittori impressionisti dell'800.</p>
+      <ul>
+        <li><strong>Étretat:</strong> Le monumentali falesie di gesso bianco che sprofondano verticalmente nel mare blu. La falesia d'Aval forma un arco naturale gigantesco che lo scrittore Guy de Maupassant paragonava a un elefante che immerge la proboscide nell'oceano. Questo è anche il teatro delle leggendarie avventure letterarie di Arsenio Lupino.</li>
+        <li><strong>Honfleur:</strong> Uno dei porti più fotogenici al mondo. Il <i>Vieux Bassin</i> (il vecchio bacino) è contornato da strette case alte sei piani rivestite di ardesia. Poco distante sorge la Chiesa di Sainte-Catherine, l'edificio religioso in legno più grande di Francia, costruito interamente dai maestri d'ascia navali dopo la Guerra dei Cent'anni.</li>
+        <li><strong>Sapori Locali:</strong> Fermatevi a Honfleur per un pranzo a base di <i>Moules-Frites</i> (cozze con patatine fritte) bagnate da un bicchiere di Sidro normanno fresco.</li>
+      </ul>
+    </div>
+    <div class="image-cover" style="background-image:url('https://images.unsplash.com/photo-1565011749877-674a9eb1cc85?auto=format&fit=crop&w=1200&q=80')" role="img" aria-label="L'incredibile arco calcareo di Étretat">
+      <span class="img-caption">L'incredibile arco calcareo di Étretat</span>
+    </div>
+    <div class="section-block block-charging">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+      <div><h4>⚡ Logistica Zoe: Parcheggio Fluviale ad Honfleur</h4>A Honfleur evitate i vicoli pedonali. Inserite nel navigatore il parcheggio di <strong>Quai de la Quarantaine</strong> (Rete Freshmile 22 kW). È la posizione migliore per caricare la macchina in tutta sicurezza e muoversi a piedi.</div>
+    </div>
+    <div class="section-block block-planb">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+      <div><h4>🔄 Piano B - Saturazione ad Étretat</h4>Il parcheggio di Criquetot si satura prestissimo ad agosto. Se l'area è bloccata, guidate fino a <strong>Bordeaux-Saint-Clair</strong>. Lasciate l'auto nel borgo rurale ed effettuate la discesa a piedi verso la costa tramite il sentiero panoramico selvaggio a picco sulle scogliere.</div>
+    </div>
+  </article>
+
+  <article class="day-card" id="g5" itemprop="subTrip" itemscope itemtype="https://schema.org/TouristTrip">
+    <div class="day-header">
+      <span class="day-number">G5</span>
+      <h3 class="day-title" itemprop="name">Caen ➔ Spiagge dello Sbarco ➔ Bayeux</h3>
+      <span class="day-km">90 KM</span>
+    </div>
+    <div class="guide-section">
+      <h4>🏛️ Guida Culturale: Il Giorno più Lungo e l'Arazzo della Conquista</h4>
+      <p>Una giornata ad altissimo impatto emotivo e storico, sospesa tra il 1944 e l'anno 1066.</p>
+      <ul>
+        <li><strong>Le Spiagge del D-Day:</strong> Visiterete <strong>Omaha Beach</strong>, teatro del sanguinoso sbarco americano del 6 giugno 1944. Sulle colline adiacenti sorge il toccante Cimitero Americano di Colleville-sur-Mer, con le sue 9.387 croci bianche di marmo di Carrara, perfettamente allineate su un prato verde smeraldo rivolto verso l'America. Ad <strong>Arromanches</strong> osserverete invece i giganteschi cassoni di cemento armato che formavano il leggendario porto artificiale Mulberry, rimasti miracolosamente intatti sul bagnasciuga.</li>
+        <li><strong>Bayeux:</strong> Risparmiata dai bombardamenti, questa cittadina conserva un centro storico intatto. Custodisce l'<strong>Arazzo di Bayeux</strong> (Patrimonio UNESCO): una tela ricamata dell'XI secolo lunga quasi 70 metri che racconta, come un fumetto medievale dettagliatissimo, la conquista dell'Inghilterra da parte di Guglielmo il Conquistatore.</li>
+        <li><strong>Sapori Locali:</strong> Siete nella patria del formaggio <i>Camembert di Normandia DOP</i> e del distillato di mela invecchiato, il <i>Calvados</i>. Perfetti per una degustazione serale.</li>
+      </ul>
+    </div>
+    <div class="image-cover" style="background-image:url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1200&q=80')" role="img" aria-label="La costa storica di Omaha Beach">
+      <span class="img-caption">La costa storica di Omaha Beach</span>
+    </div>
+    <div class="section-block block-planb">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+      <div><h4>🔄 Piano B - Evitare i Blocchi ad Arromanches</h4>La colonnina del cinema 360° ad Arromanches ad agosto è preda di camperisti o auto termiche in sosta vietata. Se occupata, guidate subito fino al porto di <strong>Port-en-Bessin</strong>: la stazione di ricarica della rete Izivia è defilata, protetta dai flussi turistici e altamente affidabile.</div>
+    </div>
+  </article>
+
+  <article class="day-card" id="g6" itemprop="subTrip" itemscope itemtype="https://schema.org/TouristTrip">
+    <div class="day-header">
+      <span class="day-number">G6</span>
+      <h3 class="day-title" itemprop="name">Bayeux ➔ Mont Saint-Michel</h3>
+      <span class="day-km">130 KM</span>
+    </div>
+    <div class="guide-section">
+      <h4>🏛️ Guida Culturale: Il Teatro delle Maree più Alte d'Europa</h4>
+      <p>Il Mont Saint-Michel sorge maestoso nel cuore di un'immensa baia, al confine esatto tra Normandia e Bretagna. È un luogo mistico, dove la natura e l'ingegno dell'uomo creano uno spettacolo unico.</p>
+      <ul>
+        <li><strong>La Meraviglia dell'Occidente:</strong> Arroccata sulla rocca sorge l'Abbazia Benedettina, un capolavoro gotico soprannominato "La Merveille" per l'arditezza delle sue strutture sospese sul vuoto. La baia è soggetta alle maree più imponenti d'Europa continentale: l'acqua si ritira per chilometri per poi ritornare alla velocità "di un cavallo al galoppo", isolando completamente il monte dalla terraferma.</li>
+        <li><strong>Sapori Locali:</strong> Il piatto leggendario del monte è la soffice e spumosa <i>Omelette de la Mère Poulard</i>, cotta su un grande focolare a legna aperto, oppure i biscotti tradizionali al burro salato (<i>Palets Bretons</i>).</li>
+      </ul>
+    </div>
+    <div class="image-cover" style="background-image:url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80')" role="img" aria-label="Mont Saint-Michel isolato dall'alta marea">
+      <span class="img-caption">Mont Saint-Michel isolato dall'alta marea</span>
+    </div>
+    <div class="insider-tip">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" style="width:20px;height:20px;flex-shrink:0"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+      <div><strong>🧭 Gestione delle Navette Serali:</strong> Sfruttare l'orario delle 18:30. I bus navetta che collegano i parcheggi remoti (P7/P8) riducono drasticamente le corse in tarda serata. Siate pronti a percorrere a piedi il suggestivo camminamento sulla diga (circa 45 minuti a tratta).</div>
+    </div>
+    <div class="section-block block-planb" style="background:var(--rose-500-light);border-color:#fca5a5;color:#991b1b">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+      <div><h4>⚠️ Divieto di Ricarica Costiera</h4>Le colonnine pubbliche nei parcheggi del Monte sono notoriamente inattive o danneggiate. <strong>Non arrivate a secco contando di caricare lì.</strong> Effettuate la carica totale al 100% ad Avranches prima di muovere la vettura.</div>
+    </div>
+  </article>
+
+  <article class="day-card" id="g7" itemprop="subTrip" itemscope itemtype="https://schema.org/TouristTrip">
+    <div class="day-header">
+      <span class="day-number">G7</span>
+      <h3 class="day-title" itemprop="name">Mont Saint-Michel ➔ Saint-Malo ➔ Cap Fréhel ➔ Lannion</h3>
+      <span class="day-km">180 KM</span>
+    </div>
+    <div class="guide-section">
+      <h4>🏛️ Guida Culturale: La Città dei Corsari e la Brughiera sull'Oceano</h4>
+      <p>Oggi si entra nel cuore della Bretagna marittima e selvaggia.</p>
+      <ul>
+        <li><strong>Saint-Malo:</strong> Una spettacolare fortezza di granito grigio interamente circondata dal mare. Fu la patria dei celebri <strong>Corsari</strong>, navigatori che depredavano le navi nemiche (soprattutto inglesi) con la regolare "lettera di corsa" firmata dal Re di Francia. Camminare lungo i bastioni fortificati offre viste mozzafiato sulle isole fortificate minori.</li>
+        <li><strong>Cap Fréhel:</strong> Uno dei paesaggi naturali più spettacolari di Francia. Scogliere di arenaria rosa alte 70 metri cadono a picco nell'oceano aperto, interamente ricoperte da una brughiera coloratissima di ginestre gialle ed erica viola. Poco distante sorge il monumentale <strong>Fort La Latte</strong>, un castello medievale del XIV secolo arroccato su uno sperone di roccia sospeso sulle onde.</li>
+        <li><strong>Sapori Locali:</strong> Siete nel tempio delle <i>Galettes de Sarrasin</i> (le crespelle salate di grano saraceno). Gustatene una farcita con uovo, prosciutto e formaggio, rigorosamente accompagnata da una tazza di Sidro bretone servito nelle tipiche tazze di ceramica (<i>bolée</i>).</li>
+      </ul>
+    </div>
+    <div class="image-cover" style="background-image:url('https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1200&q=80')" role="img" aria-label="Le mura fortificate della rocca di Saint-Malo">
+      <span class="img-caption">Le mura fortificate della rocca di Saint-Malo</span>
+    </div>
+    <div class="section-block block-charging">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+      <div><h4>⚡ Logistica Zoe: Sicurezza in Città</h4>Ricaricate l'auto a Saint-Malo (parcheggio intramurale coperto o colonnine della stazione) durante la visita a piedi. Non contate sulla colonnina del faro di Cap Fréhel: ad agosto è costantemente occupata dai turisti stranieri in viaggio.</div>
+    </div>
+  </article>
+
+  <article class="day-card" id="g8" itemprop="subTrip" itemscope itemtype="https://schema.org/TouristTrip">
+    <div class="day-header">
+      <span class="day-number">G8</span>
+      <h3 class="day-title" itemprop="name">Costa di Granito Rosa ➔ Josselin ➔ Carnac ➔ Vannes</h3>
+      <span class="day-km">210 KM</span>
+    </div>
+    <div class="guide-section">
+      <h4>🏛️ Guida Culturale: Castelli Rinascimentali e i Menhir della Preistoria</h4>
+      <p>La traversata verticale della Bretagna interna unisce leggende arturiane, pizzi di pietra e i misteri del Neolitico.</p>
+      <ul>
+        <li><strong>Josselin:</strong> Uno dei borghi più incantevoli della Bretagna interna. Il suo castello, tuttora abitato dai duchi di Rohan, possiede tre maestose torri medievali affacciate sul fiume Oust e una facciata interna che è un capolavoro del Rinascimento bretone, scolpita nel granito con la finezza di un pizzo.</li>
+        <li><strong>Carnac:</strong> Uno dei siti archeologici più importanti del pianeta. Qui sorgono gli <strong>allineamenti di Carnac</strong>: quasi 3.000 menhir eretti oltre 6.000 anni fa dalle popolazioni neolitiche, disposti in lunghissimi filari paralleli che si estendono nella brughiera per chilometri. Un sito molto più antico di Stonehenge o delle piramidi egizie.</li>
+        <li><strong>Vannes:</strong> Capitale del Golfo di Morbihan, stupisce per i suoi giardini perfettamente curati sotto i bastioni medievali intatti e per il centro storico ricco di coloratissime case a graticcio del XV secolo.</li>
+      </ul>
+    </div>
+    <div class="image-cover" style="background-image:url('https://images.unsplash.com/photo-1564594736624-def7a10ab047?auto=format&fit=crop&w=1200&q=80')" role="img" aria-label="La splendida fortezza fluviale di Josselin">
+      <span class="img-caption">La splendida fortezza fluviale di Josselin</span>
+    </div>
+    <div class="insider-tip">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" style="width:20px;height:20px;flex-shrink:0"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+      <div><strong>❌ Divieto Energetico a Carnac:</strong> Non ci sono punti di ricarica funzionanti vicino ai campi dei menhir. <strong>Dovete caricare l'auto nel nodo di Auray o a Vannes PRIMA</strong> di avviare l'esplorazione archeologica con il gruppo.</div>
+    </div>
+    <div class="section-block block-planb">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+      <div><h4>⚠️ Gestione Vento Contrario (>50 km/h)</h4>Se il vento atlantico soffia contro l'auto, i consumi esploderanno riducendo l'autonomia a 130 km. Fermatevi obbligatoriamente a fare una ricarica intermedia a <strong>Loudéac</strong> (parcheggio ipermercato E.Leclerc: colonnine trifase 22 kW ad alto isolamento) o a Pontivy.</div>
+    </div>
+  </article>
+
+  <article class="day-card" id="g9" itemprop="subTrip" itemscope itemtype="https://schema.org/TouristTrip">
+    <div class="day-header">
+      <span class="day-number">G9-12</span>
+      <h3 class="day-title" itemprop="name">Il Rientro Stradale (Valle della Loira e Lago di Annecy)</h3>
+      <span class="day-km">1110 KM TOT</span>
+    </div>
+    <div class="guide-section">
+      <h4>🏛️ Guida Culturale: I Castelli della Loira e la Venezia delle Alpi</h4>
+      <p>Il viaggio di rientro si trasforma in una splendida parata attraverso i grandi paesaggi della storia di Francia.</p>
+      <ul>
+        <li><strong>Saumur (G9):</strong> Splendida città adagiata sulla Loira. Il suo castello medievale, con le torri poligonali e le guglie bianche, sembra uscito direttamente da un libro di fiabe miniate. La zona è celebre nel mondo per le sue abitazioni troglodite (interi villaggi e cantine scavati nella roccia di tufo bianco).</li>
+        <li><strong>Annecy (G11):</strong> Conosciuta come la "Venezia delle Alpi" per i suggestivi canali fioriti che attraversano il borgo medievale colorato. Al centro del canale sorge il <i>Palais de l'Île</i>, un'antica prigione in pietra a forma di prua di nave che divide le acque. Il lago di Annecy è celebre per essere lo specchio d'acqua alpino più puro e trasparente d'Europa.</li>
+        <li><strong>Sapori Locali:</strong> A Saumur brindate alla vacanza con un bicchiere di spumante metodo classico <i>Saumur Brut DOP</i> invecchiato nelle cantine di tufo. Ad Annecy salutate la Francia con una favolosa <i>Fondue aux Trois Fromages</i> d'alta quota.</li>
+      </ul>
+    </div>
+    <div class="image-cover" style="background-image:url('https://images.unsplash.com/photo-1543832903-a3b089f1f0c5?auto=format&fit=crop&w=1200&q=80')" role="img" aria-label="L'incanto medievale dei canali di Annecy">
+      <span class="img-caption">L'incanto medievale dei canali di Annecy</span>
+    </div>
+    <div class="insider-tip">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" style="width:20px;height:20px;flex-shrink:0"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+      <div><strong>📐 Regole Stradali di Rientro (G9 & G11):</strong><br>
+      • <strong>G9 (Falsopiano Loira):</strong> Dopo Angers la strada sale in modo impercettibile ma costante. Restate a 90 km/h in prima corsia. Sfruttate una ricarica cuscinetto di 20 minuti a <strong>La Flèche</strong> (parcheggio dello zoo o del municipio).<br>
+      • <strong>G11 (Salita ad Annecy):</strong> Affronterete 400 metri di dislivello verticale. Caricate al 100% a <strong>Chambéry (Les Hauts de Chambéry)</strong> all'Auchan (rete Izivia 22 kW). Salite ad Annecy a 80 km/h stabili. <strong>Vietato l'uso del Cruise Control in salita</strong>. Dormite fuori dal carissimo centro a <strong>Cran-Gevrier</strong> per mantenere le tariffe low-cost e usate le colonnine della stazione ferroviaria.</div>
+    </div>
+  </article>
+</main>
+
+<aside class="sidebar" role="complementary" aria-label="Informazioni pratiche">
+  <details open>
+    <summary>Dati Tecnici</summary>
+    <div style="display:flex;flex-direction:column;gap:2rem">
+      <div class="card" style="border-left-color:#a855f7">
+        <h3>👥 Logistica Camere (2-4 Persone)</h3>
+        <p style="font-size:.85rem;color:var(--slate-700);margin-bottom:.75rem">Le catene hotel low-cost (<i>Ibis Budget, Première Classe, hotelF1</i>) ospitano massimo <strong>3 persone</strong> a stanza.</p>
+        <ul class="spec-list">
+          <li><span class="label">Se sarete in 2-3:</span><span class="val">1 Camera / Notte</span></li>
+          <li><span class="label">Se sarete in 4:</span><span class="val" style="color:var(--rose-600)">2 Camere / Notte</span></li>
+        </ul>
+        <p style="font-size:.8rem;margin-top:.75rem;font-style:italic;color:#64748b">*Se 4 persone, il budget alloggi si raddoppia (~1.300€ totali), ma le ricariche rimangono identiche e divise per 4.*</p>
+      </div>
+      <div class="card card-danger">
+        <h3>⚠️ Allarme Tecnico Messa a Terra</h3>
+        <p style="font-size:.9rem;margin-bottom:1rem;font-weight:500">Il caricatore interno <i>Caméléon</i> della Renault Zoe blocca l'energia se rileva micro-variazioni nell'isolamento della colonnina.</p>
+        <p style="font-size:.9rem;color:var(--rose-600);font-weight:700;background:#fff;padding:.75rem;border-radius:8px;border:1px solid #fca5a5">Se visualizzi l'errore "Ricarica Impossibile", NON perdere tempo. Abbandona la colonnina rurale e dirigiti su impianti commerciali stabili: stazioni Izivia, Auchan, Leclerc, Carrefour.</p>
+      </div>
+      <div class="card card-charging">
+        <h3>📇 Tessere RFID Obbligatorie</h3>
+        <p style="font-size:.85rem;margin-bottom:1rem;color:#475569">Nelle valli interne della Bretagna e nel Cotentin rurale, il 4G salta costantemente. Le app su smartphone saranno bloccate. Ordinate subito i pass fisici a casa:</p>
+        <ul class="spec-list">
+          <li><span class="label">Chargemap Pass</span><span class="val">14,90€ (Universale)</span></li>
+          <li><span class="label">Freshmile RFID</span><span class="val">4,99€ (Top per 22kW)</span></li>
+          <li><span class="label">Izivia Card</span><span class="val">Gratis (7-10gg consegna)</span></li>
+        </ul>
+      </div>
+      <div class="card card-tech">
+        <h3>📋 Configurazione Macchina</h3>
+        <ul class="spec-list">
+          <li><span class="label">Batteria Netta</span><span class="val">45 kWh (Usata)</span></li>
+          <li><span class="label">Cavo Richiesto</span><span class="val" style="color:var(--emerald-500)">Tipo 2 Trifase 32A</span></li>
+          <li><span class="label">Consumo Target</span><span class="val">17 kWh / 100 KM</span></li>
+          <li><span class="label">Finestra di Sicurezza</span><span class="val">15% - 85%</span></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</aside>
+</div>
+
+<section class="data-grid" aria-label="Dati pratici di viaggio">
+  <h2>📊 Dati Pratici e Consigli Utili</h2>
+  <div class="info-card">
+    <h4>💰 Pedaggi Stimati</h4>
+    <ul>
+      <li><strong>Tunnel Fréjus</strong> (piano B): ~55€</li>
+      <li><strong>Autostrade Francia</strong>: ~€80-100 totali</li>
+      <li><strong>Totale stimato</strong>: ~€90-110</li>
+      <li><strong>Costo ricariche</strong>: ~€4-7 a sessione 22kW</li>
+    </ul>
+  </div>
+  <div class="info-card">
+    <h4>🆘 Numeri Emergenza</h4>
+    <ul>
+      <li><strong>Emergenza Europa</strong>: 112</li>
+      <li><strong>Polizia Francese</strong>: 17</li>
+      <li><strong>Pompieri Francia</strong>: 18</li>
+      <li><strong>Ambulanza (SAMU)</strong>: 15</li>
+      <li><strong>Soccorso Autostradale</strong>: da bornes arancioni ogni 2 km</li>
+    </ul>
+  </div>
+  <div class="info-card">
+    <h4>🗣️ Frasi Francesi Essenziali</h4>
+    <ul>
+      <li><strong>Bonjour / Bonsoir</strong> — sempre al primo ingresso</li>
+      <li><strong>Merci, au revoir</strong> — mai dimenticare</li>
+      <li><strong>Où est la borne de recharge?</strong> — Dov'è la colonnina?</li>
+      <li><strong>Pardon, je ne parle pas français</strong> — Scusi, non parlo francese</li>
+      <li><strong>L'addition, s'il vous plaît</strong> — Il conto, per favore</li>
+    </ul>
+  </div>
+  <div class="info-card">
+    <h4>🌊 Orari Marea Mont Saint-Michel</h4>
+    <ul>
+      <li><strong>Controllare il giorno prima</strong>: <a href="https://maree.info" target="_blank" rel="noopener">maree.info</a></li>
+      <li><strong>Alta marea spettacolare</strong>: coefficienti >90</li>
+      <li><strong>Maree vive 2026</strong>: 8-10 ago, 22-24 ago</li>
+      <li><strong>Attenzione</strong>: non avventurarsi nella baia senza guida certificata</li>
+    </ul>
+  </div>
+  <div class="info-card">
+    <h4>🌤️ Meteo Regionale</h4>
+    <ul>
+      <li><strong>Normandia/Bretagna</strong>: instabile, 17-24°C ad agosto</li>
+      <li><strong>Precipitazioni</strong>: frequenti ma brevi. Portare K-way</li>
+      <li><strong>Vento</strong>: costante sulla costa, raffiche fino a 60 km/h</li>
+      <li><strong>Check meteo</strong>: <a href="https://meteofrance.com" target="_blank" rel="noopener">meteofrance.com</a></li>
+    </ul>
+  </div>
+  <div class="info-card">
+    <h4>🚗 Consigli Stradali</h4>
+    <ul>
+      <li><strong>Angers ➔ Le Mans</strong>: falsopiano consuma batteria</li>
+      <li><strong>80 km/h</strong>: limite nazionale su strade secondarie</li>
+      <li><strong>Priorité à droite</strong>: nei villaggi, chi viene da destra ha precedenza</li>
+      <li><strong>Gilet giallo + triangolo</strong>: obbligatori a bordo</li>
+      <li><strong>Alcol test</strong>: obbligatorio in auto (mai scaduto)</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="france-footer" role="contentinfo">
+  <p>Master Guide & Road Book Stradale Professionale per Francesco e Gruppo — Versione 2.0.</p>
+  <p style="margin-top:.5rem;font-size:.8rem">Unione perfetta tra ingegneria di ricarica elettrica e cultura del territorio francese.</p>
+</footer>
+
+</div><!-- /#france-trip -->
+
+<!-- ═══════════════════ TRIP 3: CAMARGUE ═══════════════════ -->
+<div class="trip-container" id="camargue-trip">
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="hero-content reveal">
+    <span class="hero-badge">🌿 Francia del Sud</span>
+    <h1>Camargue<br><strong>4 Giorni Selvaggi</strong></h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">Fenicotteri, cavalli bianchi, spiagge infinite. Tutto a portata di auto e bici, con una base fissa e zero stress.</p>
+    <div class="hero-stats">
+      <div class="hero-stat reveal reveal-delay-1"><span class="num">4</span><span class="lbl">Giorni</span></div>
+      <div class="hero-stat reveal reveal-delay-2"><span class="num">190€</span><span class="lbl">Budget pp</span></div>
+      <div class="hero-stat reveal reveal-delay-2"><span class="num">8</span><span class="lbl">Ristoranti</span></div>
+      <div class="hero-stat reveal reveal-delay-3"><span class="num">0</span><span class="lbl">Stress</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scorri per scoprire</div>
+</section>
+
+<nav class="camargue-nav" id="cam-nav">
+  <a href="#cam-map-section">🗺️ Mappa</a>
+  <a href="#cam-intro">Base</a>
+  <a href="#cam-day1">G1</a>
+  <a href="#cam-day2">G2</a>
+  <a href="#cam-day3">G3</a>
+  <a href="#cam-day4">G4</a>
+  <a href="#cam-food">Cibo</a>
+  <a href="#cam-budget">Budget</a>
+  <a href="#cam-safety">Sicurezza</a>
+</nav>
+
+<section id="cam-map-section" class="cam-section" style="padding-top:2rem">
+  <div class="section-kicker reveal">🗺️ Mappa</div>
+  <h2 class="section-title reveal">Percorso <strong>Interattivo</strong></h2>
+  <p class="section-sub reveal">Scorri i giorni — la mappa si aggiorna da sola con i marker del giorno corrente.</p>
+  <div class="map-card reveal" style="margin-bottom:0">
+    <div class="map-container" id="map-cam-single"></div>
+    <div class="map-footer" id="cam-map-footer">
+      <span class="map-label" id="cam-map-label">📍 Tutti i giorni</span>
+      <a class="nav-btn" id="cam-map-link" href="https://www.google.com/maps/dir/?api=1&origin=Saintes-Maries-de-la-Mer&destination=Saintes-Maries-de-la-Mer&travelmode=driving" target="_blank" rel="noopener">
+        <span class="g-icon">G</span> Naviga con Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="cam-intro" class="cam-section">
+  <div class="section-kicker reveal">🏠 Alloggio</div>
+  <h2 class="section-title reveal">Base <strong>Fissa</strong></h2>
+  <p class="section-sub reveal">Un unico alloggio, quattro giorni ad anello. Niente valigie da fare e disfare.</p>
+  <div class="intro-card reveal">
+    <div class="icon-big">📍</div>
+    <div>
+      <h3>920 Chemin Bas des Launes</h3>
+      <p>Saintes-Maries-de-la-Mer — posizione perfetta, al centro esatto della Camargue. Ogni giorno si esce in una direzione diversa e la sera si è già a casa. Raggio massimo 40 minuti di auto (tranne il rientro del Giorno 1 da Piémanson: 1h10, vedi nota).</p>
+    </div>
+  </div>
+</section>
+
+<section id="cam-day1" class="cam-section">
+  <div class="section-kicker reveal">Giorno 1</div>
+  <h2 class="section-title reveal">Verso <strong>Est</strong></h2>
+  <p class="section-sub reveal">Arles, saline &amp; spiaggia — la porta romana della Camargue.</p>
+  <div class="photo-strip reveal">
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1569288090663-2e65f8c7ef68?w=600&q=80'), url('https://picsum.photos/seed/arles1/600/450')"></div>
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1623165795154-4e7e4a3b8d4b?w=600&q=80'), url('https://picsum.photos/seed/salt/600/450')"></div>
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1598903251860-69314d5d8ccd?w=600&q=80'), url('https://picsum.photos/seed/camargue1/600/450')"></div>
+  </div>
+  <div class="day-card reveal">
+    <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1569288090663-2e65f8c7ef68?w=800&q=85')" loading="lazy">
+      <span class="day-tag">🚗 35 min</span>
+    </div>
+    <div class="day-body">
+      <h3>Arles — la porta romana</h3>
+      <div class="day-route">Mattina</div>
+      <div class="stop"><span class="emoji">🅿️</span><span class="txt">Parcheggio gratuito <strong>Parking des Lices</strong>, in centro.</span></div>
+      <div class="stop"><span class="emoji">🏟️</span><span class="txt"><strong>Anfiteatro romano</strong> — patrimonio UNESCO, visto da fuori è già spettacolare.</span></div>
+      <div class="stop"><span class="emoji">☕</span><span class="txt">Caffè in <strong>Place du Forum</strong>, la piazza dipinta da Van Gogh.</span></div>
+      <div class="stop"><span class="emoji">🍽️</span><span class="txt">Pranzo: <strong>Le Galoubet</strong> <span class="price-tag">18€</span> — menu fisso, daube de taureau o poulet provençale.</span></div>
+    </div>
+  </div>
+  <div class="day-card reveal">
+    <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1623165795154-4e7e4a3b8d4b?w=800&q=85')" loading="lazy">
+      <span class="day-tag">🚗 25 min andata / 1h10 rientro</span>
+    </div>
+    <div class="day-body">
+      <h3>Salin-de-Giraud &amp; Plage de Piémanson</h3>
+      <div class="day-route">Pomeriggio &amp; tardo pomeriggio</div>
+      <div class="stop"><span class="emoji">🏔️</span><span class="txt"><strong>Montagne di sale</strong> — cumuli bianchi alti 10 metri, paesaggio lunare.</span></div>
+      <div class="stop"><span class="emoji">🏖️</span><span class="txt"><strong>Plage de Piémanson</strong> — selvaggia, dune immense, parcheggio gratuito. Mezza giornata di mare. Porta acqua.</span></div>
+      <div class="stop warning"><span class="emoji">⚠️</span><span class="txt"><strong>Attenzione al rientro:</strong> dalla spiaggia a Saintes-Maries in linea d'aria sono pochi km, ma non esistono ponti a sud sull'Étang de Vaccarès. Devi risalire quasi fino ad Arles (zona Albaron) e poi scendere lungo la D570 — calcola <strong>circa 1 ora e 10 minuti</strong> di auto. Parti dalla spiaggia per tempo!</span></div>
+      <div class="stop"><span class="emoji">🍽️</span><span class="txt">Cena: <strong>L'Estrambord</strong> (rientro a Saintes-Maries) <span class="price-tag">19€</span> — menu fisso, gardianne de taureau, bistrot camarghese autentico. A due passi da casa.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cam-day2" class="cam-section">
+  <div class="section-kicker reveal">Giorno 2</div>
+  <h2 class="section-title reveal">A due <strong>Ruote</strong></h2>
+  <p class="section-sub reveal">Fenicotteri, stagni &amp; Saintes-Maries — la giornata più intensa ma anche la più memorabile.</p>
+  <div class="photo-strip reveal">
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1552871418-b4543884a8b3?w=600&q=80'), url('https://picsum.photos/seed/flamingo2/600/450')"></div>
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600&q=80'), url('https://picsum.photos/seed/bike1/600/450')"></div>
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80'), url('https://picsum.photos/seed/bike2/600/450')"></div>
+  </div>
+  <div class="day-card reveal">
+    <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1552871418-b4543884a8b3?w=800&q=85')" loading="lazy">
+      <span class="day-tag">🚲 Bici</span>
+    </div>
+    <div class="day-body">
+      <h3>Parco Ornitologico &amp; Digue à la Mer</h3>
+      <div class="day-route">Mattina &amp; pomeriggio</div>
+      <div class="stop"><span class="emoji">🚲</span><span class="txt">Noleggio bici da <strong>Le Vélo Bleu</strong> in paese <span class="price-tag">15€/giorno</span> — prenota il giorno prima al telefono.</span></div>
+      <div class="stop"><span class="emoji">🦩</span><span class="txt"><strong>Parc Ornithologique du Pont de Gau</strong> <span class="price-tag">10,50-12€</span> — fenicotteri rosa a due metri, sentieri in legno (2-3 km a piedi), 1-2 ore. Arriva alle 9 che è fresco.</span></div>
+      <div class="stop"><span class="emoji">🍽️</span><span class="txt">Pranzo: <strong>Le Fournelet</strong> <span class="price-tag">16€</span> — tellines saltate e riz de Camargue allo zafferano. Pieno di camarghesi veri.</span></div>
+      <div class="stop"><span class="emoji">🚲</span><span class="txt">Percorso <strong>Digue à la Mer</strong> verso est — 20 km andata/ritorno, sterrata compatta, pianeggiante, tra stagni rosa e fenicotteri selvatici. Ti fermi dove vuoi.</span></div>
+      <div class="stop warning"><span class="emoji">⚠️</span><span class="txt"><strong>Giornata intensa:</strong> tra il parco (2-3 km a piedi) e la pedalata (20 km) si accumula fatica. Sulla Digue c'è <strong>0% di ombra</strong> e spesso soffia il Maestrale (Mistral) — col vento contrario quei 20 km sembrano 40. <strong>Porta litri d'acqua e crema solare.</strong></span></div>
+      <div class="stop"><span class="emoji">🍦</span><span class="txt">Rientro in paese, gelato da <strong>Chez Juliette</strong>.</span></div>
+      <div class="stop"><span class="emoji">🥂</span><span class="txt">Aperitivo: pastis al porto <span class="price-tag">3€</span> con olive.</span></div>
+      <div class="stop"><span class="emoji">🍽️</span><span class="txt">Cena: <strong>La Casa Romana</strong> <span class="price-tag">10-14€</span> — pizza forno a legna, serata easy.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cam-day3" class="cam-section">
+  <div class="section-kicker reveal">Giorno 3</div>
+  <h2 class="section-title reveal">Verso <strong>Ovest</strong></h2>
+  <p class="section-sub reveal">Fortezze, saline rosa &amp; dune — la Petite Camargue.</p>
+  <div class="photo-strip reveal">
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=600&q=80'), url('https://picsum.photos/seed/aiguesmortes/600/450')"></div>
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80'), url('https://picsum.photos/seed/beach3/600/450')"></div>
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1559753656-5a2c6e5cfae4?w=600&q=80'), url('https://picsum.photos/seed/salins/600/450')"></div>
+  </div>
+  <div class="day-card reveal">
+    <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=800&q=85')" loading="lazy">
+      <span class="day-tag">🚗 40 min</span>
+    </div>
+    <div class="day-body">
+      <h3>Tour Carbonnière &amp; Aigues-Mortes</h3>
+      <div class="day-route">Mattina</div>
+      <div class="stop"><span class="emoji">🗼</span><span class="txt"><strong>Tour Carbonnière</strong> — gratis, deviazione di 2 minuti, passerella nel canneto e torre medievale.</span></div>
+      <div class="stop"><span class="emoji">🏰</span><span class="txt"><strong>Aigues-Mortes</strong> — cittadella perfettamente conservata, camminata sulle remparts <span class="price-tag">11-12€</span>, vista pazzesca sulle saline rosa.</span></div>
+      <div class="stop"><span class="emoji">🍽️</span><span class="txt">Pranzo: <strong>La Camargue Gourmande</strong> <span class="price-tag">20€</span> — moules marinières e fougasse d'Aigues-Mortes fatta in casa.</span></div>
+    </div>
+  </div>
+  <div class="day-card reveal">
+    <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=85')" loading="lazy">
+      <span class="day-tag">🚗 10 min</span>
+    </div>
+    <div class="day-body">
+      <h3>Salins du Midi &amp; Pointe de l'Espiguette</h3>
+      <div class="day-route">Pomeriggio &amp; tramonto</div>
+      <div class="stop"><span class="emoji">💗</span><span class="txt"><strong>Salins du Midi</strong> <span class="price-tag">~10€</span> — l'acqua rosa vera delle saline. Oppure salta e vai direttamente al mare.</span></div>
+      <div class="stop"><span class="emoji">🏖️</span><span class="txt"><strong>Pointe de l'Espiguette</strong> (Le Grau-du-Roi, 10 min) — dunone selvaggio, sabbia fine, tramonto sul mare. Uno dei lidi più incontaminati d'Europa.</span></div>
+      <div class="stop"><span class="emoji">🍽️</span><span class="txt">Cena: <strong>L'Oustau Camarguen</strong> (rientro a Saintes-Maries) <span class="price-tag">23€</span> — antipasti di mare e riz de Camargue. Serata più curata senza esagerare.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cam-day4" class="cam-section">
+  <div class="section-kicker reveal">Giorno 4</div>
+  <h2 class="section-title reveal">Camargue <strong>Autentica</strong></h2>
+  <p class="section-sub reveal">Manade, canneti &amp; rientro — l'anima più vera della regione.</p>
+  <div class="photo-strip reveal">
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1553284965-83eb992cacba?w=600&q=80'), url('https://picsum.photos/seed/horses/600/450')"></div>
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1571210862248-1238a5a0ff86?w=600&q=80'), url('https://picsum.photos/seed/reeds/600/450')"></div>
+    <div class="strip-img" style="background-image:url('https://images.unsplash.com/photo-1534777410147-084a4608706e?w=600&q=80'), url('https://picsum.photos/seed/camargue4/600/450')"></div>
+  </div>
+  <div class="day-card reveal">
+    <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1553284965-83eb992cacba?w=800&q=85')" loading="lazy">
+      <span class="day-tag">🚗 20 min</span>
+    </div>
+    <div class="day-body">
+      <h3>Manade des Baumelles</h3>
+      <div class="day-route">Mattina</div>
+      <div class="stop"><span class="emoji">🐎</span><span class="txt"><strong>Giro in calesse</strong> tra tori e cavalli bianchi <span class="price-tag">8-10€</span> — orari fissi la mattina, prenota il giorno prima. Esperienza vera, lontano dal turismo di massa.</span></div>
+      <div class="stop"><span class="emoji">🍽️</span><span class="txt">Pranzo: <strong>La Grange de Gallician</strong> a Gallician <span class="price-tag">14€</span> — menu operaio, gardianne de taureau superba, servono anche i guardiani veri. A 10 minuti dalla manade.</span></div>
+    </div>
+  </div>
+  <div class="day-card reveal">
+    <div class="day-img" style="background-image:url('https://images.unsplash.com/photo-1571210862248-1238a5a0ff86?w=800&q=85')" loading="lazy">
+      <span class="day-tag">🚗 15 min</span>
+    </div>
+    <div class="day-body">
+      <h3>Centre du Scamandre &amp; Saint-Gilles</h3>
+      <div class="day-route">Pomeriggio &amp; partenza</div>
+      <div class="stop"><span class="emoji">🌾</span><span class="txt"><strong>Centre du Scamandre</strong> — passerella galleggianti nel canneto, gratuito o pochi euro, pace assoluta, turisti quasi zero. Molto più intimo del Pont de Gau.</span></div>
+      <div class="stop"><span class="emoji">☕</span><span class="txt">Sosta a <strong>Saint-Gilles</strong> — caffè davanti alla facciata dell'Abbazia UNESCO, poi 5 minuti e sei sull'autostrada A54 per il rientro.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cam-food" class="cam-section">
+  <div class="section-kicker reveal">🍽️ Gastronomia</div>
+  <h2 class="section-title reveal">Mangiare <strong>Bene</strong></h2>
+  <p class="section-sub reveal">Spendendo poco. Perché in Camargue il lusso sta nella materia prima, non nel conto.</p>
+  <h3 class="reveal" style="color:var(--deep);margin-bottom:1.2rem;font-size:1.05rem;font-weight:700;">Assaggia assolutamente</h3>
+  <div class="taste-strip reveal" style="margin-bottom:3rem;">
+    <span class="taste-chip">🐂 Gardianne de taureau</span>
+    <span class="taste-chip">🐚 Tellines</span>
+    <span class="taste-chip">🍚 Riz rouge de Camargue</span>
+    <span class="taste-chip">🐟 Poutargue</span>
+    <span class="taste-chip">🍊 Fougasse d'Aigues-Mortes</span>
+    <span class="taste-chip">🍷 Vin des Sables</span>
+    <span class="taste-chip">🧄 Brandade de morue</span>
+    <span class="taste-chip">🥘 Daube de taureau</span>
+  </div>
+  <h3 class="reveal" style="color:var(--deep);margin-bottom:1rem;font-size:1.05rem;font-weight:700;">Ristoranti vicino casa per le 4 sere</h3>
+  <div class="resto-grid">
+    <div class="resto-card reveal reveal-delay-1">
+      <div class="evening">Sera 1</div>
+      <h4>L'Estrambord</h4>
+      <div class="desc">Gardianne de taureau, bistrot camarghese autentico</div>
+      <div class="price">19€ menu</div>
+    </div>
+    <div class="resto-card reveal reveal-delay-1">
+      <div class="evening">Sera 2</div>
+      <h4>La Casa Romana</h4>
+      <div class="desc">Pizza forno a legna, serata easy</div>
+      <div class="price">10-14€</div>
+    </div>
+    <div class="resto-card reveal reveal-delay-2">
+      <div class="evening">Sera 3</div>
+      <h4>L'Oustau Camarguen</h4>
+      <div class="desc">Antipasti di mare e riz de Camargue</div>
+      <div class="price">23€ menu</div>
+    </div>
+    <div class="resto-card reveal reveal-delay-2">
+      <div class="evening">Sera 4</div>
+      <h4>Le Fournelet</h4>
+      <div class="desc">Tellines, brandade, pieno di camarghesi veri</div>
+      <div class="price">16€ menu</div>
+    </div>
+  </div>
+  <div class="tip-box reveal" style="margin-top:2rem;">
+    💡 <strong>Regola d'oro:</strong> se il menu è tradotto in 5 lingue, scappa. I menu fissi a pranzo sono quasi sempre sotto i 20€. Se una sera vuoi stare leggero: prendi fougasse, formaggio di capra e un bicchiere di Vin des Sables e mangiateli nel giardino — con quel silenzio fai la serata migliore del ristorante.
+  </div>
+</section>
+
+<section id="cam-budget" class="cam-section">
+  <div class="section-kicker reveal">💰 Costi</div>
+  <h2 class="section-title reveal"><strong>Budget</strong></h2>
+  <p class="section-sub reveal">A persona, escluso alloggio e carburante. Prezzi aggiornati 2026.</p>
+  <div class="intro-card reveal" style="margin-bottom:2rem;">
+    <div style="width:100%;">
+      <div class="budget-row">
+        <span class="budget-label">🍽️ Pasti (pranzi + cene + aperitivi)</span>
+        <div class="budget-bar-wrap"><div class="budget-bar food" style="width:78%">~140-180€</div></div>
+      </div>
+      <div class="budget-row">
+        <span class="budget-label">🎯 Attività (bici, ingressi, manade)</span>
+        <div class="budget-bar-wrap"><div class="budget-bar activities" style="width:27%">~50-60€</div></div>
+      </div>
+      <div class="budget-total">
+        <span class="big-num">190-240€</span>
+        <span class="per-day">Totale 4 giorni &nbsp;·&nbsp; 48-60€ al giorno</span>
+      </div>
+    </div>
+  </div>
+  <p class="tip-box reveal" style="text-align:center;">
+    💡 I menu fissi a pranzo costano quasi sempre meno di 20€. La sera si sta sui 20-25€. Con 50€ al giorno si mangia bene, ci si muove e si visita tutto.
+  </p>
+</section>
+
+<section id="cam-safety" class="cam-section">
+  <div class="section-kicker reveal">⚠️ Praticità</div>
+  <h2 class="section-title reveal"><strong>Sicurezza</strong></h2>
+  <p class="section-sub reveal">Furti opportunistici — niente paranoia, solo qualche regola facile.</p>
+  <div class="safety-grid">
+    <div class="safety-card reveal">
+      <span class="emoji">🚗</span>
+      <h4>In auto</h4>
+      <p>Mai lasciare nulla in vista — borse, zaini, giacche, GPS, monetine. Zero. Neanche 5 minuti. Nascondi tutto nel bagagliaio <strong>prima</strong> di arrivare al parcheggio, non quando parcheggi. Vale doppio a Piémanson ed Espiguette.</p>
+    </div>
+    <div class="safety-card reveal reveal-delay-1">
+      <span class="emoji">🚲</span>
+      <h4>In bici</h4>
+      <p>Lucchetto sempre, anche per 2 minuti per comprare acqua. Non lasciare borse nel cestino. Non lasciare la bici incustodita sulle dighe isolate.</p>
+    </div>
+    <div class="safety-card reveal reveal-delay-2">
+      <span class="emoji">🏠</span>
+      <h4>In alloggio</h4>
+      <p>Porta documenti e soldi sempre con te. La sera chiudi tutto, anche in case rurali. Al rientro svuota l'auto e porta dentro tutto.</p>
+    </div>
+    <div class="safety-card reveal reveal-delay-3">
+      <span class="emoji">📱</span>
+      <h4>In città</h4>
+      <p>Niente telefono in tasca posteriore nei mercati affollati. Zainetto sempre davanti nei vicoli di Arles e Aigues-Mortes. Non lasciare borsa sulla sedia al ristorante all'aperto.</p>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:2.5rem;padding:1rem;font-size:0.88rem;color:var(--muted);" class="reveal">
+    ✅ La Camargue è sicura — zona di turismo tranquillo. I furti sono <strong style="color:#1a3c40;">opportunisti</strong>: vetro rotto per uno zaino in vista, borsa dimenticata sulla panchina. Basta non offrire occasioni.
+  </p>
+</section>
+
+<footer class="cam-footer">
+  <p class="footer-tagline">🐎 Camargue &nbsp;·&nbsp; 4 Giorni Selvaggi</p>
+  <p>Buon viaggio! &nbsp;·&nbsp; Aprile-Settembre 2026</p>
+</footer>
+
+</div><!-- /#camargue-trip -->
+
+<!-- ── Back to Top ── -->
+<div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</div>
+
+<!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ────────────────────────────────────────────
+   TAB SWITCHING
+   ──────────────────────────────────────────── */
+var currentTrip = 'alsace';
+var alsaceMap = null;
+var franceMap = null;
+var camargueMap = {};
+var alsaceMapInitialized = false;
+var franceMapInitialized = false;
+var camargueMapInitialized = false;
+
+function switchTrip(tripId) {
+  if (currentTrip === tripId) return;
+  currentTrip = tripId;
+
+  document.querySelectorAll('.tab-bar button').forEach(function(btn) {
+    btn.classList.toggle('active', btn.dataset.trip === tripId);
+  });
+
+  document.getElementById('alsace-trip').classList.toggle('active', tripId === 'alsace');
+  document.getElementById('france-trip').classList.toggle('active', tripId === 'france');
+  document.getElementById('camargue-trip').classList.toggle('active', tripId === 'camargue');
+
+  if (tripId === 'camargue') {
+    document.body.style.background = '#fdf6ec';
+    document.body.style.color = '#2c2c2c';
+  } else if (tripId === 'alsace') {
+    document.body.style.background = '#fefaf6';
+    document.body.style.color = '#2c1810';
+  } else {
+    document.body.style.background = '#f8fafc';
+    document.body.style.color = '#334155';
+  }
+
+  setTimeout(function() {
+    if (tripId === 'alsace' && alsaceMap) alsaceMap.invalidateSize();
+    if (tripId === 'france' && franceMap) franceMap.invalidateSize();
+    if (tripId === 'camargue') {
+      if (camargueMap.single) camargueMap.single.invalidateSize();
+      if (!camargueMapInitialized) initCamargueMaps();
+    }
+  }, 150);
+
+  if (tripId === 'alsace' && !alsaceMapInitialized) { initAlsaceMap(); }
+  if (tripId === 'france' && !franceMapInitialized) { initFranceMap(); }
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* ────────────────────────────────────────────
+   ALSAZIA MAP
+   ──────────────────────────────────────────── */
+function initAlsaceMap() {
+  if (typeof L === 'undefined' || alsaceMapInitialized) return;
+  alsaceMapInitialized = true;
+
+  var map = L.map('map', { scrollWheelZoom: false }).setView([47.5, 7.8], 8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://openstreetmap.org/copyright">OSM</a>',
+    maxZoom: 18
+  }).addTo(map);
+  alsaceMap = map;
+
+  var dayColors = {
+    1: '#8b2252', 2: '#a8325e', 3: '#c4456a', 4: '#d4627e',
+    5: '#2d5a27', 6: '#3d7a35', 7: '#4c9a43', 8: '#c9a96e'
+  };
+
+  var locations = [
+    { name: 'Capriate San Gervasio 🏠', lat: 45.6078, lng: 9.4875, day: 1, type: 'start' },
+    { name: 'Chiasso — Bivio Gottardo/San Bernardino', lat: 45.8333, lng: 9.0333, day: 1 },
+    { name: 'Colmar — Petite Venise', lat: 48.0794, lng: 7.3585, day: 2 },
+    { name: 'Bergheim — Mura Medievali', lat: 48.2053, lng: 7.3619, day: 2 },
+    { name: 'Riquewihr', lat: 48.1667, lng: 7.2970, day: 2 },
+    { name: 'Kientzheim — Confrérie Saint-Étienne', lat: 48.1358, lng: 7.2856, day: 2 },
+    { name: 'Eguisheim — Borgo Notturno', lat: 48.0428, lng: 7.3064, day: 2 },
+    { name: 'Ribeauvillé — Pâtisserie Gilg', lat: 48.1953, lng: 7.3183, day: 3 },
+    { name: 'Haut-Kœnigsbourg — Castello', lat: 48.2494, lng: 7.3439, day: 3 },
+    { name: 'Strasburgo — Cattedrale', lat: 48.5833, lng: 7.7458, day: 4 },
+    { name: 'Baden-Baden', lat: 48.7606, lng: 8.2400, day: 5 },
+    { name: 'Mummelsee — Lago Glaciale', lat: 48.5825, lng: 8.2033, day: 5 },
+    { name: 'Lotharpfad — Sentiero nella Foresta', lat: 48.5333, lng: 8.2500, day: 5 },
+    { name: 'Friburgo in Brisgovia 🏨', lat: 47.9947, lng: 7.8497, day: 5 },
+    { name: 'Cascate di Todtnau', lat: 47.8392, lng: 7.9439, day: 6 },
+    { name: 'Feldberg — Torre Panoramica', lat: 47.8736, lng: 8.0058, day: 6 },
+    { name: 'Bad Krozingen — Vita Classica Therme', lat: 47.9167, lng: 7.7000, day: 6 },
+    { name: 'Schluchsee — Lago Selvaggio', lat: 47.8167, lng: 8.1833, day: 7 },
+    { name: 'Sonnenbrunnen Strauße (Opfingen)', lat: 48.0167, lng: 7.7167, day: 7 },
+    { name: 'Vogelstrauße (Oberbergen)', lat: 48.0833, lng: 7.6833, day: 7 },
+    { name: 'Capriate San Gervasio 🏠', lat: 45.6078, lng: 9.4875, day: 8, type: 'end' }
+  ];
+
+  var bounds = L.latLngBounds();
+  locations.forEach(function(loc) {
+    var isStartEnd = loc.type === 'start' || loc.type === 'end';
+    var color = isStartEnd ? '#e74c3c' : (dayColors[loc.day] || '#666');
+    var size = isStartEnd ? 16 : 12;
+    var label = isStartEnd ? '★' : loc.day;
+    var html = '<div style="background:' + color + ';color:#fff;width:' + (size*2) + 'px;height:' + (size*2) + 'px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:' + (size-2) + 'px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.25);">' + label + '</div>';
+    var icon = L.divIcon({ html: html, className: '', iconSize: [size*2, size*2], iconAnchor: [size, size] });
+    L.marker([loc.lat, loc.lng], { icon: icon })
+      .bindPopup('<strong>' + loc.name + '</strong><br>Giorno ' + loc.day + (loc.type === 'start' ? ' — Partenza' : loc.type === 'end' ? ' — Arrivo' : ''))
+      .addTo(map);
+    bounds.extend([loc.lat, loc.lng]);
+  });
+  map.fitBounds(bounds, { padding: [30, 30] });
+
+  for (var d = 1; d <= 8; d++) {
+    var dayLocs = locations.filter(function(l) { return l.day === d; });
+    if (dayLocs.length >= 2) {
+      L.polyline(dayLocs.map(function(l) { return [l.lat, l.lng]; }), {
+        color: dayColors[d], weight: 3, opacity: 0.7, dashArray: d === 8 ? '8,6' : null
+      }).addTo(map);
+    }
+    if (d > 1) {
+      var prevLast = locations.filter(function(l) { return l.day === d-1; }).pop();
+      var currFirst = dayLocs[0];
+      if (prevLast && currFirst) {
+        L.polyline([[prevLast.lat, prevLast.lng], [currFirst.lat, currFirst.lng]], {
+          color: dayColors[d], weight: 2, opacity: 0.35, dashArray: '6,8'
+        }).addTo(map);
+      }
+    }
+  }
+}
+
+/* ────────────────────────────────────────────
+   ALSAZIA — GPS, COLLAPSIBLE, DATES, CHECKLIST
+   ──────────────────────────────────────────── */
+function openNavAlsace(lat, lng) {
+  var geoUri = 'geo:' + lat + ',' + lng + '?q=' + lat + ',' + lng;
+  var mapsUri = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng;
+  var isMobile = /Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent);
+  window.open(isMobile ? geoUri : mapsUri, '_blank');
+}
+
+function toggleDayAlsace(header) {
+  var card = header.parentElement;
+  card.classList.toggle('open');
+  saveCollapseAlsace();
+}
+function expandAllAlsace() {
+  document.querySelectorAll('#alsace-trip .day-card').forEach(function(c) { c.classList.add('open'); });
+  saveCollapseAlsace();
+}
+function collapseAllAlsace() {
+  document.querySelectorAll('#alsace-trip .day-card').forEach(function(c) { c.classList.remove('open'); });
+  saveCollapseAlsace();
+}
+function saveCollapseAlsace() {
+  var state = {};
+  document.querySelectorAll('#alsace-trip .day-card').forEach(function(c, i) {
+    state['day' + i] = c.classList.contains('open');
+  });
+  localStorage.setItem('viaggio-collapse', JSON.stringify(state));
+}
+function loadCollapseAlsace() {
+  var saved = localStorage.getItem('viaggio-collapse');
+  if (!saved) return;
+  var state = JSON.parse(saved);
+  document.querySelectorAll('#alsace-trip .day-card').forEach(function(c, i) {
+    if (state['day' + i] === true) c.classList.add('open');
+    else c.classList.remove('open');
+  });
+}
+loadCollapseAlsace();
+
+// Date picker
+var DAY_NAMES = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+var DAY_NAMES_FULL = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
+
+function updateDateInfoAlsace() {
+  var input = document.getElementById('startDate');
+  if (!input.value) return;
+  var startDate = new Date(input.value + 'T00:00:00');
+  if (isNaN(startDate.getTime())) return;
+
+  var slotsHtml = '';
+  for (var d = 1; d <= 8; d++) {
+    var dt = new Date(startDate); dt.setDate(dt.getDate() + d - 1);
+    var dayIdx = dt.getDay();
+    var dayName = DAY_NAMES[dayIdx];
+    var dayFull = DAY_NAMES_FULL[dayIdx];
+    var dateStr = dt.getDate() + '/' + (dt.getMonth() + 1);
+    var cssClass = 'day-slot';
+    if (d === 3 && dayIdx === 1) cssClass += ' danger';
+    if (d === 6 && dayIdx === 0) cssClass += ' warn';
+    if (d === 8 && dayIdx === 0) cssClass += ' danger';
+    slotsHtml += '<div class="' + cssClass + '"><small>G' + d + '</small><span>' + dayName + ' ' + dateStr + '</span></div>';
+    var tag = document.getElementById('dayName' + d);
+    if (tag) {
+      tag.textContent = dayFull; tag.className = 'day-name-tag';
+      if (d === 3 && dayIdx === 1) tag.classList.add('danger');
+      else if ((d === 6 || d === 8) && dayIdx === 0) tag.classList.add((d === 8) ? 'danger' : 'warn');
+    }
+  }
+  document.getElementById('daySlots').innerHTML = slotsHtml;
+
+  var d3 = new Date(startDate); d3.setDate(d3.getDate() + 2);
+  var isD3Lun = d3.getDay() === 1;
+  document.getElementById('alertG3Lun').style.display = isD3Lun ? 'block' : 'none';
+  document.getElementById('alertG3OK').style.display = isD3Lun ? 'none' : 'block';
+
+  var d6 = new Date(startDate); d6.setDate(d6.getDate() + 5);
+  var isD6Dom = d6.getDay() === 0;
+  document.getElementById('alertG6Dom').style.display = isD6Dom ? 'block' : 'none';
+  document.getElementById('alertG6OK').style.display = isD6Dom ? 'none' : 'block';
+
+  var d8 = new Date(startDate); d8.setDate(d8.getDate() + 7);
+  var isD8Dom = d8.getDay() === 0;
+  document.getElementById('alertG8Dom').style.display = isD8Dom ? 'block' : 'none';
+  document.getElementById('alertG8OK').style.display = isD8Dom ? 'none' : 'block';
+
+  var d7 = new Date(startDate); d7.setDate(d7.getDate() + 6);
+  var d7Idx = d7.getDay();
+  var strauEl = document.getElementById('strauStatus');
+  var sonnOpen = (d7Idx >= 4) || (d7Idx === 0);
+  var vogeOpen = d7Idx === 1 || d7Idx >= 4 || d7Idx === 0;
+  if (sonnOpen && vogeOpen) {
+    strauEl.innerHTML = '✅ Entrambe aperte! <strong>Sonnenbrunnen Strauße</strong> e <strong>Vogelstrauße</strong> sono attive oggi. Ottimo.';
+  } else if (sonnOpen && !vogeOpen) {
+    strauEl.innerHTML = '⚠️ <strong>Sonnenbrunnen Strauße</strong> è aperta. Vogelstrauße oggi è chiusa (Mar-Mer).';
+  } else if (!sonnOpen && vogeOpen) {
+    strauEl.innerHTML = '⚠️ <strong>Vogelstrauße</strong> è aperta. Sonnenbrunnen Strauße oggi è chiusa (Lun-Mer).';
+  } else {
+    strauEl.innerHTML = '❌ Oggi entrambe le Straußenwirtschaften sono chiuse. Cerca un\'alternativa nella zona del Kaiserstuhl o chiedi all\'ufficio turistico di Friburgo.';
+  }
+
+  var globalHtml = '';
+  if (isD3Lun) globalHtml += '<div class="global-alert danger visible"><strong>⚠️ Giorno 3 (Lunedì):</strong> Le pasticcerie Gilg e Marx sono chiuse. Organizza una colazione alternativa.</div>';
+  if (isD6Dom) globalHtml += '<div class="global-alert warning visible"><strong>⚠️ Giorno 6 (Domenica):</strong> Il Münstermarkt è chiuso. Compra cibo il giorno prima o vai in caffetteria.</div>';
+  if (isD8Dom) globalHtml += '<div class="global-alert danger visible"><strong>⚠️ Giorno 8 (Domenica):</strong> Rientro con Gottardo intasato. Parti entro le 8:30 o devia via San Bernardino.</div>';
+  if (!isD3Lun && !isD6Dom && !isD8Dom) {
+    globalHtml += '<div class="global-alert info visible"><strong>✅ Nessuna criticità rilevata</strong> per le date selezionate. Goditi il viaggio!</div>';
+  }
+  document.getElementById('globalAlerts').innerHTML = globalHtml;
+  localStorage.setItem('viaggio-startdate', input.value);
+}
+
+var startDateEl = document.getElementById('startDate');
+if (startDateEl) {
+  startDateEl.addEventListener('change', updateDateInfoAlsace);
+  var savedDate = localStorage.getItem('viaggio-startdate');
+  if (savedDate) { startDateEl.value = savedDate; updateDateInfoAlsace(); }
+}
+
+function toggleCheckAlsace(li) {
+  var cb = li.querySelector('input[type=checkbox]');
+  cb.checked = !cb.checked;
+  li.classList.toggle('checked', cb.checked);
+  var state = [];
+  document.querySelectorAll('#checklist-items li').forEach(function(li) { state.push(li.classList.contains('checked')); });
+  localStorage.setItem('viaggio-checklist', JSON.stringify(state));
+}
+(function() {
+  var raw = localStorage.getItem('viaggio-checklist');
+  if (!raw) return;
+  var state = JSON.parse(raw);
+  document.querySelectorAll('#checklist-items li').forEach(function(li, i) {
+    if (state[i]) { li.classList.add('checked'); li.querySelector('input[type=checkbox]').checked = true; }
+  });
+})();
+
+/* ────────────────────────────────────────────
+   FRANCE MAP
+   ──────────────────────────────────────────── */
+function initFranceMap() {
+  if (typeof L === 'undefined' || franceMapInitialized) return;
+  franceMapInitialized = true;
+
+  var map = L.map('route-map', { attributionControl: false }).setView([47.4, 1.5], 6);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '© <a href="https://www.openstreetmap.org/copyright">OSM</a>' }).addTo(map);
+  franceMap = map;
+
+  var tappe = [
+    { coords:[45.70,7.58], label:'G1 - Susa (ricarica)', type:'ricarica' },
+    { coords:[45.57,5.92], label:'G1 - Chambéry', type:'tappa' },
+    { coords:[47.08,2.40], label:'G2 - Bourges', type:'tappa' },
+    { coords:[46.10,4.07], label:'G2 - Roanne (ricarica)', type:'ricarica' },
+    { coords:[48.44,1.49], label:'G3 - Chartres (ricarica)', type:'ricarica' },
+    { coords:[49.44,1.10], label:'G3 - Rouen', type:'tappa' },
+    { coords:[49.71,0.20], label:'G4 - Étretat', type:'tappa' },
+    { coords:[49.42,0.23], label:'G4 - Honfleur', type:'tappa' },
+    { coords:[49.18,-0.37], label:'G4 - Caen', type:'tappa' },
+    { coords:[49.36,-0.85], label:'G5 - Omaha Beach', type:'tappa' },
+    { coords:[49.28,-0.70], label:'G5 - Bayeux', type:'tappa' },
+    { coords:[48.64,-1.51], label:'G6 - Mont Saint-Michel', type:'tappa' },
+    { coords:[48.63,-1.60], label:'⚠️ NO ricarica Mt St-Michel', type:'pericolo' },
+    { coords:[48.65,-2.02], label:'G7 - Saint-Malo', type:'tappa' },
+    { coords:[48.68,-2.32], label:'G7 - Cap Fréhel', type:'tappa' },
+    { coords:[47.95,-2.55], label:'G8 - Josselin', type:'tappa' },
+    { coords:[47.58,-3.08], label:'G8 - Carnac (menhir)', type:'tappa' },
+    { coords:[47.66,-2.76], label:'G8 - Vannes', type:'tappa' },
+    { coords:[47.26,-0.08], label:'G9 - Saumur (Loira)', type:'tappa' },
+    { coords:[45.90,6.13], label:'G11-G12 - Annecy', type:'tappa' },
+    { coords:[48.18,0.20], label:'Piano B - Le Mans (ricarica)', type:'variante' },
+    { coords:[48.07,-2.97], label:'Piano B - Loudéac (ricarica vento)', type:'variante' },
+  ];
+
+  var colors = { tappa:'#2563eb', ricarica:'#10b981', pericolo:'#dc2626', variante:'#f59e0b' };
+  var routeCoords = [
+    [45.70,7.58],[45.57,5.92],[46.10,4.07],[47.08,2.40],[48.44,1.49],[49.44,1.10],
+    [49.71,0.20],[49.42,0.23],[49.18,-0.37],[49.36,-0.85],[49.28,-0.70],
+    [48.64,-1.51],[48.65,-2.02],[48.68,-2.32],[47.95,-2.55],[47.58,-3.08],[47.66,-2.76],
+    [47.26,-0.08],[48.18,0.20],[48.07,-2.97],[45.90,6.13],[45.70,7.58]
+  ];
+
+  L.polyline(routeCoords, { color:'#2563eb', weight:3, opacity:.6, dashArray:'8,6' }).addTo(map);
+
+  tappe.forEach(function(t) {
+    var icon = L.divIcon({
+      className:'',
+      html:'<div style="width:12px;height:12px;border-radius:50%;background:' + colors[t.type] + ';border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)"></div>',
+      iconSize:[12,12], iconAnchor:[6,6]
+    });
+    L.marker(t.coords, { icon: icon }).addTo(map).bindTooltip(t.label, { direction:'top', offset:[0,-8] });
+  });
+
+  try { map.fitBounds(L.latLngBounds(routeCoords).pad(0.08)); } catch(e){}
+}
+
+/* ────────────────────────────────────────────
+   FRANCE — TOC TRACKING & SIDEBAR
+   ──────────────────────────────────────────── */
+function initFranceUI() {
+  var tocLinks = document.querySelectorAll('#france-trip #toc-sticky a');
+  var dayCards = document.querySelectorAll('#france-trip .day-card[id]');
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        tocLinks.forEach(function(a) { a.classList.remove('active'); });
+        var match = document.querySelector('#france-trip #toc-sticky a[href="#' + e.target.id + '"]');
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { rootMargin:'-30% 0px -60% 0px' });
+  dayCards.forEach(function(c) { observer.observe(c); });
+
+  tocLinks.forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      var target = document.querySelector('#france-trip ' + a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+  });
+
+  if ('serviceWorker' in navigator) {
+    var basePath = location.pathname.substring(0, location.pathname.lastIndexOf('/') + 1);
+    var swCode = "var CACHE='roadbook-v3';" +
+      "var BASE='" + basePath + "';" +
+      "var PRECACHE=[" +
+        "BASE," +
+        "'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'," +
+        "'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'," +
+        "'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'" +
+      "];" +
+      "self.addEventListener('install',function(e){" +
+        "e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(PRECACHE)}));" +
+        "self.skipWaiting()" +
+      "});" +
+      "self.addEventListener('fetch',function(e){" +
+        "if(e.request.method!=='GET')return;" +
+        "e.respondWith(caches.match(e.request).then(function(r){" +
+          "return r||fetch(e.request).then(function(res){" +
+            "if(res.ok){var clone=res.clone();caches.open(CACHE).then(function(c){return c.put(e.request,clone)})}" +
+            "return res" +
+          "}).catch(function(){return caches.match(e.request)})" +
+        "}))" +
+      "});";
+    var scopePath = basePath || './';
+    var blob = new Blob([swCode], { type:'application/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(blob), { scope: scopePath }).catch(function(){});
+  }
+
+  var sidebarDetails = document.querySelector('#france-trip .sidebar details');
+  if (sidebarDetails && window.innerWidth <= 1024) {
+    sidebarDetails.open = false;
+    sidebarDetails.querySelector('summary').style.display = 'block';
+  }
+}
+initFranceUI();
+
+/* ────────────────────────────────────────────
+   BACK TO TOP (shared)
+   ──────────────────────────────────────────── */
+window.addEventListener('scroll', function() {
+  var btn = document.getElementById('backTop');
+  btn.classList.toggle('visible', window.scrollY > 600);
+});
+
+/* ────────────────────────────────────────────
+   ALSAZIE ACTIVE NAV LINK
+   ──────────────────────────────────────────── */
+window.addEventListener('scroll', function() {
+  if (currentTrip !== 'alsace') return;
+  var sections = document.querySelectorAll('#alsace-trip section[id]');
+  var navLinks = document.querySelectorAll('#alsace-trip .nav-inner a');
+  var current = '';
+  sections.forEach(function(s) {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(function(a) {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+/* ────────────────────────────────────────────
+   CAMARGUE MAPS & SCROLL REVEAL
+   ──────────────────────────────────────────── */
+function initCamargueMaps() {
+  if (typeof L === 'undefined' || camargueMapInitialized) return;
+  camargueMapInitialized = true;
+
+  var singleMapEl = document.getElementById('map-cam-single');
+  if (!singleMapEl) return;
+
+  var camMap = L.map('map-cam-single', {
+    zoomControl: true, attributionControl: false,
+    scrollWheelZoom: false, dragging: true, tap: true
+  }).setView([43.52, 4.47], 10);
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>, &copy; CartoDB'
+  }).addTo(camMap);
+
+  camargueMap.single = camMap;
+
+  var camDayConfigs = [
+    {
+      id: 'cam-day1', center: [43.55, 4.52], zoom: 10,
+      gmaps: 'https://www.google.com/maps/dir/?api=1&origin=Saintes-Maries-de-la-Mer&destination=Arles&waypoints=Salin-de-Giraud%7CPlage+de+Pi%C3%A9manson&travelmode=driving',
+      label: '📍 Giorno 1 — Verso Est',
+      markers: [
+        { lat: 43.4520, lng: 4.4288, label: '🏠 Base', cls: 'marker-base' },
+        { lat: 43.6766, lng: 4.6277, label: 'Arles', cls: 'marker-day1' },
+        { lat: 43.4047, lng: 4.7224, label: 'Salin-de-Giraud', cls: 'marker-day1' },
+        { lat: 43.3750, lng: 4.7500, label: 'Plage Piémanson', cls: 'marker-day1' },
+      ]
+    },
+    {
+      id: 'cam-day2', center: [43.4600, 4.4350], zoom: 12,
+      gmaps: 'https://www.google.com/maps/dir/?api=1&origin=Saintes-Maries-de-la-Mer&destination=Parc+Ornithologique+du+Pont+de+Gau&waypoints=Le+Fournelet+Saintes-Maries%7CDigue+%C3%A0+la+Mer&travelmode=bicycling',
+      label: '📍 Giorno 2 — A due Ruote',
+      markers: [
+        { lat: 43.4520, lng: 4.4288, label: '🏠 Base', cls: 'marker-base' },
+        { lat: 43.4667, lng: 4.4167, label: 'Pont de Gau', cls: 'marker-day2' },
+        { lat: 43.4470, lng: 4.4380, label: 'Le Fournelet', cls: 'marker-day2' },
+        { lat: 43.4400, lng: 4.4600, label: 'Digue à la Mer', cls: 'marker-day2' },
+      ]
+    },
+    {
+      id: 'cam-day3', center: [43.5400, 4.2500], zoom: 11,
+      gmaps: 'https://www.google.com/maps/dir/?api=1&origin=Saintes-Maries-de-la-Mer&destination=Pointe+de+l%27Espiguette&waypoints=Tour+Carbonni%C3%A8re%7CAigues-Mortes%7CSalins+du+Midi&travelmode=driving',
+      label: '📍 Giorno 3 — Verso Ovest',
+      markers: [
+        { lat: 43.4520, lng: 4.4288, label: '🏠 Base', cls: 'marker-base' },
+        { lat: 43.5917, lng: 4.2050, label: 'Tour Carbonnière', cls: 'marker-day3' },
+        { lat: 43.5667, lng: 4.2000, label: 'Aigues-Mortes', cls: 'marker-day3' },
+        { lat: 43.5500, lng: 4.1800, label: 'Salins du Midi', cls: 'marker-day3' },
+        { lat: 43.5300, lng: 4.1500, label: 'Pointe Espiguette', cls: 'marker-day3' },
+      ]
+    },
+    {
+      id: 'cam-day4', center: [43.6000, 4.3500], zoom: 11,
+      gmaps: 'https://www.google.com/maps/dir/?api=1&origin=Saintes-Maries-de-la-Mer&destination=Saint-Gilles+Gard&waypoints=Manade+des+Baumelles%7CGallician%7CCentre+du+Scamandre&travelmode=driving',
+      label: '📍 Giorno 4 — Camargue Autentica',
+      markers: [
+        { lat: 43.4520, lng: 4.4288, label: '🏠 Base', cls: 'marker-base' },
+        { lat: 43.5700, lng: 4.4000, label: 'Manade Baumelles', cls: 'marker-day4' },
+        { lat: 43.6333, lng: 4.2833, label: 'Gallician', cls: 'marker-day4' },
+        { lat: 43.6500, lng: 4.3000, label: 'Centre Scamandre', cls: 'marker-day4' },
+        { lat: 43.6778, lng: 4.4311, label: 'Saint-Gilles', cls: 'marker-day4' },
+      ]
+    }
+  ];
+
+  var currentCamDay = null;
+  var camDayObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var dayId = entry.target.id;
+        var config = camDayConfigs.find(function(c) { return dayId.indexOf(c.id) !== -1; });
+        if (!config || config.id === currentCamDay) return;
+        currentCamDay = config.id;
+
+        camMap.eachLayer(function(layer) {
+          if (layer instanceof L.Marker) camMap.removeLayer(layer);
+        });
+
+        config.markers.forEach(function(m) {
+          var icon = L.divIcon({
+            className: '',
+            html: '<div class="custom-marker ' + m.cls + '"></div>',
+            iconSize: [28, 28], iconAnchor: [14, 28], popupAnchor: [0, -32]
+          });
+          L.marker([m.lat, m.lng], { icon: icon }).addTo(camMap).bindPopup(m.label);
+        });
+
+        camMap.setView(config.center, config.zoom, { animate: true, duration: 0.6 });
+
+        var mapLabel = document.getElementById('cam-map-label');
+        var mapLink = document.getElementById('cam-map-link');
+        if (mapLabel) mapLabel.textContent = config.label;
+        if (mapLink) mapLink.href = config.gmaps;
+      }
+    });
+  }, { threshold: 0.1 });
+
+  var daySections = document.querySelectorAll('#camargue-trip section[id*="cam-day"]');
+  daySections.forEach(function(s) { camDayObserver.observe(s); });
+
+  // Scroll reveal
+  var camRevealEls = document.querySelectorAll('#camargue-trip .reveal');
+  var camRevObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        camRevObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px 60px 0px' });
+  camRevealEls.forEach(function(el) { camRevObs.observe(el); });
+
+  // Active nav
+  var camNav = document.getElementById('cam-nav');
+  if (camNav) {
+    var camNavLinks = camNav.querySelectorAll('a');
+    window.addEventListener('scroll', function() {
+      if (currentTrip !== 'camargue') return;
+      var camSections = document.querySelectorAll('#camargue-trip section.cam-section[id]');
+      var cur = '';
+      camSections.forEach(function(s) {
+        if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+      });
+      camNavLinks.forEach(function(a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+      });
+    });
+  }
+}
+
+/* ────────────────────────────────────────────
+   INIT: load alsace map on page load (it's the active tab)
+   ──────────────────────────────────────────── */
+window.addEventListener('DOMContentLoaded', function() {
+  initAlsaceMap();
+  setTabBarHeight();
+  window.addEventListener('resize', setTabBarHeight);
+});
+
+function setTabBarHeight() {
+  var tabBar = document.getElementById('tabBar');
+  if (tabBar) {
+    document.documentElement.style.setProperty('--tab-bar-height', tabBar.offsetHeight + 'px');
+  }
+}
+</script>
+
+</body>
+</html>
