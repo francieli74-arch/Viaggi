@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guida operativa on-the-road in auto elettrica: itinerario Alsazia e Foresta Nera (8 giorni, 2 basi fisse), Normandia e Bretagna, Camargue. Ricariche Megane E-Tech, budget, borghi, Winstub e mappe interattive.">
+<meta property="og:title" content="Guide di Viaggio — Alsazia &amp; Foresta Nera / Normandia &amp; Bretagna / Camargue">
+<meta property="og:description" content="Dashboard di viaggio on-the-road: itinerari, ricariche Megane E-Tech, budget e chicche enogastronomiche. Pronta offline su mobile.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://francieli74-arch.github.io/Viaggi/">
 <title>Guide di Viaggio — Alsazia &amp; Foresta Nera / Normandia &amp; Bretagna / Camargue</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -846,7 +851,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   #france-trip .sidebar { display: none; }
   #france-trip .day-card { page-break-inside: avoid; box-shadow: none; border: 1px solid #ddd; padding: 1.5rem; margin-bottom: 1rem; }
   #france-trip .image-cover { height: 150px; page-break-inside: avoid; }
-  #france-trip .data-grid { display: none; }
+  #france-trip .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; max-width: 1300px; margin: 2rem auto 0; padding: 0 1.5rem; }
+  #france-trip .data-grid h2 { grid-column: 1/-1; }
+  #france-trip .info-card { break-inside: avoid; border: 1px solid #ddd; box-shadow: none; }
   #france-trip footer.france-footer { background: #1a1a2e !important; padding: 1.5rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #france-trip .section-block, #france-trip .insider-tip { page-break-inside: avoid; }
   #camargue-trip nav.camargue-nav, #camargue-trip .scroll-hint, #camargue-trip .hero-particles, #camargue-trip .map-card { display: none; }
@@ -1005,7 +1012,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   </div>
 
   <div class="day-card">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge alsace">🏨</div>
       <div class="day-title-group">
         <h2>Alloggi in Alsazia — 4 notti (Giorno 1→5)</h2>
@@ -1049,7 +1056,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   </div>
 
   <div class="day-card">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge forest">🏨</div>
       <div class="day-title-group">
         <h2>Alloggi a Friburgo — 3 notti (Giorno 5→8)</h2>
@@ -1115,7 +1122,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 <section id="giorno1">
   <div class="day-card open">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge alsace">1</div>
       <div class="day-title-group">
         <h2>Capriate ➔ Alsazia <span class="day-name-tag" id="dayName1"></span></h2>
@@ -1165,7 +1172,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 <section id="giorno2">
   <div class="day-card">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge alsace">2</div>
       <div class="day-title-group">
         <h2>Colmar all'Alba, Mura Medievali e Presepe Notturno <span class="day-name-tag" id="dayName2"></span></h2>
@@ -1202,7 +1209,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 <section id="giorno3">
   <div class="day-card">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge alsace">3</div>
       <div class="day-title-group">
         <h2>Haut-Kœnigsbourg e la Cena Pesante <span class="day-name-tag" id="dayName3"></span></h2>
@@ -1244,7 +1251,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 <section id="giorno4">
   <div class="day-card">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge alsace">4</div>
       <div class="day-title-group">
         <h2>Strasburgo in Treno (Zero Auto) <span class="day-name-tag" id="dayName4"></span></h2>
@@ -1268,7 +1275,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 <section id="giorno5">
   <div class="day-card">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge forest">5</div>
       <div class="day-title-group">
         <h2>Trasferimento in Foresta Nera + Schwarzwaldhochstraße <span class="day-name-tag" id="dayName5"></span></h2>
@@ -1318,7 +1325,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 <section id="giorno6">
   <div class="day-card">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge forest">6</div>
       <div class="day-title-group">
         <h2>Cascate, Feldberg e Tramonto sullo Schlossberg <span class="day-name-tag" id="dayName6"></span></h2>
@@ -1358,7 +1365,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 <section id="giorno7">
   <div class="day-card">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge forest">7</div>
       <div class="day-title-group">
         <h2>Lago Selvaggio e Osteria di Stagione <span class="day-name-tag" id="dayName7"></span></h2>
@@ -1401,7 +1408,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 <section id="giorno8">
   <div class="day-card">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge return">8</div>
       <div class="day-title-group">
         <h2>Rientro a Capriate <span class="day-name-tag" id="dayName8"></span></h2>
@@ -1435,7 +1442,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     <p>Per 2 persone, 8 giorni. Prezzi indicativi, tutto dipende da quanto vino compri.</p>
   </div>
   <div class="day-card open">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge return">€</div>
       <div class="day-title-group">
         <h2>Riepilogo Costi Stimati (2 persone)</h2>
@@ -1478,7 +1485,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     <p>Spunta man mano che prepari tutto. Le spunte si salvano automaticamente.</p>
   </div>
   <div class="day-card open">
-    <div class="day-header" onclick="toggleDayAlsace(this)">
+    <div class="day-header">
       <div class="day-badge return" style="background:var(--forest)">✓</div>
       <div class="day-title-group">
         <h2>Checklist Interattiva</h2>
@@ -1488,22 +1495,22 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="day-body">
       <ul class="checklist" id="checklist-items">
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Vignetta svizzera acquistata su e-vignette.ch (opzione "Visibile al pubblico")</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Catene nel baule</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Contanti: franchi svizzeri + euro</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Scarpe da trekking impermeabili</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Cavo Tipo 2 + granny cable + adattatore Svizzero Tipo J nel bagagliaio</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Tariffa Ionity/Fastned attivata per le rapide in Svizzera</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Chiesto all'hotel di Colmar e Friburgo: wallbox o presa esterna?</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> App caricate: ChargeMap / PlugShare per le colonnine di riserva</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Verifica meteo San Bernardino (24h prima del Giorno 1)</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Imposta la data di partenza nel selettore qui sopra e controlla gli alert</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Prenotazione ristorante per Baeckeoffe (Giorno 3, 2-3 giorni prima)</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Prenotazione degustazione vigneron (Giorno 2, 2-3 giorni prima)</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Verifica orari Münstermarkt se Giorno 6 è domenica</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Verifica apertura Kastaniengarten (Giorno 6)</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Verifica giorni Straußenwirtschaften in base al Giorno 7</li>
-        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Munster: chiedere confezionamento sottovuoto</li>
+        <li><input type="checkbox"> Vignetta svizzera acquistata su e-vignette.ch (opzione "Visibile al pubblico")</li>
+        <li><input type="checkbox"> Catene nel baule</li>
+        <li><input type="checkbox"> Contanti: franchi svizzeri + euro</li>
+        <li><input type="checkbox"> Scarpe da trekking impermeabili</li>
+        <li><input type="checkbox"> Cavo Tipo 2 + granny cable + adattatore Svizzero Tipo J nel bagagliaio</li>
+        <li><input type="checkbox"> Tariffa Ionity/Fastned attivata per le rapide in Svizzera</li>
+        <li><input type="checkbox"> Chiesto all'hotel di Colmar e Friburgo: wallbox o presa esterna?</li>
+        <li><input type="checkbox"> App caricate: ChargeMap / PlugShare per le colonnine di riserva</li>
+        <li><input type="checkbox"> Verifica meteo San Bernardino (24h prima del Giorno 1)</li>
+        <li><input type="checkbox"> Imposta la data di partenza nel selettore qui sopra e controlla gli alert</li>
+        <li><input type="checkbox"> Prenotazione ristorante per Baeckeoffe (Giorno 3, 2-3 giorni prima)</li>
+        <li><input type="checkbox"> Prenotazione degustazione vigneron (Giorno 2, 2-3 giorni prima)</li>
+        <li><input type="checkbox"> Verifica orari Münstermarkt se Giorno 6 è domenica</li>
+        <li><input type="checkbox"> Verifica apertura Kastaniengarten (Giorno 6)</li>
+        <li><input type="checkbox"> Verifica giorni Straußenwirtschaften in base al Giorno 7</li>
+        <li><input type="checkbox"> Munster: chiedere confezionamento sottovuoto</li>
       </ul>
     </div>
   </div>
@@ -2467,14 +2474,21 @@ function openNavAlsace(lat, lng) {
 function toggleDayAlsace(header) {
   var card = header.parentElement;
   card.classList.toggle('open');
+  header.setAttribute('aria-expanded', card.classList.contains('open'));
   saveCollapseAlsace();
 }
 function expandAllAlsace() {
-  document.querySelectorAll('#alsace-trip .day-card').forEach(function(c) { c.classList.add('open'); });
+  document.querySelectorAll('#alsace-trip .day-card').forEach(function(c) {
+    c.classList.add('open');
+    c.querySelector('.day-header').setAttribute('aria-expanded', 'true');
+  });
   saveCollapseAlsace();
 }
 function collapseAllAlsace() {
-  document.querySelectorAll('#alsace-trip .day-card').forEach(function(c) { c.classList.remove('open'); });
+  document.querySelectorAll('#alsace-trip .day-card').forEach(function(c) {
+    c.classList.remove('open');
+    c.querySelector('.day-header').setAttribute('aria-expanded', 'false');
+  });
   saveCollapseAlsace();
 }
 function saveCollapseAlsace() {
@@ -2491,9 +2505,21 @@ function loadCollapseAlsace() {
   document.querySelectorAll('#alsace-trip .day-card').forEach(function(c, i) {
     if (state['day' + i] === true) c.classList.add('open');
     else c.classList.remove('open');
+    c.querySelector('.day-header').setAttribute('aria-expanded', state['day' + i] === true);
   });
 }
 loadCollapseAlsace();
+// Rendi gli header dei giorni accessibili (ARIA + tastiera), senza duplicare i click
+document.querySelectorAll('#alsace-trip .day-header').forEach(function(h) {
+  h.setAttribute('role', 'button');
+  h.setAttribute('tabindex', '0');
+  var card = h.parentElement;
+  if (!h.hasAttribute('aria-expanded')) h.setAttribute('aria-expanded', card.classList.contains('open'));
+  h.addEventListener('click', function() { toggleDayAlsace(h); });
+  h.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDayAlsace(h); }
+  });
+});
 
 // Date picker
 var DAY_NAMES = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
@@ -2574,9 +2600,8 @@ if (startDateEl) {
   if (savedDate) { startDateEl.value = savedDate; updateDateInfoAlsace(); }
 }
 
-function toggleCheckAlsace(li) {
-  var cb = li.querySelector('input[type=checkbox]');
-  cb.checked = !cb.checked;
+function toggleCheckAlsace(cb) {
+  var li = cb.closest('li');
   li.classList.toggle('checked', cb.checked);
   var state = [];
   document.querySelectorAll('#checklist-items li').forEach(function(li) { state.push(li.classList.contains('checked')); });
@@ -2590,6 +2615,9 @@ function toggleCheckAlsace(li) {
     if (state[i]) { li.classList.add('checked'); li.querySelector('input[type=checkbox]').checked = true; }
   });
 })();
+document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
+  cb.addEventListener('change', function() { toggleCheckAlsace(cb); });
+});
 
 /* ────────────────────────────────────────────
    FRANCE MAP
