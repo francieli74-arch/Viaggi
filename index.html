@@ -451,7 +451,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 
 /* ═══════════════════════════════════════════
-   TRIP 2: NORMANDIA & BRETAGNA (ZOE)
+   TRIP 2: NORMANDIA & BRETAGNA (MEGANE E-TECH)
    ═══════════════════════════════════════════ */
 #france-trip {
   --slate-900: #0f172a;
@@ -778,8 +778,57 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 
 /* ═══════════════════════════════════════════
-   PRINT (both trips)
+   TRIP 4: PIANO RICARICA MEGANE (TRASVERSALE)
    ═══════════════════════════════════════════ */
+#ev-trip {
+  --bg: #0f172a; --surface: #1e293b; --surface2: #334155;
+  --text: #f1f5f9; --muted: #94a3b8; --accent: #10b981;
+  --accent2: #f59e0b; --border: #334155;
+  background: var(--bg); color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.7;
+}
+#ev-trip .ev-container { max-width: 900px; margin: 0 auto; padding: 40px 20px 60px; }
+#ev-trip .ev-hero {
+  text-align: center; padding: 60px 20px 30px;
+  border-bottom: 1px solid var(--border);
+}
+#ev-trip .ev-hero .ev-badge {
+  display: inline-block; background: rgba(16,185,129,.12);
+  color: var(--accent); border: 1px solid rgba(16,185,129,.3);
+  padding: 6px 18px; border-radius: 100px;
+  font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+#ev-trip .ev-hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800;
+  margin-bottom: 12px;
+}
+#ev-trip .ev-hero p { color: var(--muted); max-width: 640px; margin: 0 auto; font-size: .95rem; }
+#ev-trip .ev-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px 28px; margin: 20px 0;
+}
+#ev-trip .ev-card h2 {
+  font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+#ev-trip .ev-card h2 .ev-emoji { font-size: 1.4rem; }
+#ev-trip .ev-card ul { list-style: none; padding: 0; }
+#ev-trip .ev-card li { padding: 8px 0; border-bottom: 1px solid rgba(148,163,184,.1); font-size: .9rem; }
+#ev-trip .ev-card li:last-child { border-bottom: none; }
+#ev-trip .ev-card li strong { color: var(--accent); }
+#ev-trip .ev-card p { font-size: .9rem; color: var(--muted); margin-bottom: 8px; }
+#ev-trip .ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+#ev-trip .ev-warn { background: rgba(245,158,11,.1); border-left: 4px solid var(--accent2); }
+#ev-trip .ev-warn li strong { color: var(--accent2); }
+#ev-trip .ev-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+#ev-trip .ev-table th, #ev-trip .ev-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+#ev-trip .ev-table th { color: var(--muted); text-transform: uppercase; font-size: .7rem; letter-spacing: .05em; }
+#ev-trip .ev-footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 30px 20px; }
+
+/* ── PRINT (all trips) ── */
 @media print {
   .tab-bar, .back-top { display: none !important; }
   body { font-size: 13px; color: #000; background: #fff; }
@@ -823,6 +872,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   </button>
   <button data-trip="camargue" onclick="switchTrip('camargue')">
     <span class="tab-icon">🦩</span> Camargue
+  </button>
+  <button data-trip="ev" onclick="switchTrip('ev')">
+    <span class="tab-icon">⚡</span> Piano Ricarica Megane
   </button>
 </div>
 
@@ -892,7 +944,31 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       <div class="kit-icon">💵</div>
       <div>
         <h3>Franchi Svizzeri</h3>
-        <p>Contanti per benzina o emergenze in Svizzera. Gli euro hanno cambio sfavorevole.</p>
+        <p>Contanti per la sosta ricarica o emergenze in Svizzera. Gli euro hanno cambio sfavorevole.</p>
+      </div>
+    </div>
+    <div class="kit-card level-danger">
+      <span class="kit-badge badge-danger">Obbligatorio</span>
+      <div class="kit-icon">🔌</div>
+      <div>
+        <h3>Cavo Tipo 2</h3>
+        <p>Per la ricarica notturna agli alloggi (wallbox o presa esterna). Senza, la base fissa perde il suo vantaggio.</p>
+      </div>
+    </div>
+    <div class="kit-card level-danger">
+      <span class="kit-badge badge-danger">Obbligatorio</span>
+      <div class="kit-icon">🔋</div>
+      <div>
+        <h3>Adattatore Svizzero Tipo J</h3>
+        <p>Prese svizzere diverse da quelle italiane. Senza adattatore non ricarichi col cavo di casa in Svizzera.</p>
+      </div>
+    </div>
+    <div class="kit-card level-warning">
+      <span class="kit-badge badge-warning">Attenzione</span>
+      <div class="kit-icon">🔌</div>
+      <div>
+        <h3>Granny Cable (emergenza)</h3>
+        <p>Presa domestica 230V: ricarica lenta ma ti salva in alloggi senza wallbox. Portala sempre.</p>
       </div>
     </div>
     <div class="kit-card level-warning">
@@ -959,6 +1035,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
           ~70-85€. Colazione inclusa, posizione centrale, arredato a tema alsaziano.</p>
         </div>
       </div>
+      <div class="alert alert-green">
+        <strong>⚡ Regola Megane E-Tech:</strong> prima di prenotare chiedi sempre se l'hotel ha <strong>wallbox o presa esterna</strong> (anche 230V basta per la notte) e <strong>parcheggio privato</strong>. Con 4 notti di base fissa la ricarica lenta notturna copre tutta l'Alsazia: non ti serve più nessuna colonnina in zona.
+      </div>
       <div class="alert alert-info">
         <strong>💡 Consigli budget:</strong> Prenota con almeno 1 mese di anticipo (vendemmia = tutto pieno). Prenota <strong>direttamente dal sito dell'hotel</strong>, non da Booking/OTA: elimini le commissioni e spesso trovi tariffe scontate o colazione inclusa. Se alloggi fuori Colmar (Rouffach, Horbourg-Wihr), risparmi 20-40€ a notte.<br>
         <strong>🎫 Pass'Alsace:</strong> Se visiti più di 3 attrazioni a pagamento, valuta il Pass'Alsace: sconti su castelli, musei e degustazioni nella regione. Disponibile online o agli uffici turistici.
@@ -998,6 +1077,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
           <strong>Rommelehof</strong> (Gutach, ~30 min da Friburgo)<br>
           ~82€, 8.8/10. Maso tradizionale della Foresta Nera, colazione a buffet inclusa. Per chi vuole dormire immerso nel bosco.</p>
         </div>
+      </div>
+      <div class="alert alert-green">
+        <strong>⚡ Regola Megane E-Tech:</strong> stessa regola di Colmar: chiedi <strong>wallbox, presa esterna o garage privato</strong> prima di prenotare. Friburgo è una città universitaria con tante colonnine in centro: se l'hotel non carica, 30-40 minuti in una colonnina AC coprono la giornata.
       </div>
       <div class="alert alert-green">
         <strong>🎫 Carta KONUS — Trasporti GRATIS in tutta la Foresta Nera:</strong> Se il tuo alloggio aderisce al circuito KONUS, viaggi gratis su treni e bus regionali da Pforzheim fino a Basilea per tutto il soggiorno. Vale per la tratta Friburgo ➔ Schluchsee, Todtnau, Kaiserstuhl. <strong>Verifica all'arrivo se il tuo hotel la rilascia</strong>: ti eviti benzina, parcheggi e stress. In alcune zone montane (zona Feldberg/Todtnau), la <strong>Hochschwarzwald Red Card</strong> dà anche sconti su funivie e attrazioni.
@@ -1054,8 +1136,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
         <strong>⚠️ Info operative 2026:</strong> Il Gottardo ha 34 chiusure notturne programmate (marzo, giugno, settembre, inizio ottobre, lun-gio 20:00/22:00–05:00). Non impattano il transito diurno.<br>
         Sulla A13 del San Bernardino, tra aprile e ottobre 2026, lavori di risanamento tra Ghiffa e Malabarba: possibili rallentamenti diurni, sensi unici alternati di notte.
       </div>
-      <p><strong>Rifornimento:</strong> Pieno in Italia prima del confine. Benzina svizzera ~2,02-2,06 €/L, diesel ~2,21 €/L. Pausa caffè rapida, niente soste pranzo.</p>
-      <p>Check-in a Colmar o Riquewihr.</p>
+      <div class="alert alert-green">
+        <strong>⚡ Piano ricarica Megane E-Tech (Giorno 1):</strong> Parti con batteria al 100% da casa (~500 km di autonomia reale in autostrada). La tratta Capriate ➔ Colmar è ~480 km: <strong>una sola sosta rapida in Svizzera</strong> (zona Bellinzona/Lugano, ~20-25 min) e arrivi a Colmar con riserva. Prezzi CH: 0,70-0,90 CHF/kWh — attiva una tariffa Ionity/Fastned prima della partenza per evitare le tariffe spot. In Svizzera <strong>serve l'adattatore per prese Tipo J</strong> per il cavo di casa. Pausa caffè alla colonnina, niente soste pranzo.
+      </div>
+      <p>Check-in a Colmar o Riquewihr. <strong>Chiedi all'hotel se ha wallbox o presa esterna</strong> — con 4 notti di base fissa la ricarica notturna copre tutta l'Alsazia.</p>
       <div class="food-highlight">
         🍽️ <strong>Cena — opzioni budget:</strong> <em>Winstub</em> dopo le 19:30.
       </div>
@@ -1196,6 +1280,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
         <li>A Kniebis abbandoni la B500, prendi B294/B31 verso ovest fino a <strong>Friburgo</strong>.</li>
       </ol>
       <p>Parcheggia allo <strong>Schlossberggarage</strong> (sotterraneo, sotto la collina). Check-in. <a href="#" class="gps-link" onclick="openNavAlsace(47.9947,7.8497);return false;">🧭 Naviga al parcheggio</a></p>
+      <div class="alert alert-green">
+        <strong>⚡ Nota Megane E-Tech (Giorno 5):</strong> parti da Colmar con batteria alta. La salita alla B500 verso il Mummelsee (1036 m) consuma, ma la lunga discesa verso Friburgo <strong>rigenera</strong> — è il percorso ideale per un'elettrica. Con la carica della notte in hotel arrivi a Friburgo senza soste.
+      </div>
       <div class="food-highlight">
         🍽️ <strong>Cena a Friburgo:</strong> <em>Lange Rote</em> (salsiccia rossa alla griglia) o <em>Flammkuchen</em>. Dessert: <em>Schwarzwälder Kirschtorte</em> (la vera torta Foresta Nera).
       </div>
@@ -1324,7 +1411,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       <div class="alert alert-info">
         <strong>🧀 Munster:</strong> fallo confezionare <strong>sottovuoto</strong> (<em>mise sous vide</em>) al momento dell'acquisto. 5 ore in auto con Munster maturo in carta cerata = abitacolo irrespirabile. Qualsiasi fromagerie lo fa.
       </div>
-      <p>Accendi Waze, controlla il Gottardo. Attraversa la Svizzera senza fermarti (prezzi folli). Benzina prima del confine o appena rientrato in Italia.</p>
+      <p>Accendi Waze, controlla il Gottardo. Attraversa la Svizzera senza fermarti (prezzi folli).</p>
+      <div class="alert alert-green">
+        <strong>⚡ Ricarica rientro:</strong> parti con la carica della notte in hotel (o fai 30-40 min in colonnina AC a Friburgo). Friburgo ➔ Capriate è ~450 km: con il 100% arrivi senza soste, ma se la batteria non è piena programma una rapida in Svizzera (zona Lucerna/Bellinzona).
+      </div>
       <p>Arrivo a Capriate nel pomeriggio.</p>
     </div>
   </div>
@@ -1348,7 +1438,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       <div class="table-wrap">
         <table>
           <tr><th>Voce</th><th>Budget (€)</th><th>Medio (€)</th><th>Note</th></tr>
-          <tr><td data-label="Voce">Carburante (~1600 km)</td><td data-label="Budget">120-150</td><td data-label="Medio">150-180</td><td data-label="Note">Diesel ~1.90/L in Italia, pieno prima del confine</td></tr>
+          <tr><td data-label="Voce">Ricarica elettrica (~1600 km)</td><td data-label="Budget">110-150</td><td data-label="Medio">150-200</td><td data-label="Note">Megane ~17-18 kWh/100 km. Notte in hotel + 2 rapide in Svizzera (0,70-0,90 CHF/kWh). In Italia/Francia prezzi più bassi</td></tr>
           <tr><td data-label="Voce">Vignetta Svizzera</td><td data-label="Budget">42</td><td data-label="Medio">42</td><td data-label="Note">40 CHF, obbligatoria</td></tr>
           <tr><td data-label="Voce">Pedaggi autostradali</td><td data-label="Budget">30-50</td><td data-label="Medio">40-60</td><td data-label="Note">Italia + Francia (Svizzera già coperta da vignetta)</td></tr>
           <tr><td data-label="Voce">Alloggi (7 notti)</td><td data-label="Budget">350-420</td><td data-label="Medio">500-630</td><td data-label="Note">Alsazia 4 notti + Friburgo 3 notti</td></tr>
@@ -1359,7 +1449,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
           <tr><td data-label="Voce">Treno TER Colmar-Strasburgo</td><td data-label="Budget">28-40</td><td data-label="Medio">28-40</td><td data-label="Note">14-20€ andata/ritorno a testa</td></tr>
           <tr><td data-label="Voce">Parcheggi</td><td data-label="Budget">20-40</td><td data-label="Medio">40-60</td><td data-label="Note">Schlossberggarage ~15€/giorno a Friburgo</td></tr>
           <tr><td data-label="Voce">Varie (caffè, snack, mance)</td><td data-label="Budget">40-60</td><td data-label="Medio">60-100</td><td data-label="Note"></td></tr>
-          <tr style="font-weight:700;border-top:2px solid var(--gold)"><td data-label="Voce"><strong>TOTALE (2 persone)</strong></td><td data-label="Budget"><strong>~870-1160 €</strong></td><td data-label="Medio"><strong>~1220-1630 €</strong></td><td data-label="Note">Da 54 a 102 €/giorno a persona</td></tr>
+          <tr style="font-weight:700;border-top:2px solid var(--gold)"><td data-label="Voce"><strong>TOTALE (2 persone)</strong></td><td data-label="Budget"><strong>~850-1150 €</strong></td><td data-label="Medio"><strong>~1220-1650 €</strong></td><td data-label="Note">Da 53 a 103 €/giorno a persona · Ricarica inclusa</td></tr>
         </table>
       </div>
       <div class="alert alert-green" style="margin-top:14px">
@@ -1383,7 +1473,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       <div class="day-badge return" style="background:var(--forest)">✓</div>
       <div class="day-title-group">
         <h2>Checklist Interattiva</h2>
-        <div class="day-route">12 cose da fare prima di partire</div>
+        <div class="day-route">17 cose da fare prima di partire</div>
       </div>
       <div class="day-chevron">▼</div>
     </div>
@@ -1393,6 +1483,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
         <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Catene nel baule</li>
         <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Contanti: franchi svizzeri + euro</li>
         <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Scarpe da trekking impermeabili</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Cavo Tipo 2 + granny cable + adattatore Svizzero Tipo J nel bagagliaio</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Tariffa Ionity/Fastned attivata per le rapide in Svizzera</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Chiesto all'hotel di Colmar e Friburgo: wallbox o presa esterna?</li>
+        <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> App caricate: ChargeMap / PlugShare per le colonnine di riserva</li>
         <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Verifica meteo San Bernardino (24h prima del Giorno 1)</li>
         <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Imposta la data di partenza nel selettore qui sopra e controlla gli alert</li>
         <li onclick="toggleCheckAlsace(this)"><input type="checkbox"> Prenotazione ristorante per Baeckeoffe (Giorno 3, 2-3 giorni prima)</li>
@@ -1420,10 +1514,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 <header class="france-hero" role="banner">
   <h1 itemprop="name">Master Guida & Road Book</h1>
-  <p itemprop="description">Unione perfetta tra l'ingegneria di viaggio elettrica per la Zoe e una profonda guida turistica culturale ed enogastronomica della Francia del Nord.</p>
+  <p itemprop="description">Unione perfetta tra l'ingegneria di viaggio elettrico e una profonda guida turistica culturale ed enogastronomica della Francia del Nord.</p>
   <div class="badge-driver">
     <svg aria-hidden="true" style="width:16px;height:16px;fill:currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3.005 3.005 0 013.75-2.906z" clip-rule="evenodd"/></svg>
-    Equipaggio: Francesco + Gruppo (2-4 Persone) & Renault Zoe
+    Equipaggio: Coppia &amp; Renault Megane E-Tech
   </div>
 </header>
 
@@ -1472,7 +1566,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="section-block block-charging">
       <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
-      <div><h4>⚡ Logistica Zoe: Hub Susa</h4><strong>Susa (TO):</strong> Ricarica tassativa al 100% in AC 22 kW prima dell'ascesa in montagna. La pendenza consumerà molta energia; scollinerai il Moncenisio con circa il 45% di batteria, recuperando elettroni preziosi in discesa.</div>
+      <div><h4>⚡ Logistica Megane E-Tech: Ricarica Mont Blanc</h4>Con 60 kWh netti di batteria, la tratta Capriate ➔ Chambéry (~315 km) si fa <strong>senza soste</strong>: carica al 100% a casa, scollina il Moncenisio (la discesa rigenera) e arrivi a Chambéry con ~50%. Se preferisci partire al 90%, una rapida da 15 min a <strong>Courmayeur</strong> (hub ricarica del Monte Bianco) risolve tutto.</div>
     </div>
     <div class="section-block block-planb">
       <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
@@ -1500,7 +1594,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="section-block block-charging">
       <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
-      <div><h4>⚡ Logistica Zoe: Crociera e Carica</h4>Velocità fissa a <strong>95 km/h</strong>. Ricarica del Giorno 2 a Roanne (parcheggio commerciale stabile). Ricarica del Giorno 3 a <strong>Chartres</strong>: agganciate l'auto in centro e usate il tempo per ammirare le celebri vetrate medievali dal colore unico ("Blu di Chartres").</div>
+      <div><h4>⚡ Logistica Megane E-Tech: Crociera e Carica</h4>Velocità di crociera <strong>110-120 km/h</strong> (la Megane regge bene l'autostrada, ma a 130 il consumo sale a 20+ kWh/100 km). Ricarica del Giorno 2 a Roanne (parcheggio commerciale stabile). Ricarica del Giorno 3 a <strong>Chartres</strong>: agganciate l'auto in centro e usate il tempo per ammirare le celebri vetrate medievali dal colore unico ("Blu di Chartres").</div>
     </div>
   </article>
 
@@ -1524,7 +1618,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="section-block block-charging">
       <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
-      <div><h4>⚡ Logistica Zoe: Parcheggio Fluviale ad Honfleur</h4>A Honfleur evitate i vicoli pedonali. Inserite nel navigatore il parcheggio di <strong>Quai de la Quarantaine</strong> (Rete Freshmile 22 kW). È la posizione migliore per caricare la macchina in tutta sicurezza e muoversi a piedi.</div>
+      <div><h4>⚡ Logistica Megane E-Tech: Parcheggio Fluviale ad Honfleur</h4>A Honfleur evitate i vicoli pedonali. Inserite nel navigatore il parcheggio di <strong>Quai de la Quarantaine</strong> (Rete Freshmile 22 kW). È la posizione migliore per caricare la macchina in tutta sicurezza e muoversi a piedi. Con 60 kWh, una sosta qui copre l'intera giornata.</div>
     </div>
     <div class="section-block block-planb">
       <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
@@ -1603,7 +1697,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="section-block block-charging">
       <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
-      <div><h4>⚡ Logistica Zoe: Sicurezza in Città</h4>Ricaricate l'auto a Saint-Malo (parcheggio intramurale coperto o colonnine della stazione) durante la visita a piedi. Non contate sulla colonnina del faro di Cap Fréhel: ad agosto è costantemente occupata dai turisti stranieri in viaggio.</div>
+      <div><h4>⚡ Logistica Megane E-Tech: Sicurezza in Città</h4>Ricaricate l'auto a Saint-Malo (parcheggio intramurale coperto o colonnine della stazione) durante la visita a piedi. Non contate sulla colonnina del faro di Cap Fréhel: ad agosto è costantemente occupata dai turisti stranieri in viaggio.</div>
     </div>
   </article>
 
@@ -1656,8 +1750,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     <div class="insider-tip">
       <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" style="width:20px;height:20px;flex-shrink:0"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
       <div><strong>📐 Regole Stradali di Rientro (G9 & G11):</strong><br>
-      • <strong>G9 (Falsopiano Loira):</strong> Dopo Angers la strada sale in modo impercettibile ma costante. Restate a 90 km/h in prima corsia. Sfruttate una ricarica cuscinetto di 20 minuti a <strong>La Flèche</strong> (parcheggio dello zoo o del municipio).<br>
-      • <strong>G11 (Salita ad Annecy):</strong> Affronterete 400 metri di dislivello verticale. Caricate al 100% a <strong>Chambéry (Les Hauts de Chambéry)</strong> all'Auchan (rete Izivia 22 kW). Salite ad Annecy a 80 km/h stabili. <strong>Vietato l'uso del Cruise Control in salita</strong>. Dormite fuori dal carissimo centro a <strong>Cran-Gevrier</strong> per mantenere le tariffe low-cost e usate le colonnine della stazione ferroviaria.</div>
+      • <strong>G9 (Falsopiano Loira):</strong> Dopo Angers la strada sale in modo impercettibile ma costante. Restate a 100-110 km/h in prima corsia. Sfruttate una ricarica cuscinetto di 20 minuti a <strong>La Flèche</strong> (parcheggio dello zoo o del municipio).<br>
+      • <strong>G11 (Salita ad Annecy):</strong> Affronterete 400 metri di dislivello verticale. Caricate al 100% a <strong>Chambéry (Les Hauts de Chambéry)</strong> all'Auchan (rete Izivia 22 kW). Salite ad Annecy a 80 km/h stabili. <strong>Evitate il Cruise Control in salita</strong> (consuma di più). Dormite fuori dal carissimo centro a <strong>Cran-Gevrier</strong> per mantenere le tariffe low-cost e usate le colonnine della stazione ferroviaria.</div>
     </div>
   </article>
 </main>
@@ -1666,36 +1760,37 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   <details open>
     <summary>Dati Tecnici</summary>
     <div style="display:flex;flex-direction:column;gap:2rem">
-      <div class="card" style="border-left-color:#a855f7">
-        <h3>👥 Logistica Camere (2-4 Persone)</h3>
-        <p style="font-size:.85rem;color:var(--slate-700);margin-bottom:.75rem">Le catene hotel low-cost (<i>Ibis Budget, Première Classe, hotelF1</i>) ospitano massimo <strong>3 persone</strong> a stanza.</p>
+      <div class="card card-charging">
+        <h3>⚡ Piano Ricarica Megane E-Tech</h3>
+        <p style="font-size:.85rem;margin-bottom:1rem;color:#475569">La Megane (60 kWh) viaggia a <strong>110-120 km/h</strong> con una sosta rapida ogni 300-350 km. Nei giorni di tappa (G4-G8, 90-210 km) la ricarica notturna all'alloggio o una sessione AC copre tutto.</p>
         <ul class="spec-list">
-          <li><span class="label">Se sarete in 2-3:</span><span class="val">1 Camera / Notte</span></li>
-          <li><span class="label">Se sarete in 4:</span><span class="val" style="color:var(--rose-600)">2 Camere / Notte</span></li>
+          <li><span class="label">Ricariche rapide</span><span class="val">~8 totali (2/giorno)</span></li>
+          <li><span class="label">Prezzo medio</span><span class="val">0,35-0,60€/kWh</span></li>
+          <li><span class="label">Rete consigliata</span><span class="val" style="color:var(--emerald-500)">Ionity / Fastned / Izivia</span></li>
+          <li><span class="label">Costo totale</span><span class="val">~200-280€ (3000 km)</span></li>
         </ul>
-        <p style="font-size:.8rem;margin-top:.75rem;font-style:italic;color:#64748b">*Se 4 persone, il budget alloggi si raddoppia (~1.300€ totali), ma le ricariche rimangono identiche e divise per 4.*</p>
       </div>
       <div class="card card-danger">
         <h3>⚠️ Allarme Tecnico Messa a Terra</h3>
-        <p style="font-size:.9rem;margin-bottom:1rem;font-weight:500">Il caricatore interno <i>Caméléon</i> della Renault Zoe blocca l'energia se rileva micro-variazioni nell'isolamento della colonnina.</p>
-        <p style="font-size:.9rem;color:var(--rose-600);font-weight:700;background:#fff;padding:.75rem;border-radius:8px;border:1px solid #fca5a5">Se visualizzi l'errore "Ricarica Impossibile", NON perdere tempo. Abbandona la colonnina rurale e dirigiti su impianti commerciali stabili: stazioni Izivia, Auchan, Leclerc, Carrefour.</p>
+        <p style="font-size:.9rem;margin-bottom:1rem;font-weight:500">Alcune colonnine rurali (reti locali) hanno messa a terra precaria: la Megane può rifiutare la carica o rallentarla drasticamente.</p>
+        <p style="font-size:.9rem;color:var(--rose-600);font-weight:700;background:#fff;padding:.75rem;border-radius:8px;border:1px solid #fca5a5">Se la ricarica fallisce o va a passo d'uomo, NON perdere tempo. Abbandona la colonnina rurale e dirigiti su impianti commerciali stabili: stazioni Izivia, Auchan, Leclerc, Carrefour.</p>
       </div>
-      <div class="card card-charging">
-        <h3>📇 Tessere RFID Obbligatorie</h3>
+      <div class="card card-tech">
+        <h3>📋 Configurazione Macchina</h3>
+        <ul class="spec-list">
+          <li><span class="label">Batteria Netta</span><span class="val">60 kWh</span></li>
+          <li><span class="label">Cavo Richiesto</span><span class="val" style="color:var(--emerald-500)">Tipo 2 Trifase 32A</span></li>
+          <li><span class="label">Consumo Target</span><span class="val">17 kWh / 100 KM</span></li>
+          <li><span class="label">Finestra di Sicurezza</span><span class="val">10% - 90%</span></li>
+        </ul>
+      </div>
+      <div class="card card-tech">
+        <h3>📇 Tessere RFID Utili</h3>
         <p style="font-size:.85rem;margin-bottom:1rem;color:#475569">Nelle valli interne della Bretagna e nel Cotentin rurale, il 4G salta costantemente. Le app su smartphone saranno bloccate. Ordinate subito i pass fisici a casa:</p>
         <ul class="spec-list">
           <li><span class="label">Chargemap Pass</span><span class="val">14,90€ (Universale)</span></li>
           <li><span class="label">Freshmile RFID</span><span class="val">4,99€ (Top per 22kW)</span></li>
           <li><span class="label">Izivia Card</span><span class="val">Gratis (7-10gg consegna)</span></li>
-        </ul>
-      </div>
-      <div class="card card-tech">
-        <h3>📋 Configurazione Macchina</h3>
-        <ul class="spec-list">
-          <li><span class="label">Batteria Netta</span><span class="val">45 kWh (Usata)</span></li>
-          <li><span class="label">Cavo Richiesto</span><span class="val" style="color:var(--emerald-500)">Tipo 2 Trifase 32A</span></li>
-          <li><span class="label">Consumo Target</span><span class="val">17 kWh / 100 KM</span></li>
-          <li><span class="label">Finestra di Sicurezza</span><span class="val">15% - 85%</span></li>
         </ul>
       </div>
     </div>
@@ -1706,12 +1801,29 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 <section class="data-grid" aria-label="Dati pratici di viaggio">
   <h2>📊 Dati Pratici e Consigli Utili</h2>
   <div class="info-card">
+    <h4>📅 Quando Andare</h4>
+    <ul>
+      <li><strong>Ideale</strong>: giugno o settembre (alloggi -30/40%, meno folla a Étretat e Mont Saint-Michel)</li>
+      <li><strong>Agosto</strong>: alta stagione, prezzi alti, parcheggi saturi. Evitare se il budget conta</li>
+      <li><strong>Maree vive 2026</strong>: 8-10 ago, 22-24 ago (se andate ad agosto)</li>
+    </ul>
+  </div>
+  <div class="info-card">
+    <h4>🛏️ Budget Alloggi (2 persone, 9-10 notti)</h4>
+    <ul>
+      <li><strong>Ibis Budget / Première Classe</strong>: ~55-75€/notte (coppia)</li>
+      <li><strong>B&B / hotel 2-3 stelle</strong>: ~75-110€/notte</li>
+      <li><strong>Totale notti</strong>: ~500-700€ (budget) / 700-1.000€ (comfort)</li>
+      <li><strong>Consiglio</strong>: prenota direttamente dal sito, non da OTA</li>
+    </ul>
+  </div>
+  <div class="info-card">
     <h4>💰 Pedaggi Stimati</h4>
     <ul>
       <li><strong>Tunnel Fréjus</strong> (piano B): ~55€</li>
       <li><strong>Autostrade Francia</strong>: ~€80-100 totali</li>
       <li><strong>Totale stimato</strong>: ~€90-110</li>
-      <li><strong>Costo ricariche</strong>: ~€4-7 a sessione 22kW</li>
+      <li><strong>Costo ricariche</strong>: ~€4-7 a sessione 22kW (rapida: 15-25€)</li>
     </ul>
   </div>
   <div class="info-card">
@@ -1746,7 +1858,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   <div class="info-card">
     <h4>🌤️ Meteo Regionale</h4>
     <ul>
-      <li><strong>Normandia/Bretagna</strong>: instabile, 17-24°C ad agosto</li>
+      <li><strong>Normandia/Bretagna</strong>: 17-24°C ad agosto, 12-20°C a giugno/settembre</li>
       <li><strong>Precipitazioni</strong>: frequenti ma brevi. Portare K-way</li>
       <li><strong>Vento</strong>: costante sulla costa, raffiche fino a 60 km/h</li>
       <li><strong>Check meteo</strong>: <a href="https://meteofrance.com" target="_blank" rel="noopener">meteofrance.com</a></li>
@@ -1756,7 +1868,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     <h4>🚗 Consigli Stradali</h4>
     <ul>
       <li><strong>Angers ➔ Le Mans</strong>: falsopiano consuma batteria</li>
-      <li><strong>80 km/h</strong>: limite nazionale su strade secondarie</li>
+      <li><strong>110-120 km/h</strong>: velocità di crociera Megane in autostrada (130 = +consumo)</li>
       <li><strong>Priorité à droite</strong>: nei villaggi, chi viene da destra ha precedenza</li>
       <li><strong>Gilet giallo + triangolo</strong>: obbligatori a bordo</li>
       <li><strong>Alcol test</strong>: obbligatorio in auto (mai scaduto)</li>
@@ -1765,8 +1877,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 </section>
 
 <footer class="france-footer" role="contentinfo">
-  <p>Master Guide & Road Book Stradale Professionale per Francesco e Gruppo — Versione 2.0.</p>
-  <p style="margin-top:.5rem;font-size:.8rem">Unione perfetta tra ingegneria di ricarica elettrica e cultura del territorio francese.</p>
+  <p>Master Guide & Road Book Stradale Professionale per Coppia — Versione 3.0.</p>
+  <p style="margin-top:.5rem;font-size:.8rem">Unione perfetta tra ingegneria di ricarica elettrica (Megane E-Tech) e cultura del territorio francese.</p>
 </footer>
 
 </div><!-- /#france-trip -->
@@ -2017,7 +2129,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 <section id="cam-budget" class="cam-section">
   <div class="section-kicker reveal">💰 Costi</div>
   <h2 class="section-title reveal"><strong>Budget</strong></h2>
-  <p class="section-sub reveal">A persona, escluso alloggio e carburante. Prezzi aggiornati 2026.</p>
+  <p class="section-sub reveal">A persona, escluso alloggio e ricarica. Prezzi aggiornati 2026.</p>
   <div class="intro-card reveal" style="margin-bottom:2rem;">
     <div style="width:100%;">
       <div class="budget-row">
@@ -2034,8 +2146,60 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       </div>
     </div>
   </div>
+  <div class="intro-card reveal" style="margin-bottom:2rem;">
+    <div style="width:100%;">
+      <div class="budget-row">
+        <span class="budget-label">🏠 Alloggio (4 notti, in coppia)</span>
+        <div class="budget-bar-wrap"><div class="budget-bar activities" style="width:47%;background:linear-gradient(90deg,#1a3c40,#2d6a4f)">~300-450€</div></div>
+      </div>
+      <div class="budget-row">
+        <span class="budget-label">⚡ Ricarica (Megane, ~600 km)</span>
+        <div class="budget-bar-wrap"><div class="budget-bar food" style="width:8%">~20-35€</div></div>
+      </div>
+      <div class="budget-total">
+        <span class="big-num">~800-1.050€</span>
+        <span class="per-day">Totale reale in coppia (4 giorni) &nbsp;·&nbsp; ~200-260€ a coppia al giorno</span>
+      </div>
+    </div>
+  </div>
   <p class="tip-box reveal" style="text-align:center;">
+    💡 Il "190-240€ a persona" copre solo pasti + attività: <strong>l'alloggio (4 notti a Saintes-Maries) è la voce più grossa</strong> e va messo in conto. Con la Megane la ricarica è trascurabile: una notte alla base copre l'intero soggiorno.
+  </p>
+  <p class="tip-box reveal" style="text-align:center;margin-top:1rem;">
     💡 I menu fissi a pranzo costano quasi sempre meno di 20€. La sera si sta sui 20-25€. Con 50€ al giorno si mangia bene, ci si muove e si visita tutto.
+  </p>
+</section>
+
+<section id="cam-when" class="cam-section">
+  <div class="section-kicker reveal">📅 Periodo</div>
+  <h2 class="section-title reveal">Quando <strong>Andare</strong></h2>
+  <p class="section-sub reveal">La Camargue è bellissima tutto l'anno, ma il momento giusto fa la differenza sul budget.</p>
+  <div class="intro-card reveal" style="margin-bottom:2rem;">
+    <div style="width:100%;">
+      <div class="budget-row">
+        <span class="budget-label">🌞 Ideale: maggio-giugno / settembre</span>
+        <div class="budget-bar-wrap"><div class="budget-bar activities" style="width:100%;background:linear-gradient(90deg,#2d6a4f,#40916c)">Prezzi normali, acqua ancora calda, meno folla</div></div>
+      </div>
+      <div class="budget-row">
+        <span class="budget-label">☀️ Agosto: da evitare</span>
+        <div class="budget-bar-wrap"><div class="budget-bar food" style="width:100%;background:linear-gradient(90deg,#c1663b,#e8836e)">Caldo, folla, prezzi alle stelle a Saintes-Maries</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="intro-card reveal" style="margin-bottom:2rem;">
+    <div style="width:100%;">
+      <div class="budget-row">
+        <span class="budget-label">⚡ Ricarica Megane E-Tech</span>
+        <div class="budget-bar-wrap"><div class="budget-bar activities" style="width:60%;background:linear-gradient(90deg,#1a3c40,#2d6a4f)">Notte alla base = tutto coperto</div></div>
+      </div>
+      <div class="budget-row">
+        <span class="budget-label">🔌 Occorrente</span>
+        <div class="budget-bar-wrap"><div class="budget-bar food" style="width:60%;background:linear-gradient(90deg,#c1663b,#e8836e)">Cavo Tipo 2 + granny cable</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="tip-box reveal" style="text-align:center;">
+    💡 Con la Megane la ricarica è un non-problema: da Capriate a Saintes-Maries (~500 km) serve una rapida da 20-25 min a metà strada, poi <strong>una notte alla base copre l'intero soggiorno</strong> (raggio massimo 40 minuti di auto al giorno). Porta cavo Tipo 2 e granny cable per l'alloggio.
   </p>
 </section>
 
@@ -2077,6 +2241,73 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 </div><!-- /#camargue-trip -->
 
+<!-- ═══════════════════ TRIP 4: PIANO RICARICA MEGANE ═══════════════════ -->
+<div class="trip-container" id="ev-trip">
+
+<div class="ev-container">
+  <div class="ev-hero">
+    <span class="ev-badge">⚡ Trasversale · Renault Megane E-Tech</span>
+    <h1>Piano Ricarica Megane</h1>
+    <p>Le regole comuni ai tre viaggi: cosa portare, come caricare, quanto costa. Vale per Alsazia, Normandia e Camargue.</p>
+  </div>
+
+  <div class="ev-card">
+    <h2><span class="ev-emoji">🎒</span> Cosa portare in auto</h2>
+    <ul>
+      <li><strong>Cavo Tipo 2 trifase 32A</strong> — obbligatorio per le wallbox e le colonnine AC degli alloggi.</li>
+      <li><strong>Granny cable (presa 230V)</strong> — emergenza in alloggi senza wallbox: carica lenta ma salva.</li>
+      <li><strong>Adattatore Svizzero Tipo J</strong> — solo per l'Alsazia: senza, niente ricarica di casa in Svizzera.</li>
+      <li><strong>App e pass RFID</strong> — ChargeMap, PlugShare, app Ionity/Fastned; le Tessere RFID (Chargemap Pass, Freshmile, Izivia) servono dove il 4G salta.</li>
+    </ul>
+  </div>
+
+  <div class="ev-card">
+    <h2><span class="ev-emoji">🔋</span> Profilo Megane E-Tech</h2>
+    <ul>
+      <li><strong>Batteria netta:</strong> 60 kWh (autonomia reale ~400-450 km, ~350 in autostrada a 120).</li>
+      <li><strong>Consumo target:</strong> 17 kWh/100 km (18-20 in autostrada a 130).</li>
+      <li><strong>Velocità di crociera:</strong> 110-120 km/h — il punto dolce tra velocità e consumo.</li>
+      <li><strong>Finestra di sicurezza:</strong> tieni la batteria tra 10% e 90% durante il viaggio (100% solo prima di partire).</li>
+      <li><strong>Ricarica rapida:</strong> 130 kW max — 20-30 min per passare dal 10% all'80%.</li>
+    </ul>
+  </div>
+
+  <div class="ev-card">
+    <h2><span class="ev-emoji">🏨</span> La regola d'oro: carica la notte</h2>
+    <p>Con una base fissa (Colmar/Friburgo, Saintes-Maries, o alloggi di tappa) la ricarica notturna all'alloggio copre l'intera giornata. È il modo più economico e rilassato di viaggiare elettrico.</p>
+    <ul>
+      <li><strong>Prima di prenotare:</strong> chiedi sempre se l'hotel ha wallbox o presa esterna (anche 230V basta).</li>
+      <li><strong>Se non c'è:</strong> cerca una colonnina AC nelle vicinanze su ChargeMap/PlugShare e programma 1-2 ore di sosta.</li>
+      <li><strong>Costo notte in hotel:</strong> spesso incluso o ~5-10€ — molto meno di una rapida.</li>
+    </ul>
+  </div>
+
+  <div class="ev-card ev-warn">
+    <h2><span class="ev-emoji">🪪</span> Ricaricare in Svizzera (solo Alsazia)</h2>
+    <ul>
+      <li><strong>Prezzi:</strong> 0,70-0,90 CHF/kWh — i più alti d'Europa. Attiva una tariffa Ionity/Fastned prima di partire.</li>
+      <li><strong>Serve l'adattatore Tipo J</strong> per il cavo di casa nelle prese svizzere.</li>
+      <li><strong>Vignetta:</strong> obbligatoria anche per le elettriche (40 CHF, multa 200 CHF senza).</li>
+      <li><strong>Piano Alsazia:</strong> 100% a casa + 1 rapida in Svizzera (Bellinzona/Lugano) all'andata e al ritorno.</li>
+    </ul>
+  </div>
+
+  <div class="ev-card">
+    <h2><span class="ev-emoji">💰</span> Quanto costa</h2>
+    <table class="ev-table">
+      <tr><th>Viaggio</th><th>Km totali</th><th>Costo stimato</th></tr>
+      <tr><td>🍇 Alsazia &amp; Foresta Nera</td><td>~1.600</td><td>110-200€</td></tr>
+      <tr><td>🚗 Normandia &amp; Bretagna</td><td>~3.000</td><td>200-280€</td></tr>
+      <tr><td>🦩 Camargue</td><td>~1.100</td><td>40-70€</td></tr>
+    </table>
+    <p style="margin-top:10px">Tariffe indicative: AC 0,20-0,40€/kWh · Rapida 0,35-0,70€/kWh · Svizzera 0,70-0,90 CHF/kWh.</p>
+  </div>
+
+  <div class="ev-footer">⚡ Megane E-Tech — viaggiare elettrico senza stress: una notte in hotel vale più di una rapida in autostrada.</div>
+</div>
+
+</div><!-- /#ev-trip -->
+
 <!-- ── Back to Top ── -->
 <div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</div>
 
@@ -2105,6 +2336,8 @@ function switchTrip(tripId) {
   document.getElementById('alsace-trip').classList.toggle('active', tripId === 'alsace');
   document.getElementById('france-trip').classList.toggle('active', tripId === 'france');
   document.getElementById('camargue-trip').classList.toggle('active', tripId === 'camargue');
+  var evTrip = document.getElementById('ev-trip');
+  if (evTrip) evTrip.classList.toggle('active', tripId === 'ev');
 
   if (tripId === 'camargue') {
     document.body.style.background = '#fdf6ec';
@@ -2112,6 +2345,9 @@ function switchTrip(tripId) {
   } else if (tripId === 'alsace') {
     document.body.style.background = '#fefaf6';
     document.body.style.color = '#2c1810';
+  } else if (tripId === 'ev') {
+    document.body.style.background = '#0f172a';
+    document.body.style.color = '#f1f5f9';
   } else {
     document.body.style.background = '#f8fafc';
     document.body.style.color = '#334155';
@@ -2358,7 +2594,7 @@ function initFranceMap() {
   franceMap = map;
 
   var tappe = [
-    { coords:[45.70,7.58], label:'G1 - Susa (ricarica)', type:'ricarica' },
+    { coords:[45.70,7.58], label:'G1 - Valico Moncenisio', type:'tappa' },
     { coords:[45.57,5.92], label:'G1 - Chambéry', type:'tappa' },
     { coords:[47.08,2.40], label:'G2 - Bourges', type:'tappa' },
     { coords:[46.10,4.07], label:'G2 - Roanne (ricarica)', type:'ricarica' },
