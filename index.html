@@ -971,6 +971,21 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 #tuscany-trip .alert-info { background: var(--tuscan-light); border-left: 4px solid var(--tuscan); }
 #tuscany-trip .alert-green { background: var(--green-light); border-left: 4px solid var(--green); }
 #tuscany-trip .alert-gold { background: var(--gold-light); border-left: 4px solid var(--gold); }
+#tuscany-trip .insider-tip {
+  background: linear-gradient(135deg, #8b3a2a 0%, #a04a37 100%);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin: 14px 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+#tuscany-trip .insider-tip .tip-icon { flex-shrink: 0; font-size: 1.2rem; line-height: 1.3; }
+#tuscany-trip .insider-tip strong { color: #ffd9a0; }
 
 #tuscany-trip .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
 #tuscany-trip .plan-box {
@@ -2590,6 +2605,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     <a href="#tus-budget">💰 Budget</a>
     <a href="#tus-mappa">🗺️ Mappa</a>
     <a href="#tus-giorni">📅 Giorni</a>
+    <a href="#tus-info">ℹ️ Info</a>
     <a href="#tus-checklist">✅ Checklist</a>
   </div>
 </nav>
@@ -2761,8 +2777,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       <div class="alert alert-warning">
         <strong>🅿️ Parcheggio &amp; ZTL:</strong> il centro di Lucca è ZTL. Parcheggia fuori dalle mura (es. <strong>Parcheggio Carducci o Palatucci</strong>, spesso con colonnine AC) e entra a piedi o in bici. Le mura sono il tuo parcheggio-bici personale.
       </div>
-      <div class="alert alert-info">
-        <strong>💡 Chicca da insider:</strong> a Lucca non si esce senza il <strong>Buccellato di Taddeucci</strong> (Piazza San Michele, dal 1881) — "Chi viene a Lucca e non mangia il buccellato è come non ci fosse stato". Per l'aperitivo o una cena con cantina sotterranea medievale, cerca l'<strong>Enoteca Vanni</strong> nei sotterranei della città.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca da insider:</strong> a Lucca non si esce senza il <strong>Buccellato di Taddeucci</strong> (Piazza San Michele, dal 1881) — "Chi viene a Lucca e non mangia il buccellato è come non ci fosse stato". Per l'aperitivo o una cena con cantina sotterranea medievale, cerca l'<strong>Enoteca Vanni</strong> nei sotterranei della città.</div>
       </div>
       <div class="food-highlight">
         🍽️ <strong>Cena — opzioni budget:</strong> osteria di quartiere: <em>zuppa lucchese</em> (zuppa di pane e verdure, 8-10€), <em>farro</em>, <em>tordelli lucchesi</em> (pasta ripiena, 10-12€). <strong>Antico Caffè delle Mura</strong> per l'aperitivo sul camminamento.
@@ -2820,11 +2837,13 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       <div class="alert alert-warning">
         <strong>🅿️ ZTL Pistoia:</strong> il centro è a traffico limitato. Parcheggia nel <strong>parcheggio Cellini o al Foro Boario</strong> (vicino al centro, a pagamento) e muoviti a piedi — tutto è a 10 minuti.
       </div>
-      <div class="alert alert-info">
-        <strong>💡 Chicca:</strong> se il tempo è bello e preferisci il mare, l'alternativa resta la <strong>Versilia</strong> (Forte dei Marmi, Pietrasanta con le sculture di Botero). Ma Pistoia è il vero insider: stessa arte dei grandi centri con un decimo dei turisti.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca:</strong> se il tempo è bello e preferisci il mare, l'alternativa resta la <strong>Versilia</strong> (Forte dei Marmi, Pietrasanta con le sculture di Botero). Ma Pistoia è il vero insider: stessa arte dei grandi centri con un decimo dei turisti.</div>
       </div>
-      <div class="alert alert-info">
-        <strong>💡 Chicca vino:</strong> sulla strada del rientro, deviazione di 15 min per <strong>Montecarlo di Lucca</strong>: una delle DOC più sottovalutate della Toscana (bianchi fermi e frizzanti, rossi eleganti). Enoteche e cantine sul borgo, prezzi onesti, zero turismo.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca vino:</strong> sulla strada del rientro, deviazione di 15 min per <strong>Montecarlo di Lucca</strong>: una delle DOC più sottovalutate della Toscana (bianchi fermi e frizzanti, rossi eleganti). Enoteche e cantine sul borgo, prezzi onesti, zero turismo.</div>
       </div>
       <div class="food-highlight">
         🍽️ <strong>Cena a Lucca:</strong> <strong>Osteria alla Corte dei Dorando</strong> (tordelli e zuppa lucchese, ~20€) o <strong>Da Giulio</strong> (trattoria storica, piatti semplici e onesti, ~15€).
@@ -2849,11 +2868,13 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
         <li><strong>Pranzo — San Miniato</strong>: la città del tartufo bianco. A fine settembre inizia la <strong>Sagra del Tartufo</strong> (weekend da fine sett). <a href="#" class="gps-link" onclick="openNavTuscany(43.6802,10.8537);return false;">🧭 Naviga</a></li>
         <li><strong>Pomeriggio — Montecatini Alto</strong>: sali con la <strong>funicolare storica</strong> (6,50€ a/r) dal centro di Montecatini Terme al borgo medievale. Viale dei Tigli e vista sulla Valdinievole. <a href="#" class="gps-link" onclick="openNavTuscany(43.8846,10.7711);return false;">🧭 Naviga</a></li>
       </ul>
-      <div class="alert alert-info">
-        <strong>💡 Chicca tartufo:</strong> a San Miniato, per un'esperienza vera, la <strong>Fattoria Barbialla Nuova</strong> (certificata bio dal 1994) organizza la <em>caccia al tartufo bianco</em> con tartufaio e cani sulle colline (qualche ora, su prenotazione). Oppure fermati in una trattoria del borgo alto per la tagliolina al tartufo fresco.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca tartufo:</strong> a San Miniato, per un'esperienza vera, la <strong>Fattoria Barbialla Nuova</strong> (certificata bio dal 1994) organizza la <em>caccia al tartufo bianco</em> con tartufaio e cani sulle colline (qualche ora, su prenotazione). Oppure fermati in una trattoria del borgo alto (zona Piazza del Castello) per la tagliolina al tartufo fresco: <strong>Da Francesco</strong> e <strong>Il Pastificio</strong> sono le osterie più autentiche, lontane dal circuito della sagra.</div>
       </div>
-      <div class="alert alert-info">
-        <strong>💡 Chicca percorso:</strong> andando verso San Gimignano/Volterra, evita la superstrada e passa da <strong>Certaldo Alto</strong> (il borgo di Boccaccio, raggiungibile con una funicolare): 30-40 min in più ma un panorama da cartolina e zero turismo di massa.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca percorso:</strong> andando verso San Gimignano/Volterra, evita la superstrada e passa da <strong>Certaldo Alto</strong> (il borgo di Boccaccio, raggiungibile con una funicolare): 30-40 min in più ma un panorama da cartolina e zero turismo di massa.</div>
       </div>
       <div class="alert alert-warning">
         <strong>⚠️ Terme di Montecatini:</strong> gli stabilimenti storici (Tettuccio, Regina, Excelsior) sono in concordato e la riapertura è prevista dal 2026 — <strong>non pianificare la cura termale come meta</strong>, ma la città liberty e la funicolare valgono la gita.
@@ -2877,13 +2898,22 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="day-body">
       <p><strong>Trasferimento con sosta pranzo</strong> a <strong>San Gimignano</strong>: le torri medievali, il gelato di <strong>Dondoli</strong> (campione del mondo). Parcheggio ai piedi del borgo (a pagamento), poi a piedi.</p>
-      <div class="alert alert-info">
-        <strong>💡 Chicca gelato:</strong> a San Gimignano tutti vanno da Dondoli in piazza, ma sull'altro lato prova la <strong>Gelateria dell'Olmo</strong>: fila azzerata e qualità superba (assaggia lo <em>zafferano e pinoli</em>).
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca percorso:</strong> da San Gimignano verso la Val d'Orcia non prendere la superstrada: passa da <strong>Certaldo Alto</strong> (borgo di Boccaccio, funicolare) e poi, se hai 30-40 min in più, dalla <strong>Strada delle Crete Senesi (SP438)</strong> da Asciano verso San Martino in Grania: le colline grigie "lunari" e i cipressi isolati delle cartoline.</div>
+      </div>
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca gelato:</strong> a San Gimignano tutti vanno da Dondoli in piazza, ma sull'altro lato prova la <strong>Gelateria dell'Olmo</strong>: fila azzerata e qualità superba (assaggia lo <em>zafferano e pinoli</em>).</div>
       </div>
       <div class="alert alert-warning">
         <strong>🛑 ZTL San Gimignano:</strong> il borgo è interamente ZTL. Parcheggia nei parcheggi ai piedi del paese (P1-P2, a pagamento ~2€/h) e sali a piedi — le mura distano 5-10 minuti.
       </div>
       <p>Nel pomeriggio arrivo in <strong>Val d'Orcia</strong> (Montepulciano o Pienza). Check-in, poi la sera a <strong>Montepulciano</strong>: passeggiata sul corso, <strong>Vino Nobile</strong> al Caffè Poliziano con vista sulla Val di Chiana.</p>
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca Montepulciano:</strong> per il Vino Nobile visita la <strong>cantina sotterranea monumentale</strong> (es. <strong>Redi</strong> o <strong>Ercolani</strong>): scavate sotto le strade del borgo, con resti etruschi e volte medievali. Visita su prenotazione, ~10-15€ con degustazione.</div>
+      </div>
       <div class="alert alert-green">
         <strong>⚡ Ricarica (G5):</strong> la tratta è corta (~110 km), parti da Lucca con la carica della notte e arrivi con ampio margine. In Val d'Orcia trovi colonnine AC a Montepulciano e Pienza se l'agriturismo non carica.
       </div>
@@ -2910,11 +2940,13 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
         <li><strong>Pranzo</strong> — <strong>Montalcino</strong>: Fortezza medievale, vie in salita, e il <strong>Brunello</strong>. Degustazione in Fortezza (cantine storiche) o dai produttori. <a href="#" class="gps-link" onclick="openNavTuscany(43.0563,11.4890);return false;">🧭 Naviga</a></li>
         <li><strong>Pomeriggio</strong> — rientro con le <strong>strade bianche</strong> delle Crete: i cipressi, le fattorie, i tramonti. Fermati alla <strong>Cappella della Madonna di Vitaleta</strong> (la foto iconica della Val d'Orcia).</li>
       </ul>
-      <div class="alert alert-info">
-        <strong>💡 Chicca fotografica:</strong> la Cappella di Vitaleta è sulla SP146: non fermarti nel parcheggio sterrato sulla strada principale, ma cammina 15 minuti lungo il sentiero tra i cipressi — la prospettiva migliore è al tramonto.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca fotografica:</strong> la Cappella di Vitaleta è sulla SP146: non fermarti nel parcheggio sterrato sulla strada principale, ma cammina 15 minuti lungo il sentiero tra i cipressi — la prospettiva migliore è al tramonto.</div>
       </div>
-      <div class="alert alert-info">
-        <strong>💡 Chicca Brunello:</strong> per degustazioni autentiche senza svenarti, punta alle piccole cantine sul versante sud/ovest di Montalcino (zona <strong>Sant'Angelo in Colle</strong>), dove i prezzi sono più onesti che in Fortezza.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca Brunello:</strong> per degustazioni autentiche senza svenarti, punta alle piccole cantine sul versante sud/ovest di Montalcino (zona <strong>Sant'Angelo in Colle</strong>), dove i prezzi sono più onesti che in Fortezza.</div>
       </div>
       <div class="alert alert-gold">
         <strong>💰 Degustazioni:</strong> in cantina 10-25€ a persona (2-3 etichette). Se vuoi risparmiare, la <strong>Enoteca La Fortezza</strong> di Montalcino fa assaggi singoli a prezzo onesto.
@@ -2935,8 +2967,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="day-body">
       <p><strong>Mattina — Pienza</strong> (20 min): la città "ideale" di papa Pio II, patrimonio UNESCO. Il <strong>pecorino</strong> va comprato al <strong>caseificio Cia' dei Pecorari</strong> (non nei negozi turistici). Passeggiata sul <strong>Belvedere</strong> sulle Crete.</p>
-      <div class="alert alert-info">
-        <strong>💡 Chicca pecorino:</strong> evita i negozi lungo il corso di Pienza (prezzi turistici, qualità media). Fermati a una <strong>fattoria/agriturismo bio</strong> sulle colline per la degustazione di pecorini a latte crudo (stagionature diverse, dal fresco al "sfizio"). Il panorama sulla valle è la ciliegina.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca pecorino:</strong> evita i negozi lungo il corso di Pienza (prezzi turistici, qualità media). Fermati a una <strong>fattoria/agriturismo bio</strong> sulle colline per la degustazione di pecorini a latte crudo (stagionature diverse, dal fresco al "sfizio"). Il panorama sulla valle è la ciliegina.</div>
       </div>
       <div class="plan-options">
         <div class="plan-box">
@@ -2945,14 +2978,16 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
         </div>
         <div class="plan-box">
           <h4>🔄 Alternativa</h4>
-          <p><strong>Bagno Vignoni</strong> (25 min): la piazza d'acqua termale, gratis e scenografica, + <strong>San Quirico d'Orcia</strong> (horti leonini, 20 min). Giornata più corta e meno chilometri.</p>
+          <p><strong>Bagno Vignoni</strong> (25 min): la piazza d'acqua termale, gratis e scenografica, + <strong>San Quirico d'Orcia</strong> (horti leonini: il giardino all'italiana del '500 con siepi di bosso e statue, ingresso libero — una pausa silenziosa a due passi dalla Collegiata). Giornata più corta e meno chilometri.</p>
         </div>
       </div>
-      <div class="alert alert-warning">
-        <strong>💡 Chicca Saturnia:</strong> il segreto è andare alle <strong>8:00 del mattino</strong> o al tramonto: a metà giornata a fine settembre le cascate del Mulino sono invase. Porta <strong>scarpette da scoglio in gomma</strong> — il fondo calcareo è scivoloso e tagliente.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca Saturnia:</strong> il segreto è andare alle <strong>8:00 del mattino</strong> o al tramonto: a metà giornata a fine settembre le cascate del Mulino sono invase. Porta <strong>scarpette da scoglio in gomma</strong> — il fondo calcareo è scivoloso e tagliente.</div>
       </div>
-      <div class="alert alert-info">
-        <strong>💡 Chicca Bagno Vignoni:</strong> la vasca in piazza è scenografica, ma scendi a piedi lungo il <strong>Parco dei Mulini</strong>: i canali dove passava l'acqua usata dai romani, tra mulini medievali e vasche naturali. Gratis e quasi deserto.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca Bagno Vignoni:</strong> la vasca in piazza è scenografica, ma scendi a piedi lungo il <strong>Parco dei Mulini</strong>: i canali dove passava l'acqua usata dai romani, tra mulini medievali e vasche naturali. Gratis e quasi deserto.</div>
       </div>
       <div class="food-highlight">
         🍽️ <strong>Pranzo:</strong> a Pienza: <em>pici cacio e pepe</em> o <em>pappardelle al cinghiale</em> (~12€). Alla <strong>La Bandita</strong> o <strong>Osteria Sette di Vino</strong>. Pecorino stagionato + miele come dolce.
@@ -2973,15 +3008,124 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
     </div>
     <div class="day-body">
       <p>Sveglia con calma, ultimo giro tra le crete, poi A1 verso nord. <strong>Carica la notte in agriturismo</strong> e parti col 100%: la prima sosta rapida a metà tratta (zona Firenze nord o Piacenza, ~15-20 min) e arrivi a Capriate per cena.</p>
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Sosta pranzo al rientro:</strong> se passi da <strong>Firenze nord</strong> a mezzogiorno, fermati all'<strong>autogrill di Campriano o al Mercato Centrale di Firenze</strong> per l'ultimo lampredotto o la schiacciata con la finocchiona — il vero addio alla Toscana. Se sei in A1 verso Piacenza, il panino con la coppa piacentina è la chiusura perfetta.</div>
+      </div>
       <div class="alert alert-green">
         <strong>⚡ Ricarica rientro:</strong> 470 km con il 100% = arrivi al 15-20%. <strong>1 rapida in A1</strong> (Ionity/Fastned/Free To X, 15-20 min) e sei tranquillo. Se parti senza carica completa, fai 30 min di colonnina AC prima di lasciare la Val d'Orcia.
       </div>
-      <div class="alert alert-info">
-        <strong>💡 Chicca spesa:</strong> a fine settembre può iniziare la raccolta dell'<strong>olio nuovo</strong> (prima spremitura, verde e piccante) nelle frantoi della Val d'Orcia — chiedi in agriturismo. Porta un <strong>sacchetto termico con pacco freddo</strong> nel bagagliaio della Megane per pecorino e formaggi al rientro.
+      <div class="insider-tip">
+        <span class="tip-icon">💡</span>
+        <div><strong>Chicca spesa:</strong> a fine settembre può iniziare la raccolta dell'<strong>olio nuovo</strong> (prima spremitura, verde e piccante) nelle frantoi della Val d'Orcia — chiedi in agriturismo. Porta un <strong>sacchetto termico con pacco freddo</strong> nel bagagliaio della Megane per pecorino e formaggi al rientro.</div>
       </div>
       <div class="food-highlight">
         🍷 <strong>Da portare a casa:</strong> Vino Nobile di Montepulciano, Brunello, pecorino stagionato, olio extravergine delle colline di Lucca. Chiedi il <em>sottovuoto</em> per i formaggi.
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-info">
+  <div class="section-header">
+    <h2>ℹ️ Info Pratiche</h2>
+    <p>Numeri, orari e regole locali. Tutto quello che serve in viaggio.</p>
+  </div>
+  <div class="day-card open">
+    <div class="day-header">
+      <div class="day-badge base">🆘</div>
+      <div class="day-title-group">
+        <h2>Emergenze &amp; Contatti</h2>
+        <div class="day-route">Da salvare nel telefono prima di partire</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="table-wrap">
+        <table>
+          <tr><th>Servizio</th><th>Numero</th><th>Note</th></tr>
+          <tr><td data-label="Servizio">Emergenza unica europea</td><td data-label="Numero"><strong>112</strong></td><td data-label="Note">Vale in tutta Italia, anche dai cellulari</td></tr>
+          <tr><td data-label="Servizio">Polizia</td><td data-label="Numero"><strong>113</strong></td><td data-label="Note"></td></tr>
+          <tr><td data-label="Servizio">Carabinieri</td><td data-label="Numero"><strong>112</strong></td><td data-label="Note"></td></tr>
+          <tr><td data-label="Servizio">Guardia medica (fuori orario)</td><td data-label="Numero"><strong>116.117</strong></td><td data-label="Note">Medico non urgente la sera/notte/festivi</td></tr>
+          <tr><td data-label="Servizio">Soccorso stradale ACI</td><td data-label="Numero"><strong>803.116</strong></td><td data-label="Note">Da cellulare; in autostrada usa le colonnine SOS</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge base">🕐</div>
+      <div class="day-title-group">
+        <h2>Orari &amp; Abitudini</h2>
+        <div class="day-route">In Toscana i ritmi sono diversi dal Nord</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <ul>
+        <li><strong>Pranzo:</strong> 12:30-14:30. Molte osterie chiudono la cucina alle 14:30 precise: non arrivare alle 15.</li>
+        <li><strong>Cena:</strong> 19:30-22:00. I ristoranti più gettonati a Lucca e Montepulciano si riempiono: prenota anche il giorno stesso.</li>
+        <li><strong>Chiusure:</strong> tanti ristoranti chiudono <strong>lunedì</strong> (e molti anche domenica sera). Verifica prima di uscire.</li>
+        <li><strong>Negozi:</strong> al centro chiudono 13:00-15:30 (pausa pranzo lunga).</li>
+        <li><strong>Musei:</strong> chiusi il lunedì (tranne i principali). Pistoia Sotterranea e il Museo Leonardiano hanno orari ridotti fuori stagione.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge base">🚗</div>
+      <div class="day-title-group">
+        <h2>ZTL &amp; Parcheggi</h2>
+        <div class="day-route">Le regole che salvano da una multa</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <ul>
+        <li><strong>Quasi tutti i centri storici sono ZTL</strong> (a volte attive 24/7, altre solo di giorno): Lucca, Pisa, Pistoia, San Gimignano, Montepulciano, Pienza, Montalcino.</li>
+        <li>Regola d'oro: <strong>mai entrare in centro in auto</strong> — usa i parcheggi segnalati ai bordi (in genere a pagamento 1,50-2,50€/h) e cammina.</li>
+        <li>Le telecamere ZTL multano anche le auto elettriche (nessuna deroga): non fidarti di chi dice il contrario.</li>
+        <li>I parcheggi con colonnine AC: Lucca (Carducci/Palatucci), Pistoia (Cellini), Montepulciano (zona Fortezza).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge base">🌦️</div>
+      <div class="day-title-group">
+        <h2>Meteo Fine Settembre</h2>
+        <div class="day-route">Cosa aspettarsi</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <ul>
+        <li><strong>Temperature:</strong> 18-25°C di giorno, 10-15°C la sera. In Val d'Orcia la sera è più fresca (aperta e ventilata).</li>
+        <li><strong>Pioggia:</strong> possibile, specie in Val d'Orcia — le varianti al coperto dei giorni servono proprio a questo.</li>
+        <li><strong>Vendemmia:</strong> a fine settembre le cantine sono piene e le degustazioni vanno prenotate (spesso con 2-3 giorni di anticipo).</li>
+        <li><strong>Tramonto:</strong> ~19:00-19:30 — pianifica le foto "golden hour" delle Crete di conseguenza.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge base">🗣️</div>
+      <div class="day-title-group">
+        <h2>Parliamo Toscano</h2>
+        <div class="day-route">Due parole per fare bella figura</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <ul>
+        <li><strong>Desinare</strong> — pranzare ("andiamo a desinare")</li>
+        <li><strong>Bevere</strong> — bere</li>
+        <li><strong>Sciocco</strong> — insipido (non stupido!)</li>
+        <li><strong>Ghiotto</strong> — goloso/avido (non avaro!)</li>
+        <li><strong>Un tondo di vino</strong> — un bicchiere di vino</li>
+        <li><strong>Osteria / Trattoria</strong> — locale semplice e genuino, dove si mangia bene spendendo poco</li>
+      </ul>
     </div>
   </div>
 </section>
