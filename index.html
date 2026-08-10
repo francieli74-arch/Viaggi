@@ -833,6 +833,252 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 #ev-trip .ev-table th { color: var(--muted); text-transform: uppercase; font-size: .7rem; letter-spacing: .05em; }
 #ev-trip .ev-footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 30px 20px; }
 
+/* ═══════════════════════════════════════════
+   TRIP 5: TOSCANA (LUCCA & VAL D'ORCIA)
+   ═══════════════════════════════════════════ */
+#tuscany-trip {
+  --bg: #fdf9f3;
+  --surface: #ffffff;
+  --text: #2c1e14;
+  --text-muted: #6b5745;
+  --text-light: #8c7a66;
+  --tuscan: #8b3a2a;
+  --tuscan-light: #f9e9e2;
+  --green: #4a5d3a;
+  --green-light: #edf2e6;
+  --gold: #c9a96e;
+  --gold-light: #fdf6eb;
+  --warning-bg: #fff8e1;
+  --warning-border: #f9a825;
+  --danger: #c0392b;
+  --danger-light: #fdedec;
+  --border: #e8ddd0;
+  --shadow: 0 2px 16px rgba(44,24,16,0.06);
+  --shadow-lg: 0 8px 40px rgba(44,24,16,0.10);
+  --radius: 16px;
+  --radius-sm: 10px;
+  background: var(--bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+}
+
+#tuscany-trip .tus-nav {
+  position: sticky; top: var(--tab-bar-height, 52px); z-index: 1000;
+  background: rgba(253,249,243,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#tuscany-trip .tus-nav::-webkit-scrollbar { height: 0; }
+#tuscany-trip .tus-nav-inner {
+  display: flex; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 20px;
+}
+#tuscany-trip .tus-nav-inner a {
+  display: block; padding: 14px 16px; font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.02em; color: var(--text-muted); text-decoration: none;
+  white-space: nowrap; border-bottom: 3px solid transparent; transition: all 0.2s;
+}
+#tuscany-trip .tus-nav-inner a:hover,
+#tuscany-trip .tus-nav-inner a.active { color: var(--text); border-bottom-color: var(--gold); }
+
+#tuscany-trip .tus-hero {
+  position: relative; padding: 100px 24px 80px; text-align: center;
+  background: linear-gradient(135deg, #fdf9f3 0%, #f8ece0 30%, #ead9c0 60%, #fdf9f3 100%);
+  overflow: hidden;
+}
+#tuscany-trip .tus-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%238b3a2a12"/><stop offset="100%" stop-color="%234a5d3a15"/></linearGradient></defs><rect fill="url(%23g)" width="1200" height="600"/></svg>') center/cover;
+  opacity: 0.5;
+}
+#tuscany-trip .tus-hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+#tuscany-trip .tus-hero-badge {
+  display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--tuscan); background: var(--tuscan-light);
+  padding: 6px 20px; border-radius: 100px; margin-bottom: 24px;
+}
+#tuscany-trip .tus-hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; line-height: 1.15;
+  color: var(--text); margin-bottom: 16px;
+}
+#tuscany-trip .tus-hero h1 span { color: var(--tuscan); }
+#tuscany-trip .tus-hero .subtitle { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 32px; }
+#tuscany-trip .tus-hero-meta {
+  display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+  font-size: 0.85rem; color: var(--text-light);
+}
+#tuscany-trip .tus-hero-meta span {
+  display: flex; align-items: center; gap: 6px; background: var(--surface);
+  padding: 8px 16px; border-radius: 100px; box-shadow: var(--shadow);
+}
+
+#tuscany-trip section { max-width: 840px; margin: 0 auto; padding: 60px 24px; }
+#tuscany-trip .section-header { text-align: center; margin-bottom: 40px; }
+#tuscany-trip .section-header h2 {
+  font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; font-weight: 700; margin-bottom: 8px;
+}
+#tuscany-trip .section-header p { color: var(--text-muted); font-size: 0.95rem; }
+
+#tuscany-trip .day-card {
+  background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+  border: 1px solid var(--border); margin-bottom: 28px; overflow: hidden;
+}
+#tuscany-trip .day-header {
+  display: flex; align-items: center; gap: 16px; padding: 22px 28px;
+  cursor: pointer; user-select: none; transition: background 0.15s;
+}
+#tuscany-trip .day-header:hover { background: #fdfaf7; }
+#tuscany-trip .day-badge {
+  flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; font-weight: 900; color: #fff;
+}
+#tuscany-trip .day-badge.base { background: var(--tuscan); }
+#tuscany-trip .day-badge.vino { background: var(--green); }
+#tuscany-trip .day-badge.return { background: var(--gold); }
+#tuscany-trip .day-title-group { flex: 1; min-width: 0; }
+#tuscany-trip .day-title-group h2 {
+  font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; font-weight: 700;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+#tuscany-trip .day-title-group .day-route {
+  font-size: 0.8rem; color: var(--text-light); display: flex; align-items: center; gap: 4px;
+}
+#tuscany-trip .day-chevron { flex-shrink: 0; font-size: 1.2rem; color: var(--text-light); transition: transform 0.3s; }
+#tuscany-trip .day-card.open .day-chevron { transform: rotate(180deg); }
+#tuscany-trip .day-body { display: none; padding: 0 28px 28px; }
+#tuscany-trip .day-card.open .day-body { display: block; }
+#tuscany-trip .day-card.open .day-header { border-bottom: 1px solid var(--border); }
+
+#tuscany-trip .day-body ul { list-style: none; padding: 0; }
+#tuscany-trip .day-body ul li {
+  padding: 8px 0; padding-left: 20px; position: relative; font-size: 0.92rem; line-height: 1.6;
+}
+#tuscany-trip .day-body ul li::before {
+  content: ''; position: absolute; left: 0; top: 14px; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--gold);
+}
+#tuscany-trip .day-body p { margin-bottom: 10px; font-size: 0.92rem; line-height: 1.7; }
+#tuscany-trip .day-body strong { font-weight: 600; }
+
+#tuscany-trip .alert {
+  margin: 14px 0; padding: 14px 18px; border-radius: var(--radius-sm);
+  font-size: 0.85rem; line-height: 1.6;
+}
+#tuscany-trip .alert-warning { background: var(--warning-bg); border-left: 4px solid var(--warning-border); }
+#tuscany-trip .alert-info { background: var(--tuscan-light); border-left: 4px solid var(--tuscan); }
+#tuscany-trip .alert-green { background: var(--green-light); border-left: 4px solid var(--green); }
+#tuscany-trip .alert-gold { background: var(--gold-light); border-left: 4px solid var(--gold); }
+
+#tuscany-trip .plan-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+#tuscany-trip .plan-box {
+  background: var(--bg); border-radius: var(--radius-sm); padding: 16px 18px; border: 1px solid var(--border);
+}
+#tuscany-trip .plan-box h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+#tuscany-trip .plan-box h4.recommended { color: var(--green); }
+#tuscany-trip .plan-box p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+
+#tuscany-trip .food-highlight {
+  background: linear-gradient(135deg, #fdf6eb, #fdf9f3); border: 1px solid var(--gold);
+  border-radius: var(--radius-sm); padding: 16px 20px; margin: 14px 0; font-size: 0.88rem;
+}
+#tuscany-trip .food-highlight strong { color: var(--tuscan); }
+
+#tuscany-trip .kit-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px;
+}
+#tuscany-trip .kit-card {
+  background: var(--surface); border-radius: var(--radius-sm); padding: 20px 22px;
+  box-shadow: var(--shadow); border: 1px solid var(--border); display: flex; gap: 14px; align-items: flex-start;
+  position: relative; overflow: hidden;
+}
+#tuscany-trip .kit-card.level-danger::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--danger); }
+#tuscany-trip .kit-card.level-warning::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--warning-border); }
+#tuscany-trip .kit-card.level-ok::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--green); }
+#tuscany-trip .kit-icon { font-size: 1.6rem; flex-shrink: 0; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 10px; }
+#tuscany-trip .kit-card h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 2px; padding-right: 50px; }
+#tuscany-trip .kit-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+#tuscany-trip .kit-badge {
+  position: absolute; top: 8px; right: 10px; font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px;
+}
+#tuscany-trip .kit-badge.badge-danger { background: var(--danger-light); color: var(--danger); }
+#tuscany-trip .kit-badge.badge-warning { background: var(--warning-bg); color: #b8860b; }
+#tuscany-trip .kit-badge.badge-ok { background: var(--green-light); color: var(--green); }
+
+#tuscany-trip .table-wrap { overflow-x: auto; margin: 14px 0; }
+#tuscany-trip table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+#tuscany-trip th, #tuscany-trip td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+#tuscany-trip th { font-weight: 600; background: var(--bg); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+
+#tuscany-trip .checklist { list-style: none; padding: 0; }
+#tuscany-trip .checklist li {
+  display: flex; align-items: flex-start; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid var(--border); font-size: 0.9rem; cursor: pointer;
+  transition: opacity 0.2s;
+}
+#tuscany-trip .checklist li.checked { opacity: 0.5; text-decoration: line-through; }
+#tuscany-trip .checklist li input[type=checkbox] {
+  margin-top: 3px; width: 18px; height: 18px; accent-color: var(--green); cursor: pointer;
+}
+
+#tuscany-trip #tus-map { height: 480px; border-radius: var(--radius); box-shadow: var(--shadow-lg); border: 1px solid var(--border); }
+#tuscany-trip .map-legend {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  margin-top: 16px; font-size: 0.78rem; color: var(--text-muted);
+}
+#tuscany-trip .legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+#tuscany-trip .gps-link {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 0.78rem; font-weight: 600;
+  color: #3498db; text-decoration: none; cursor: pointer; border-bottom: 1px dashed transparent;
+  margin-left: 2px; transition: all 0.15s;
+}
+#tuscany-trip .gps-link:hover { color: #1a6fb5; border-bottom-color: #1a6fb5; }
+
+#tuscany-trip .collapse-actions { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+#tuscany-trip .collapse-actions button {
+  font-size: 0.78rem; font-weight: 600; font-family: 'Inter', sans-serif;
+  padding: 8px 18px; border-radius: 100px; cursor: pointer; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-muted); transition: all 0.2s;
+}
+#tuscany-trip .collapse-actions button:hover { border-color: var(--gold); color: var(--text); }
+
+#tuscany-trip footer { text-align: center; padding: 48px 24px; color: var(--text-light); font-size: 0.82rem; }
+
+@media (max-width: 640px) {
+  #tuscany-trip section { padding: 40px 16px; }
+  #tuscany-trip .day-header { padding: 16px 18px; }
+  #tuscany-trip .day-body { padding: 0 18px 18px; }
+  #tuscany-trip #tus-map { height: 320px; }
+  #tuscany-trip .tus-hero { padding: 60px 16px 48px; }
+  #tuscany-trip .tus-hero h1 { font-size: 1.8rem; }
+  #tuscany-trip .plan-options { grid-template-columns: 1fr; }
+  #tuscany-trip .table-wrap table,
+  #tuscany-trip .table-wrap thead,
+  #tuscany-trip .table-wrap tbody,
+  #tuscany-trip .table-wrap th,
+  #tuscany-trip .table-wrap td,
+  #tuscany-trip .table-wrap tr { display: block; }
+  #tuscany-trip .table-wrap thead { display: none; }
+  #tuscany-trip .table-wrap tr {
+    background: var(--surface); border-radius: var(--radius-sm);
+    box-shadow: var(--shadow); border: 1px solid var(--border); padding: 14px 16px; margin-bottom: 12px;
+  }
+  #tuscany-trip .table-wrap td {
+    padding: 6px 0; border-bottom: 1px solid #f0ebe0; font-size: .85rem;
+    text-align: left; display: flex; justify-content: space-between; align-items: center;
+  }
+  #tuscany-trip .table-wrap td:last-child { border-bottom: none; }
+  #tuscany-trip .table-wrap td::before {
+    content: attr(data-label); font-weight: 700; font-size: .75rem; text-transform: uppercase;
+    letter-spacing: .04em; color: var(--text-muted); flex-shrink: 0; margin-right: 12px;
+  }
+  #tuscany-trip .table-wrap td[data-label=""]::before { content: ''; }
+}
+
 /* ── PRINT (all trips) ── */
 @media print {
   .tab-bar, .back-top { display: none !important; }
@@ -862,8 +1108,15 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   #camargue-trip .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
   #camargue-trip .resto-card, #camargue-trip .safety-card, #camargue-trip .intro-card, #camargue-trip .tip-box { box-shadow: none; break-inside: avoid; border: 1px solid #ddd; }
   #camargue-trip .reveal, #camargue-trip .reveal-delay-1, #camargue-trip .reveal-delay-2, #camargue-trip .reveal-delay-3 { opacity:1; transform:none; }
+  #tuscany-trip nav.tus-nav, #tuscany-trip #tus-map, #tuscany-trip .map-legend,
+  #tuscany-trip .collapse-actions, #tuscany-trip .gps-link { display: none; }
+  #tuscany-trip .day-body { display: block !important; }
+  #tuscany-trip .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+  #tuscany-trip .day-header { cursor: default; }
+  #tuscany-trip .day-chevron { display: none; }
+  #tuscany-trip .tus-hero { padding: 20px 0; background: none; }
   .trip-container { display: block !important; }
-  #camargue-trip, #france-trip, #alsace-trip { display: block !important; }
+  #camargue-trip, #france-trip, #alsace-trip, #tuscany-trip { display: block !important; }
 }
 </style>
 </head>
@@ -879,6 +1132,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   </button>
   <button data-trip="camargue" onclick="switchTrip('camargue')">
     <span class="tab-icon">🦩</span> Camargue
+  </button>
+  <button data-trip="tuscany" onclick="switchTrip('tuscany')">
+    <span class="tab-icon">🍷</span> Toscana
   </button>
   <button data-trip="ev" onclick="switchTrip('ev')">
     <span class="tab-icon">⚡</span> Piano Ricarica Megane
@@ -2324,6 +2580,449 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 
 </div><!-- /#ev-trip -->
 
+<!-- ═══════════════════ TRIP 5: TOSCANA ═══════════════════ -->
+<div class="trip-container" id="tuscany-trip">
+
+<nav class="tus-nav">
+  <div class="tus-nav-inner">
+    <a href="#tus-kit">🎒 Kit</a>
+    <a href="#tus-alloggi">🛏️ Alloggi</a>
+    <a href="#tus-budget">💰 Budget</a>
+    <a href="#tus-mappa">🗺️ Mappa</a>
+    <a href="#tus-giorni">📅 Giorni</a>
+    <a href="#tus-checklist">✅ Checklist</a>
+  </div>
+</nav>
+
+<header class="tus-hero">
+  <div class="tus-hero-content">
+    <div class="tus-hero-badge">Fine Settembre · 8 Giorni · On The Road</div>
+    <h1>Toscana del <span>Vino</span></h1>
+    <p class="subtitle">Mura di Lucca, colline del Chianti e la Val d'Orcia senza fretta. Da Capriate in Megane E-Tech, tra borghi, vigneti e osterie vere.</p>
+    <div class="tus-hero-meta">
+      <span>🚗 ~1.150 km totali</span>
+      <span>📅 8 giorni / 7 notti</span>
+      <span>🏰 2 basi fisse</span>
+    </div>
+  </div>
+</header>
+
+<section id="tus-kit">
+  <div class="section-header">
+    <h2>🧳 Kit di Sopravvivenza</h2>
+    <p>Essenziale per fine settembre. Non partire senza.</p>
+  </div>
+  <div class="kit-grid">
+    <div class="kit-card level-danger">
+      <span class="kit-badge badge-danger">Obbligatorio</span>
+      <div class="kit-icon">🔌</div>
+      <div>
+        <h3>Cavo Tipo 2</h3>
+        <p>Per la ricarica notturna in agriturismo (wallbox o presa esterna). Senza, la base fissa perde il suo vantaggio.</p>
+      </div>
+    </div>
+    <div class="kit-card level-danger">
+      <span class="kit-badge badge-danger">Obbligatorio</span>
+      <div class="kit-icon">🔋</div>
+      <div>
+        <h3>App di ricarica</h3>
+        <p>ChargeMap / PlugShare per trovare colonnine AC in caso di emergenza. In Toscana le rapide in A1 sono ovunque (Ionity, Fastned, Free To X).</p>
+      </div>
+    </div>
+    <div class="kit-card level-warning">
+      <span class="kit-badge badge-warning">Attenzione</span>
+      <div class="kit-icon">💶</div>
+      <div>
+        <h3>Contanti</h3>
+        <p>Le osterie di campagna e i vigneron piccoli spesso non accettano carte. Porta cash per degustazioni e mercati.</p>
+      </div>
+    </div>
+    <div class="kit-card level-warning">
+      <span class="kit-badge badge-warning">Attenzione</span>
+      <div class="kit-icon">🧥</div>
+      <div>
+        <h3>A Cipolla</h3>
+        <p>18-25°C di giorno, sotto i 12°C la sera. Felpa leggera sempre nello zaino per le passeggiate sui crinali.</p>
+      </div>
+    </div>
+    <div class="kit-card level-ok">
+      <span class="kit-badge badge-ok">Consiglio</span>
+      <div class="kit-icon">🥾</div>
+      <div>
+        <h3>Scarpe Comode</h3>
+        <p>I borghi sono in salita e in pietra: Siena, Volterra, Montepulciano. Niente tacchi, niente scarpe nuove.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-alloggi">
+  <div class="section-header">
+    <h2>🛏️ Alloggi — 2 Basi</h2>
+    <p>Come in Alsazia: poche basi, zero valigie ogni giorno.</p>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge base">🏨</div>
+      <div class="day-title-group">
+        <h2>Lucca — 4 notti (Giorno 1→5)</h2>
+        <div class="day-route">Mura rinascimentali, centro storico pedonale, agriturismi con wallbox in periferia</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p>Lucca è la base perfetta: città vivibile, mura da girare in bici, e a 1h da Pisa, Vinci, Montecatini e San Miniato. Dormi fuori dalle mura per i prezzi umani: <strong>agriturismo sulle colline</strong> (10 min) con parcheggio e wallbox.</p>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4 class="recommended">💰 Budget (~60-90€/notte)</h4>
+          <p><strong>Agriturismi colline di Lucca</strong> (Capannori, Segromigno) — 70-90€, colazione inclusa, quasi tutti con wallbox o presa esterna.<br>
+          <strong>B&amp;B dentro le mura</strong> — 80-100€, posizione incredibile ma parcheggio fuori (a pagamento).<br>
+          <strong>Albergo in zona stazione</strong> — 60-80€, 10 min a piedi dal centro.</p>
+        </div>
+        <div class="plan-box">
+          <h4>🎯 Comfort (~100-140€/notte)</h4>
+          <p><strong>Villa con piscina in collina</strong> — 110-140€, spesso con carica EV inclusa.<br>
+          <strong>Hotel 4 stelle vicino alle mura</strong> — 120-150€, parcheggio privato.</p>
+        </div>
+      </div>
+      <div class="alert alert-green">
+        <strong>⚡ Regola Megane:</strong> chiedi sempre se l'alloggio ha <strong>wallbox o presa esterna</strong> (anche 230V basta per la notte). Con 4 notti di base fissa la ricarica lenta copre tutte le gite: Lucca, Pisa, Vinci, Montecatini.
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge vino">🏨</div>
+      <div class="day-title-group">
+        <h2>Val d'Orcia — 3 notti (Giorno 5→8)</h2>
+        <div class="day-route">Montepulciano o Pienza — il cuore del vino toscano</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p>Da Lucca scendi verso la Val d'Orcia: Montepulciano (Vino Nobile), Pienza (pecorino e paesaggio UNESCO), Montalcino (Brunello). Borghi in pietra, strade bianche, tramonti dorati.</p>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4 class="recommended">💰 Budget (~70-100€/notte)</h4>
+          <p><strong>Agriturismo tra Pienza e Montepulciano</strong> — 75-95€, colazione inclusa, vista sulle crete. Chiedi wallbox.<br>
+          <strong>B&amp;B in paese</strong> — 80-100€, parcheggio fuori dalle mura.<br>
+          <strong>Agriturismo con degustazione</strong> — 90-110€, cena a km 0 la sera.</p>
+        </div>
+        <div class="plan-box">
+          <h4>🎯 Comfort (~110-160€/notte)</h4>
+          <p><strong>Relais con piscina sulle colline</strong> — 130-180€, spesso con wallbox e colazione memorabile.<br>
+          <strong>Hotel storico a Montepulciano</strong> — 120-160€, nel centro medievale.</p>
+        </div>
+      </div>
+      <div class="alert alert-green">
+        <strong>⚡ Regola Megane:</strong> stessa di Lucca: chiedi <strong>wallbox o presa esterna</strong> prima di prenotare. Con 3 notti la ricarica lenta copre Montalcino, Pienza e i dintorni. Se manca, una colonnina AC in paese durante la cena risolve.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-mappa">
+  <div class="section-header">
+    <h2>🗺️ Mappa del Percorso</h2>
+    <p>Tutte le tappe, giorno per giorno. Clicca sui marker per i dettagli.</p>
+  </div>
+  <div id="tus-map"></div>
+  <div class="map-legend">
+    <span><span class="legend-dot" style="background:#8b3a2a"></span> Base Lucca (G1–4)</span>
+    <span><span class="legend-dot" style="background:#4a5d3a"></span> Val d'Orcia (G5–7)</span>
+    <span><span class="legend-dot" style="background:#c9a96e"></span> Rientro (G8)</span>
+    <span><span class="legend-dot" style="background:#e74c3c"></span> Partenza/Arrivo</span>
+  </div>
+</section>
+
+<div class="collapse-actions" id="tus-giorni">
+  <button onclick="expandAllTuscany()">📖 Espandi tutti</button>
+  <button onclick="collapseAllTuscany()">📕 Comprimi tutti</button>
+</div>
+
+<section id="tus-giorno1">
+  <div class="day-card open">
+    <div class="day-header">
+      <div class="day-badge base">1</div>
+      <div class="day-title-group">
+        <h2>Capriate ➔ Lucca <span class="day-name-tag">🚗 Driving day</span></h2>
+        <div class="day-route">🚗 ~400 km · 4h15 · Partenza 7:30 · Arrivo 12:30</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p><strong>Trasferimento in A1</strong> (poi A11 verso Lucca). Parti con il 100% e crociera 110-120: arrivi con il 15-20%. <strong>Una rapida breve in A1</strong> (zona Piacenza o Firenze nord, ~15 min) toglie ogni ansia.</p>
+      <div class="alert alert-green">
+        <strong>⚡ Piano ricarica (G1):</strong> 100% a casa + 1 rapida in A1 (Ionity/Fastned/Free To X, ~0,45-0,60€/kWh). Arrivi a Lucca con il 25-30% e attacchi la notte in agriturismo.
+      </div>
+      <p>Check-in, poi <strong>pomeriggio sulle mura di Lucca</strong>: 4 km a piedi o in bici (noleggio ~5€/h) tra i baluardi verdi. Cena nel centro storico.</p>
+      <div class="food-highlight">
+        🍽️ <strong>Cena — opzioni budget:</strong> osteria di quartiere: <em>zuppa lucchese</em> (zuppa di pane e verdure, 8-10€), <em>farro</em>, <em>tordelli lucchesi</em> (pasta ripiena, 10-12€). <strong>Antico Caffè delle Mura</strong> per l'aperitivo sul camminamento.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-giorno2">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge base">2</div>
+      <div class="day-title-group">
+        <h2>Lucca a piedi &amp; mura in bici <span class="day-name-tag">🏛️ Città</span></h2>
+        <div class="day-route">🚗 0 km · Tutto a piedi o in bici</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <ul>
+        <li><strong>9:00</strong> — <strong>Anfiteatro romano</strong>: la piazza ellittica, con le case costruite sopra le arcate. <a href="#" class="gps-link" onclick="openNavTuscany(43.8434,10.5049);return false;">🧭 Naviga</a></li>
+        <li><strong>10:00</strong> — <strong>Torre Guinigi</strong>: sali in cima, i lecci secolari sul tetto sono il simbolo di Lucca. 5€. <a href="#" class="gps-link" onclick="openNavTuscany(43.8430,10.5060);return false;">🧭 Naviga</a></li>
+        <li><strong>11:30</strong> — <strong>Cattedrale di San Martino</strong> e il <em>Volto Santo</em>. <a href="#" class="gps-link" onclick="openNavTuscany(43.8409,10.5058);return false;">🧭 Naviga</a></li>
+        <li><strong>Pomeriggio</strong> — <strong>Mura in bici</strong>: 4 km sul camminamento alberato. Il giro completo è il modo migliore di capire la città. Noleggio ~5€/h, 12€/giorno.</li>
+      </ul>
+      <div class="alert alert-green">
+        <strong>🌧️ Variante Pioggia:</strong> <strong>Museo Nazionale di Palazzo Mansi</strong> e <strong>Museo Puccini</strong> (casa natale del compositore) — entrambi in centro, al coperto.
+      </div>
+      <div class="food-highlight">
+        🍽️ <strong>Pranzo:</strong> panino con <em>porchetta</em> o <em>cecina</em> (farinata di ceci) al mercato di Piazza San Michele. ~5€.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-giorno3">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge base">3</div>
+      <div class="day-title-group">
+        <h2>Pisa &amp; la costa <span class="day-name-tag">🏛️ Città</span></h2>
+        <div class="day-route">🚗 ~1h andata · 30 km</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p><strong>Pisa in mezza giornata</strong>: il Duomo, il Battistero e la Torre (prenota la salita online con 2-3 giorni di anticipo, 18€). Il resto della città è molto più piacevole di quanto si creda: <strong>Lungarno</strong> e il quartiere di <strong>San Martino</strong>.</p>
+      <p><strong>Pomeriggio:</strong> rientro a Lucca con sosta al <strong>Lago di Massaciuccoli</strong> (casa di Puccini a Torre del Lago) o, se il tempo è bello, alla <strong>Versilia</strong> — Forte dei Marmi e Pietrasanta (la "piccola Atene" degli scultori, con le sculture di Botero in piazza).</p>
+      <div class="alert alert-info">
+        <strong>💡 Chicca:</strong> a Pietrasanta i laboratori di scultura sono aperti al pubblico; a fine settembre la città è piena di mostre e il centro è pedonale.
+      </div>
+      <div class="food-highlight">
+        🍽️ <strong>Cena a Lucca:</strong> <strong>Osteria alla Corte dei Dorando</strong> (tordelli e zuppa lucchese, ~20€) o <strong>Da Giulio</strong> (trattoria storica, piatti semplici e onesti, ~15€).
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-giorno4">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge base">4</div>
+      <div class="day-title-group">
+        <h2>Vinci &amp; Montecatini Alto <span class="day-name-tag">🎨 Arte · 🚡 Funicolare</span></h2>
+        <div class="day-route">🚗 ~45 min a tratta · 40 km totali</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <ul>
+        <li><strong>Mattina — Vinci</strong> (30 min da Lucca): il <strong>Museo Leonardiano</strong> con le macchine di Leonardo ricostruite. Interattivo, perfetto anche con la pioggia. 11€. <a href="#" class="gps-link" onclick="openNavTuscany(43.7873,10.9259);return false;">🧭 Naviga</a></li>
+        <li><strong>Pranzo — San Miniato</strong>: la città del tartufo bianco. A fine settembre inizia la <strong>Sagra del Tartufo</strong> (weekend da fine sett). <a href="#" class="gps-link" onclick="openNavTuscany(43.6802,10.8537);return false;">🧭 Naviga</a></li>
+        <li><strong>Pomeriggio — Montecatini Alto</strong>: sali con la <strong>funicolare storica</strong> (6,50€ a/r) dal centro di Montecatini Terme al borgo medievale. Viale dei Tigli e vista sulla Valdinievole. <a href="#" class="gps-link" onclick="openNavTuscany(43.8846,10.7711);return false;">🧭 Naviga</a></li>
+      </ul>
+      <div class="alert alert-warning">
+        <strong>⚠️ Terme di Montecatini:</strong> gli stabilimenti storici (Tettuccio, Regina, Excelsior) sono in concordato e la riapertura è prevista dal 2026 — <strong>non pianificare la cura termale come meta</strong>, ma la città liberty e la funicolare valgono la gita.
+      </div>
+      <div class="food-highlight">
+        🍽️ <strong>San Miniato:</strong> se la sagra è attiva, assaggia il <em>tartufo bianco</em> su crostini o tagliatelle (~15-20€). In alternativa: <strong>Gucci's</strong> o il <strong>Ristorante Vescovo</strong>, osterie di paese.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-giorno5">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge vino">5</div>
+      <div class="day-title-group">
+        <h2>Lucca ➔ Val d'Orcia via San Gimignano <span class="day-name-tag">🚗 Driving · 🏰 Borghi</span></h2>
+        <div class="day-route">🚗 ~1h45 + sosta · 110 km</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p><strong>Trasferimento con sosta pranzo</strong> a <strong>San Gimignano</strong>: le torri medievali, il gelato di <strong>Dondoli</strong> (campione del mondo). Parcheggio ai piedi del borgo (a pagamento), poi a piedi.</p>
+      <p>Nel pomeriggio arrivo in <strong>Val d'Orcia</strong> (Montepulciano o Pienza). Check-in, poi la sera a <strong>Montepulciano</strong>: passeggiata sul corso, <strong>Vino Nobile</strong> al Caffè Poliziano con vista sulla Val di Chiana.</p>
+      <div class="alert alert-green">
+        <strong>⚡ Ricarica (G5):</strong> la tratta è corta (~110 km), parti da Lucca con la carica della notte e arrivi con ampio margine. In Val d'Orcia trovi colonnine AC a Montepulciano e Pienza se l'agriturismo non carica.
+      </div>
+      <div class="food-highlight">
+        🍽️ <strong>Pranzo a San Gimignano:</strong> panino con <em>finocchiona</em> e pecorino (~6€) dalle norcinerie del centro. La sera a Montepulciano: <em>pici al ragù di cinghiale</em> (10-12€) in una trattoria del corso.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-giorno6">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge vino">6</div>
+      <div class="day-title-group">
+        <h2>Montalcino &amp; l'Abbazia di Sant'Antimo <span class="day-name-tag">🍷 Vino · ⛪ Storia</span></h2>
+        <div class="day-route">🚗 ~1h a tratta · 100 km totali</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <ul>
+        <li><strong>Mattina</strong> — <strong>Abbazia di Sant'Antimo</strong>: romanica nel bosco, poco sotto Montalcino. Il canto gregoriano dei monaci a volte accompagna la visita. Ingresso libero. <a href="#" class="gps-link" onclick="openNavTuscany(42.8349,11.5583);return false;">🧭 Naviga</a></li>
+        <li><strong>Pranzo</strong> — <strong>Montalcino</strong>: Fortezza medievale, vie in salita, e il <strong>Brunello</strong>. Degustazione in Fortezza (cantine storiche) o dai produttori. <a href="#" class="gps-link" onclick="openNavTuscany(43.0563,11.4890);return false;">🧭 Naviga</a></li>
+        <li><strong>Pomeriggio</strong> — rientro con le <strong>strade bianche</strong> delle Crete: i cipressi, le fattorie, i tramonti. Fermati alla <strong>Cappella della Madonna di Vitaleta</strong> (la foto iconica della Val d'Orcia).</li>
+      </ul>
+      <div class="alert alert-gold">
+        <strong>💰 Degustazioni:</strong> in cantina 10-25€ a persona (2-3 etichette). Se vuoi risparmiare, la <strong>Enoteca La Fortezza</strong> di Montalcino fa assaggi singoli a prezzo onesto.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-giorno7">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge vino">7</div>
+      <div class="day-title-group">
+        <h2>Pienza &amp; le Terme di Saturnia <span class="day-name-tag">🥾 Natura · 🧀 Pecorino</span></h2>
+        <div class="day-route">🚗 ~1h15 a tratta</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p><strong>Mattina — Pienza</strong> (20 min): la città "ideale" di papa Pio II, patrimonio UNESCO. Il <strong>pecorino</strong> va comprato al <strong>caseificio Cia' dei Pecorari</strong> (non nei negozi turistici). Passeggiata sul <strong>Belvedere</strong> sulle Crete.</p>
+      <div class="plan-options">
+        <div class="plan-box">
+          <h4 class="recommended">🎯 Terme di Saturnia</h4>
+          <p>Cascate naturali a 37°C, ingresso <strong>gratuito</strong>. ~1h15 da Pienza. Porta costume e infradito; arriva presto o a fine giornata per evitare la folla. <a href="#" class="gps-link" onclick="openNavTuscany(42.6750,11.6160);return false;">🧭 Naviga</a></p>
+        </div>
+        <div class="plan-box">
+          <h4>🔄 Alternativa</h4>
+          <p><strong>Bagno Vignoni</strong> (25 min): la piazza d'acqua termale, gratis e scenografica, + <strong>San Quirico d'Orcia</strong> (horti leonini, 20 min). Giornata più corta e meno chilometri.</p>
+        </div>
+      </div>
+      <div class="food-highlight">
+        🍽️ <strong>Pranzo:</strong> a Pienza: <em>pici cacio e pepe</em> o <em>pappardelle al cinghiale</em> (~12€). Alla <strong>La Bandita</strong> o <strong>Osteria Sette di Vino</strong>. Pecorino stagionato + miele come dolce.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-giorno8">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-badge return">8</div>
+      <div class="day-title-group">
+        <h2>Rientro a Capriate <span class="day-name-tag">🚗 Driving day</span></h2>
+        <div class="day-route">🚗 ~470 km · 4h45 · 1 rapida in A1</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <p>Sveglia con calma, ultimo giro tra le crete, poi A1 verso nord. <strong>Carica la notte in agriturismo</strong> e parti col 100%: la prima sosta rapida a metà tratta (zona Firenze nord o Piacenza, ~15-20 min) e arrivi a Capriate per cena.</p>
+      <div class="alert alert-green">
+        <strong>⚡ Ricarica rientro:</strong> 470 km con il 100% = arrivi al 15-20%. <strong>1 rapida in A1</strong> (Ionity/Fastned/Free To X, 15-20 min) e sei tranquillo. Se parti senza carica completa, fai 30 min di colonnina AC prima di lasciare la Val d'Orcia.
+      </div>
+      <div class="food-highlight">
+        🍷 <strong>Da portare a casa:</strong> Vino Nobile di Montepulciano, Brunello, pecorino stagionato, olio extravergine delle colline di Lucca. Chiedi il <em>sottovuoto</em> per i formaggi.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-budget">
+  <div class="section-header">
+    <h2>💰 Stima Budget Totale</h2>
+    <p>Per 2 persone, 8 giorni. Prezzi indicativi, tutto dipende da quanto vino compri.</p>
+  </div>
+  <div class="day-card open">
+    <div class="day-header">
+      <div class="day-badge return">€</div>
+      <div class="day-title-group">
+        <h2>Riepilogo Costi Stimati (2 persone)</h2>
+        <div class="day-route">Range: budget consapevole → comfort medio</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <div class="table-wrap">
+        <table>
+          <tr><th>Voce</th><th>Budget (€)</th><th>Medio (€)</th><th>Note</th></tr>
+          <tr><td data-label="Voce">Ricarica elettrica (~1.150 km)</td><td data-label="Budget">50-70</td><td data-label="Medio">70-100</td><td data-label="Note">Megane ~17-18 kWh/100 km. Notte in agriturismo + 2 rapide in A1 (0,45-0,60€/kWh)</td></tr>
+          <tr><td data-label="Voce">Pedaggi autostradali</td><td data-label="Budget">45-60</td><td data-label="Medio">50-70</td><td data-label="Note">A1 + A11 andata e ritorno (~470 km a tratta)</td></tr>
+          <tr><td data-label="Voce">Alloggi (7 notti)</td><td data-label="Budget">480-650</td><td data-label="Medio">700-950</td><td data-label="Note">Lucca 4 notti + Val d'Orcia 3 notti, colazione inclusa</td></tr>
+          <tr><td data-label="Voce">Cene (7 sere)</td><td data-label="Budget">140-200</td><td data-label="Medio">200-280</td><td data-label="Note">10-14€ vs 15-22€ a testa</td></tr>
+          <tr><td data-label="Voce">Pranzi e colazioni</td><td data-label="Budget">80-120</td><td data-label="Medio">120-170</td><td data-label="Note">Panini, mercati, forni vs trattorie</td></tr>
+          <tr><td data-label="Voce">Degustazioni vino</td><td data-label="Budget">20-50</td><td data-label="Medio">50-100</td><td data-label="Note">Vigneron diretti 10-25€/persona</td></tr>
+          <tr><td data-label="Voce">Ingressi e attività</td><td data-label="Budget">30-50</td><td data-label="Medio">50-80</td><td data-label="Note">Torre Guinigi 5€, Museo Leonardino 11€, funicolare 6,50€, Duomo Pisa</td></tr>
+          <tr><td data-label="Voce">Parcheggi</td><td data-label="Budget">25-40</td><td data-label="Medio">40-60</td><td data-label="Note">Siena, Pisa, San Gimignano, Montepulciano</td></tr>
+          <tr><td data-label="Voce">Varie (caffè, snack, mance)</td><td data-label="Budget">40-60</td><td data-label="Medio">60-90</td><td data-label="Note"></td></tr>
+          <tr style="font-weight:700;border-top:2px solid var(--gold)"><td data-label="Voce"><strong>TOTALE (2 persone)</strong></td><td data-label="Budget"><strong>~900-1.300 €</strong></td><td data-label="Medio"><strong>~1.300-1.800 €</strong></td><td data-label="Note">Da 56 a 112 €/giorno a persona · Ricarica inclusa</td></tr>
+        </table>
+      </div>
+      <div class="alert alert-green" style="margin-top:14px">
+        <strong>💡 Dove risparmiare di più:</strong><br>
+        1. <strong>Agriturismo con colazione</strong> (invece di hotel) — risparmi 20-30€/notte e mangi locale.<br>
+        2. <strong>Panini al mercato a pranzo</strong> — 5-8€ invece di 15-20€.<br>
+        3. <strong>Degustazioni dal produttore</strong>, non dall'enoteca turistica — stesso vino a metà prezzo.<br>
+        4. <strong>Terme di Saturnia gratis</strong> invece di una spa a pagamento.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tus-checklist">
+  <div class="section-header">
+    <h2>✅ Checklist Pre-Partenza</h2>
+    <p>Spunta man mano che prepari tutto. Le spunte si salvano automaticamente.</p>
+  </div>
+  <div class="day-card open">
+    <div class="day-header">
+      <div class="day-badge vino" style="background:var(--green)">✓</div>
+      <div class="day-title-group">
+        <h2>Checklist Interattiva</h2>
+        <div class="day-route">15 cose da fare prima di partire</div>
+      </div>
+      <div class="day-chevron">▼</div>
+    </div>
+    <div class="day-body">
+      <ul class="checklist" id="tus-checklist-items">
+        <li><input type="checkbox"> Cavo Tipo 2 + granny cable nel bagagliaio</li>
+        <li><input type="checkbox"> App caricate: ChargeMap / PlugShare per le colonnine</li>
+        <li><input type="checkbox"> Chiesto all'agriturismo di Lucca e Val d'Orcia: wallbox o presa esterna?</li>
+        <li><input type="checkbox"> Prenotata la salita alla Torre di Pisa (2-3 giorni prima)</li>
+        <li><input type="checkbox"> Prenotate le degustazioni (vigneron Val d'Orcia, 2-3 giorni prima)</li>
+        <li><input type="checkbox"> Contanti per osterie di campagna e mercati</li>
+        <li><input type="checkbox"> Verifica sagra del tartufo di San Miniato (date fine settembre)</li>
+        <li><input type="checkbox"> Scarpe comode (borghi in salita e in pietra)</li>
+        <li><input type="checkbox"> Felpa leggera per le sere (12-18°C)</li>
+        <li><input type="checkbox"> Costume + infradito per le Terme di Saturnia</li>
+        <li><input type="checkbox"> Verifica meteo Val d'Orcia (pioggia = varianti al coperto)</li>
+        <li><input type="checkbox"> Prenotazione ristorante per la cena del Baeckeoffe... no, per la bistecca o il cinghiale (Giorno 5-6)</li>
+        <li><input type="checkbox"> Sacchetto frigo per formaggi e olio al rientro</li>
+        <li><input type="checkbox"> Borraccia (fontanelle nei borghi, gratis)</li>
+        <li><input type="checkbox"> Munster... niente: questa volta Pecorino e Vino Nobile da portare a casa</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Itinerario creato con cura artigianale. <strong>Buon viaggio in Toscana.</strong> 🍷🚗💨</p>
+  <p style="margin-top:6px;">Creato da Francesco</p>
+</footer>
+
+</div><!-- /#tuscany-trip -->
+
+
 <!-- ── Back to Top ── -->
 <div class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</div>
 
@@ -2337,9 +3036,11 @@ var currentTrip = 'alsace';
 var alsaceMap = null;
 var franceMap = null;
 var camargueMap = {};
+var tuscanyMap = null;
 var alsaceMapInitialized = false;
 var franceMapInitialized = false;
 var camargueMapInitialized = false;
+var tuscanyMapInitialized = false;
 
 function switchTrip(tripId) {
   if (currentTrip === tripId) return;
@@ -2352,12 +3053,17 @@ function switchTrip(tripId) {
   document.getElementById('alsace-trip').classList.toggle('active', tripId === 'alsace');
   document.getElementById('france-trip').classList.toggle('active', tripId === 'france');
   document.getElementById('camargue-trip').classList.toggle('active', tripId === 'camargue');
+  var tusTrip = document.getElementById('tuscany-trip');
+  if (tusTrip) tusTrip.classList.toggle('active', tripId === 'tuscany');
   var evTrip = document.getElementById('ev-trip');
   if (evTrip) evTrip.classList.toggle('active', tripId === 'ev');
 
   if (tripId === 'camargue') {
     document.body.style.background = '#fdf6ec';
     document.body.style.color = '#2c2c2c';
+  } else if (tripId === 'tuscany') {
+    document.body.style.background = '#fdf9f3';
+    document.body.style.color = '#2c1e14';
   } else if (tripId === 'alsace') {
     document.body.style.background = '#fefaf6';
     document.body.style.color = '#2c1810';
@@ -2372,6 +3078,7 @@ function switchTrip(tripId) {
   setTimeout(function() {
     if (tripId === 'alsace' && alsaceMap) alsaceMap.invalidateSize();
     if (tripId === 'france' && franceMap) franceMap.invalidateSize();
+    if (tripId === 'tuscany' && tuscanyMap) tuscanyMap.invalidateSize();
     if (tripId === 'camargue') {
       if (camargueMap.single) camargueMap.single.invalidateSize();
       if (!camargueMapInitialized) initCamargueMaps();
@@ -2380,6 +3087,7 @@ function switchTrip(tripId) {
 
   if (tripId === 'alsace' && !alsaceMapInitialized) { initAlsaceMap(); }
   if (tripId === 'france' && !franceMapInitialized) { initFranceMap(); }
+  if (tripId === 'tuscany' && !tuscanyMapInitialized) { initTuscanyMap(); }
 
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
@@ -2617,6 +3325,151 @@ function toggleCheckAlsace(cb) {
 })();
 document.querySelectorAll('#checklist-items input[type=checkbox]').forEach(function(cb) {
   cb.addEventListener('change', function() { toggleCheckAlsace(cb); });
+});
+
+/* ────────────────────────────────────────────
+   TOSCANY — GPS, MAP, COLLAPSIBLE, CHECKLIST
+   ──────────────────────────────────────────── */
+function openNavTuscany(lat, lng) {
+  var geoUri = 'geo:' + lat + ',' + lng + '?q=' + lat + ',' + lng;
+  var mapsUri = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng;
+  var isMobile = /Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent);
+  window.open(isMobile ? geoUri : mapsUri, '_blank');
+}
+
+function initTuscanyMap() {
+  if (typeof L === 'undefined' || tuscanyMapInitialized) return;
+  tuscanyMapInitialized = true;
+
+  var map = L.map('tus-map', { scrollWheelZoom: false }).setView([43.4, 11.0], 8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://openstreetmap.org/copyright">OSM</a>',
+    maxZoom: 18
+  }).addTo(map);
+  tuscanyMap = map;
+
+  var dayColors = {
+    1: '#8b3a2a', 2: '#a04a37', 3: '#b55d47', 4: '#c96f58',
+    5: '#4a5d3a', 6: '#5d7049', 7: '#70835a', 8: '#c9a96e'
+  };
+
+  var locations = [
+    { name: 'Capriate San Gervasio 🏠', lat: 45.6078, lng: 9.4875, day: 1, type: 'start' },
+    { name: 'Lucca — Mura', lat: 43.8430, lng: 10.5060, day: 1, type: 'base' },
+    { name: 'Pisa — Torre', lat: 43.7230, lng: 10.3966, day: 3 },
+    { name: 'Vinci — Museo Leonardiano', lat: 43.7873, lng: 10.9259, day: 4 },
+    { name: 'San Miniato — Tartufo', lat: 43.6802, lng: 10.8537, day: 4 },
+    { name: 'Montecatini Alto — Funicolare', lat: 43.8846, lng: 10.7711, day: 4 },
+    { name: 'San Gimignano', lat: 43.4678, lng: 11.0432, day: 5 },
+    { name: 'Montepulciano — Vino Nobile', lat: 43.0916, lng: 11.7814, day: 5, type: 'base' },
+    { name: 'Montalcino — Brunello', lat: 43.0563, lng: 11.4890, day: 6 },
+    { name: 'Abbazia Sant\'Antimo', lat: 42.8349, lng: 11.5583, day: 6 },
+    { name: 'Pienza — Pecorino', lat: 43.0763, lng: 11.6788, day: 7 },
+    { name: 'Terme di Saturnia', lat: 42.6750, lng: 11.6160, day: 7 },
+    { name: 'Capriate San Gervasio 🏠', lat: 45.6078, lng: 9.4875, day: 8, type: 'end' }
+  ];
+
+  var bounds = L.latLngBounds();
+  locations.forEach(function(loc) {
+    var isStartEnd = loc.type === 'start' || loc.type === 'end';
+    var isBase = loc.type === 'base';
+    var color = isStartEnd ? '#e74c3c' : (isBase ? '#8b3a2a' : (dayColors[loc.day] || '#666'));
+    var size = isStartEnd ? 16 : 12;
+    var label = isStartEnd ? '★' : (isBase ? '🏨' : loc.day);
+    var html = '<div style="background:' + color + ';color:#fff;width:' + (size*2) + 'px;height:' + (size*2) + 'px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:' + (size-2) + 'px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.25);">' + label + '</div>';
+    var icon = L.divIcon({ html: html, className: '', iconSize: [size*2, size*2], iconAnchor: [size, size] });
+    L.marker([loc.lat, loc.lng], { icon: icon })
+      .bindPopup('<strong>' + loc.name + '</strong><br>Giorno ' + loc.day + (loc.type === 'start' ? ' — Partenza' : loc.type === 'end' ? ' — Arrivo' : ''))
+      .addTo(map);
+    bounds.extend([loc.lat, loc.lng]);
+  });
+  map.fitBounds(bounds, { padding: [30, 30] });
+
+  for (var d = 1; d <= 8; d++) {
+    var dayLocs = locations.filter(function(l) { return l.day === d; });
+    if (dayLocs.length >= 2) {
+      L.polyline(dayLocs.map(function(l) { return [l.lat, l.lng]; }), {
+        color: dayColors[d], weight: 3, opacity: 0.7, dashArray: d === 8 ? '8,6' : null
+      }).addTo(map);
+    }
+    if (d > 1) {
+      var prevLast = locations.filter(function(l) { return l.day === d-1; }).pop();
+      var currFirst = dayLocs[0];
+      if (prevLast && currFirst) {
+        L.polyline([[prevLast.lat, prevLast.lng], [currFirst.lat, currFirst.lng]], {
+          color: dayColors[d], weight: 2, opacity: 0.35, dashArray: '6,8'
+        }).addTo(map);
+      }
+    }
+  }
+}
+
+function toggleDayTuscany(header) {
+  var card = header.parentElement;
+  card.classList.toggle('open');
+  header.setAttribute('aria-expanded', card.classList.contains('open'));
+  saveCollapseTuscany();
+}
+function expandAllTuscany() {
+  document.querySelectorAll('#tuscany-trip .day-card').forEach(function(c) {
+    c.classList.add('open');
+    c.querySelector('.day-header').setAttribute('aria-expanded', 'true');
+  });
+  saveCollapseTuscany();
+}
+function collapseAllTuscany() {
+  document.querySelectorAll('#tuscany-trip .day-card').forEach(function(c) {
+    c.classList.remove('open');
+    c.querySelector('.day-header').setAttribute('aria-expanded', 'false');
+  });
+  saveCollapseTuscany();
+}
+function saveCollapseTuscany() {
+  var state = {};
+  document.querySelectorAll('#tuscany-trip .day-card').forEach(function(c, i) {
+    state['day' + i] = c.classList.contains('open');
+  });
+  localStorage.setItem('viaggio-collapse-tuscany', JSON.stringify(state));
+}
+function loadCollapseTuscany() {
+  var saved = localStorage.getItem('viaggio-collapse-tuscany');
+  if (!saved) return;
+  var state = JSON.parse(saved);
+  document.querySelectorAll('#tuscany-trip .day-card').forEach(function(c, i) {
+    if (state['day' + i] === true) c.classList.add('open');
+    else c.classList.remove('open');
+    c.querySelector('.day-header').setAttribute('aria-expanded', state['day' + i] === true);
+  });
+}
+loadCollapseTuscany();
+document.querySelectorAll('#tuscany-trip .day-header').forEach(function(h) {
+  h.setAttribute('role', 'button');
+  h.setAttribute('tabindex', '0');
+  var card = h.parentElement;
+  if (!h.hasAttribute('aria-expanded')) h.setAttribute('aria-expanded', card.classList.contains('open'));
+  h.addEventListener('click', function() { toggleDayTuscany(h); });
+  h.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDayTuscany(h); }
+  });
+});
+
+function toggleCheckTuscany(cb) {
+  var li = cb.closest('li');
+  li.classList.toggle('checked', cb.checked);
+  var state = [];
+  document.querySelectorAll('#tus-checklist-items li').forEach(function(li) { state.push(li.classList.contains('checked')); });
+  localStorage.setItem('viaggio-checklist-tuscany', JSON.stringify(state));
+}
+(function() {
+  var raw = localStorage.getItem('viaggio-checklist-tuscany');
+  if (!raw) return;
+  var state = JSON.parse(raw);
+  document.querySelectorAll('#tus-checklist-items li').forEach(function(li, i) {
+    if (state[i]) { li.classList.add('checked'); li.querySelector('input[type=checkbox]').checked = true; }
+  });
+})();
+document.querySelectorAll('#tus-checklist-items input[type=checkbox]').forEach(function(cb) {
+  cb.addEventListener('change', function() { toggleCheckTuscany(cb); });
 });
 
 /* ────────────────────────────────────────────
