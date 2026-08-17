@@ -1,7 +1,7 @@
 /* Service Worker — Guide di Viaggio (PWA offline)
    Versiona la cache: cambia CACHE quando pubblichi una nuova versione
    per forzare il refresh nei browser. */
-var CACHE = 'viaggi-v5';
+var CACHE = 'viaggi-v6-mobile-first';
 var BASE = './';
 
 var PRECACHE = [

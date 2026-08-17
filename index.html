@@ -2,7 +2,11 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172033">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Guida operativa on-the-road in auto elettrica: itinerario Alsazia e Foresta Nera (8 giorni, 2 basi fisse), Normandia e Bretagna, Camargue. Ricariche Megane E-Tech, budget, borghi, Winstub e mappe interattive.">
 <meta property="og:title" content="Guide di Viaggio — Alsazia &amp; Foresta Nera / Normandia &amp; Bretagna / Camargue">
 <meta property="og:description" content="Dashboard di viaggio on-the-road: itinerari, ricariche Megane E-Tech, budget e chicche enogastronomiche. Pronta offline su mobile.">
@@ -1133,6 +1137,246 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .trip-container { display: block !important; }
   #camargue-trip, #france-trip, #alsace-trip, #tuscany-trip { display: block !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   V4 MOBILE-FIRST UX OVERRIDE
+   Progettata per uso prevalente da smartphone.
+   Mantiene i contenuti originali e interviene su gerarchia,
+   densità, navigazione e modalità "Durante il viaggio".
+   ═══════════════════════════════════════════════════════════════ */
+
+:root{
+  --ux-ink:#172033;
+  --ux-muted:#667085;
+  --ux-line:#e7eaf0;
+  --ux-card:#fff;
+  --ux-accent:#c48b3a;
+  --ux-green:#16805a;
+  --ux-blue:#2563eb;
+  --ux-radius:18px;
+  --ux-shadow:0 8px 28px rgba(16,24,40,.08);
+}
+
+body{overflow-x:hidden;}
+button,a{touch-action:manipulation;}
+html{font-size:16px;}
+
+#tabBar{
+  position:sticky!important;
+  top:0!important;
+  z-index:12000!important;
+  padding:0!important;
+  min-height:58px;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+#tabBar button{
+  min-height:58px!important;
+  padding:10px 8px!important;
+  font-size:.72rem!important;
+  line-height:1.15!important;
+  border-bottom-width:3px!important;
+}
+#tabBar .tab-icon{display:block;margin:0 0 3px!important;font-size:1.05rem!important;}
+
+.ux-hud{
+  position:sticky;
+  top:58px;
+  z-index:11000;
+  display:none;
+  background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--ux-line);
+  box-shadow:0 4px 18px rgba(16,24,40,.07);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.ux-hud-inner{
+  max-width:1180px;margin:auto;
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;
+}
+.ux-hud-title{font-weight:800;color:var(--ux-ink);font-size:.78rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ux-hud-btn{
+  border:1px solid var(--ux-line);background:#fff;color:var(--ux-ink);
+  min-height:38px;padding:7px 11px;border-radius:12px;
+  font:700 .72rem Inter,system-ui,sans-serif;
+  cursor:pointer;white-space:nowrap;
+}
+.ux-hud-btn.primary{background:var(--ux-ink);color:#fff;border-color:var(--ux-ink);}
+.ux-progress{height:3px;background:#eef1f5;}
+.ux-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c48b3a,#16805a);transition:width .25s;}
+
+.ux-quick{
+  display:none;
+  gap:8px;overflow-x:auto;padding:8px 12px;
+  scrollbar-width:none;
+}
+.ux-quick::-webkit-scrollbar{display:none;}
+.ux-quick a{
+  flex:0 0 auto;text-decoration:none;
+  border:1px solid var(--ux-line);background:#fff;color:var(--ux-ink);
+  border-radius:999px;padding:8px 11px;
+  font-size:.72rem;font-weight:800;
+}
+.ux-quick a.active{background:var(--ux-ink);color:#fff;border-color:var(--ux-ink);}
+
+.ux-travel-panel{
+  position:fixed;inset:0;z-index:20000;
+  background:#f7f8fa;display:none;
+  overflow:auto;
+}
+.ux-travel-panel.open{display:block;}
+.ux-travel-top{
+  position:sticky;top:0;z-index:2;
+  background:#172033;color:#fff;padding:14px 16px;
+  display:flex;align-items:center;gap:10px;
+}
+.ux-travel-top h2{font-size:1rem;flex:1;margin:0;}
+.ux-close{
+  width:42px;height:42px;border:0;border-radius:12px;
+  background:rgba(255,255,255,.12);color:#fff;font-size:1.2rem;cursor:pointer;
+}
+.ux-travel-body{padding:16px;max-width:760px;margin:auto;}
+.ux-live-card{
+  background:#fff;border:1px solid var(--ux-line);border-radius:20px;
+  box-shadow:var(--ux-shadow);padding:18px;margin-bottom:12px;
+}
+.ux-live-card h3{font-size:1.15rem;color:var(--ux-ink);margin:0 0 6px;}
+.ux-live-meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0;}
+.ux-pill{background:#f2f4f7;border-radius:999px;padding:7px 10px;font-size:.72rem;font-weight:800;color:#475467;}
+.ux-live-card p{font-size:.88rem;color:#475467;line-height:1.55;margin-top:8px;}
+.ux-live-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.ux-live-actions a,.ux-live-actions button{
+  min-height:46px;border-radius:13px;border:1px solid var(--ux-line);
+  background:#fff;color:var(--ux-ink);font-weight:800;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;font-size:.78rem;
+}
+.ux-live-actions .go{background:#172033;color:#fff;border-color:#172033;}
+
+.ux-detail-toggle{
+  display:flex!important;align-items:center;justify-content:space-between;
+  width:100%;margin:0 0 10px;padding:12px 14px;
+  border:1px solid var(--ux-line);border-radius:14px;
+  background:#fff;color:var(--ux-ink);font:800 .78rem Inter,system-ui,sans-serif;
+  cursor:pointer;
+}
+.ux-detail-toggle span:last-child{transition:transform .2s;}
+.ux-detail-toggle.open span:last-child{transform:rotate(180deg);}
+.ux-collapsed-by-ux{display:none!important;}
+
+.ux-chicca{
+  margin:14px 0;padding:14px 16px;border-radius:16px;
+  background:linear-gradient(135deg,#fff9ed,#fff);
+  border:1px solid #efd7a9;
+  box-shadow:0 4px 16px rgba(121,88,25,.06);
+}
+.ux-chicca .kicker{font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#9a6a1f;margin-bottom:4px;}
+.ux-chicca p{font-size:.86rem;line-height:1.55;color:#4b3a23;margin:0;}
+
+.ux-mobile-summary{
+  display:none;
+  margin:-18px 12px 18px;
+  background:#fff;border:1px solid var(--ux-line);
+  border-radius:18px;box-shadow:var(--ux-shadow);padding:14px;
+}
+.ux-mobile-summary .row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.ux-mobile-summary .metric{background:#f7f8fa;border-radius:13px;padding:9px 7px;text-align:center;}
+.ux-mobile-summary strong{display:block;font-size:.92rem;color:var(--ux-ink);}
+.ux-mobile-summary span{display:block;font-size:.63rem;color:#667085;font-weight:700;margin-top:2px;}
+
+@media (max-width: 760px){
+  body{font-size:15px;}
+  .ux-hud{display:block;}
+  .ux-quick{display:flex;}
+
+  #alsace-trip nav,#france-trip #toc-sticky,#camargue-trip nav.camargue-nav{
+    top:calc(58px + 53px)!important;
+  }
+
+  #alsace-trip .hero{padding:52px 16px 46px!important;}
+  #alsace-trip .hero h1{font-size:2rem!important;}
+  #alsace-trip .hero .subtitle{font-size:.93rem!important;line-height:1.5;}
+  #alsace-trip .hero-meta{gap:7px!important;}
+  #alsace-trip .hero-meta span{font-size:.7rem!important;padding:7px 10px!important;}
+  #alsace-trip .date-bar{margin:-12px 10px 24px!important;padding:0!important;}
+  #alsace-trip .date-bar-inner{padding:12px!important;border-radius:15px!important;gap:8px!important;}
+  #alsace-trip .date-bar-inner label{width:100%;font-size:.76rem!important;}
+  #alsace-trip section{padding:34px 12px!important;}
+  #alsace-trip .section-header{margin-bottom:22px!important;}
+  #alsace-trip .section-header h2{font-size:1.5rem!important;}
+  #alsace-trip .kit-grid{grid-template-columns:1fr!important;}
+  #alsace-trip .kit-card{padding:15px!important;}
+  #alsace-trip #map{height:290px!important;}
+  #alsace-trip .day-card{margin-bottom:12px!important;border-radius:16px!important;}
+  #alsace-trip .day-card:hover{transform:none!important;}
+  #alsace-trip .day-header{padding:14px!important;gap:10px!important;}
+  #alsace-trip .day-badge{width:44px!important;height:44px!important;border-radius:12px!important;font-size:1.25rem!important;}
+  #alsace-trip .day-title-group h2{font-size:1rem!important;line-height:1.3!important;}
+  #alsace-trip .day-title-group .day-route{font-size:.69rem!important;line-height:1.35!important;}
+  #alsace-trip .day-body{padding:0 14px 15px!important;}
+  #alsace-trip .day-body p,#alsace-trip .day-body ul li,#alsace-trip .day-body ol li{font-size:.84rem!important;line-height:1.55!important;}
+  #alsace-trip .alert{font-size:.78rem!important;padding:11px 12px!important;}
+  #alsace-trip .collapse-actions{margin-bottom:12px!important;}
+  #alsace-trip .collapse-actions button{min-height:42px!important;padding:8px 12px!important;}
+
+  #france-trip header.france-hero{padding:2.3rem 1rem!important;}
+  #france-trip header.france-hero h1{font-size:1.85rem!important;}
+  #france-trip header.france-hero p{font-size:.86rem!important;}
+  #france-trip #map-section{padding:.7rem .75rem!important;}
+  #france-trip #map-wrapper{height:245px!important;}
+  #france-trip .container{padding:0 .75rem!important;margin:1rem auto!important;}
+  #france-trip .main-content{gap:1rem!important;}
+  #france-trip .day-card{padding:1rem!important;border-radius:16px!important;}
+  #france-trip .day-header{gap:.65rem!important;margin-bottom:1rem!important;padding-bottom:.9rem!important;}
+  #france-trip .day-title{font-size:1.05rem!important;}
+  #france-trip .day-km{font-size:.7rem!important;}
+  #france-trip .guide-section{padding:1rem!important;}
+  #france-trip .section-block,.france-trip .insider-tip{padding:1rem!important;font-size:.82rem!important;}
+  #france-trip .image-cover{height:190px!important;margin:1rem 0!important;}
+  #france-trip .data-grid{padding:0 .75rem!important;gap:.8rem!important;}
+  #france-trip .info-card{padding:1rem!important;}
+
+  #camargue-trip .hero{min-height:62dvh!important;}
+  #camargue-trip .hero h1{font-size:2.65rem!important;}
+  #camargue-trip .hero-sub{font-size:.9rem!important;}
+  #camargue-trip .hero-stats{gap:1rem!important;}
+  #camargue-trip .hero-stat .num{font-size:1.8rem!important;}
+  #camargue-trip section.cam-section{padding:2.8rem 12px!important;}
+  #camargue-trip .map-container{height:235px!important;}
+  #camargue-trip .day-card:hover{transform:none!important;}
+  #camargue-trip .day-body{padding:1.15rem!important;}
+  #camargue-trip .day-body h3{font-size:1.08rem!important;}
+  #camargue-trip .stop .txt{font-size:.8rem!important;}
+  #camargue-trip .resto-grid{grid-template-columns:1fr!important;}
+
+  #ev-trip .ev-container{padding:28px 12px 44px!important;}
+  #ev-trip .ev-hero{padding:34px 10px 24px!important;}
+  #ev-trip .ev-hero h1{font-size:1.8rem!important;}
+  #ev-trip .ev-card{padding:15px!important;border-radius:16px!important;}
+
+  #tuscany-trip .hero{padding:52px 16px 46px!important;}
+  #tuscany-trip section{padding:34px 12px!important;}
+  #tuscany-trip .day-card{margin-bottom:12px!important;border-radius:16px!important;}
+  #tuscany-trip .day-header{padding:14px!important;gap:10px!important;}
+  #tuscany-trip .day-body{padding:0 14px 15px!important;}
+  #tuscany-trip .day-title-group h2{font-size:1rem!important;line-height:1.3!important;}
+  #tuscany-trip .day-title-group .day-route{font-size:.69rem!important;}
+
+  .back-top{bottom:74px!important;right:14px!important;width:42px!important;height:42px!important;}
+}
+
+/* Tablet / desktop: retain the existing visual language, only add the
+   cleaner HUD and progressive disclosure controls. */
+@media (min-width:761px){
+  .ux-hud{display:none!important;}
+  .ux-quick{display:none!important;}
+}
+
+/* Accessibility / performance */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}
+}
+
 </style>
 </head>
 <body>
@@ -2164,7 +2408,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 </section>
 
 <footer class="france-footer" role="contentinfo">
-  <p>Master Guide & Road Book Stradale Professionale per Coppia — Versione 3.0.</p>
+  <p>Master Guide & Road Book Stradale Professionale per Coppia — Versione 4.0 · Mobile First.</p>
   <p style="margin-top:.5rem;font-size:.8rem">Unione perfetta tra ingegneria di ricarica elettrica (Megane E-Tech) e cultura del territorio francese.</p>
 </footer>
 
@@ -2764,12 +3008,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
       <div class="day-badge base">1</div>
       <div class="day-title-group">
         <h2>Capriate ➔ Lucca <span class="day-name-tag">🚗 Driving day</span></h2>
-        <div class="day-route">🚗 ~400 km · 4h15 · Partenza 7:30 · Arrivo 12:30</div>
+        <div class="day-route">🚗 ~315 km · 3h30–4h00 di guida · Partenza 7:30 · Arrivo ~12:30</div>
       </div>
       <div class="day-chevron">▼</div>
     </div>
     <div class="day-body">
-      <p><strong>Trasferimento in A1</strong> (poi A11 verso Lucca). Parti con il 100% e crociera 110-120: arrivi con il 15-20%. <strong>Una rapida breve in A1</strong> (zona Piacenza o Firenze nord, ~15 min) toglie ogni ansia.</p>
+      <p><strong>Trasferimento in A1/A15-A12 verso Lucca</strong>. La tratta stradale è nell’ordine dei 310–320 km; con una sosta di ricarica breve e traffico normale considera circa 4 ore complessive. Parti con il 100% e mantieni 110–120 km/h per contenere i consumi. <strong>Una rapida breve in A1</strong> (zona Piacenza o Firenze nord, ~15 min) toglie ogni ansia.</p>
       <div class="alert alert-green">
         <strong>⚡ Piano ricarica (G1):</strong> 100% a casa + 1 rapida in A1 (Ionity/Fastned/Free To X, ~0,45-0,60€/kWh). Arrivi a Lucca con il 25-30% e attacchi la notte in agriturismo.
       </div>
@@ -3936,6 +4180,261 @@ function setTabBarHeight() {
     document.documentElement.style.setProperty('--tab-bar-height', tabBar.offsetHeight + 'px');
   }
 }
+</script>
+
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   V4 MOBILE UX LAYER
+   ═══════════════════════════════════════════════════════════════ */
+(function(){
+  var tripMeta = {
+    alsace:{title:'Alsazia & Foresta Nera', days:8, color:'#8b2252'},
+    france:{title:'Normandia & Bretagna', days:7, color:'#2563eb'},
+    camargue:{title:'Camargue', days:4, color:'#2d6a4f'},
+    tuscany:{title:'Toscana del Vino', days:8, color:'#8b3a2a'},
+    ev:{title:'Piano Ricarica Megane', days:0, color:'#10b981'}
+  };
+
+  function currentTripId(){
+    return (typeof currentTrip !== 'undefined' && currentTrip) ? currentTrip : 'alsace';
+  }
+
+  function buildHud(){
+    if(document.getElementById('uxHud')) return;
+
+    var hud=document.createElement('div');
+    hud.id='uxHud';
+    hud.className='ux-hud';
+    hud.innerHTML =
+      '<div class="ux-hud-inner">'+
+        '<div class="ux-hud-title" id="uxHudTitle"></div>'+
+        '<button class="ux-hud-btn" id="uxTravelBtn" type="button">🚗 Viaggia</button>'+
+        '<button class="ux-hud-btn primary" id="uxTopBtn" type="button">☰</button>'+
+      '</div>'+
+      '<div class="ux-progress"><span id="uxProgressBar"></span></div>'+
+      '<div class="ux-quick" id="uxQuick"></div>';
+
+    var tab=document.getElementById('tabBar');
+    tab.insertAdjacentElement('afterend',hud);
+
+    document.getElementById('uxTravelBtn').addEventListener('click',openTravelMode);
+    document.getElementById('uxTopBtn').addEventListener('click',function(){
+      var nav=document.querySelector('#'+currentTripId()+'-trip nav, #'+currentTripId()+'-trip #toc-sticky');
+      if(nav) nav.scrollIntoView({behavior:'smooth',block:'start'});
+      else window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+
+  function getSections(id){
+    var root=document.getElementById(id+'-trip');
+    if(!root) return [];
+    if(id==='alsace' || id==='tuscany'){
+      return Array.from(root.querySelectorAll('section[id^="giorno"], section[id^="tus-giorno"]'));
+    }
+    if(id==='france'){
+      return Array.from(root.querySelectorAll('.day-card[id], article[id]'));
+    }
+    if(id==='camargue'){
+      return Array.from(root.querySelectorAll('section[id^="cam-day"]'));
+    }
+    return [];
+  }
+
+  function refreshHud(){
+    var id=currentTripId(), meta=tripMeta[id]||tripMeta.alsace;
+    var title=document.getElementById('uxHudTitle');
+    if(title) title.textContent=meta.title;
+
+    var quick=document.getElementById('uxQuick');
+    if(!quick) return;
+    quick.innerHTML='';
+
+    var links=[];
+    if(id==='alsace'){
+      links=[['Kit','#kit'],['Alloggi','#alloggi'],['Budget','#budget'],['Mappa','#mappa'],['Giorni','#giorni'],['Checklist','#checklist']];
+    } else if(id==='france'){
+      links=[['Mappa','#map-section'],['Giorni','#itinerary'],['Dati','#practical'],['Ricarica','#charging']];
+    } else if(id==='camargue'){
+      links=[['Mappa','#cam-map-section'],['Base','#cam-intro'],['G1','#cam-day1'],['G2','#cam-day2'],['G3','#cam-day3'],['G4','#cam-day4'],['Cibo','#cam-food'],['Budget','#cam-budget']];
+    } else if(id==='tuscany'){
+      links=[['Kit','#tus-kit'],['Alloggi','#tus-alloggi'],['Mappa','#tus-mappa'],['Giorni','#tus-giorno1'],['Budget','#tus-budget'],['Checklist','#tus-checklist']];
+    } else {
+      links=[['Cosa portare','#ev-trip']];
+    }
+    links.forEach(function(x){
+      var a=document.createElement('a');
+      a.href=x[1];a.textContent=x[0];
+      a.addEventListener('click',function(e){
+        var el=document.querySelector('#'+id+'-trip '+x[1]);
+        if(!el) return;
+        e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+      quick.appendChild(a);
+    });
+  }
+
+  function updateProgress(){
+    var bar=document.getElementById('uxProgressBar');
+    if(!bar) return;
+    var doc=document.documentElement;
+    var max=doc.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0 ? Math.min(100,Math.max(0,window.scrollY/max*100))+'%' : '0%');
+  }
+
+  function addProgressiveDisclosure(){
+    var root=document.getElementById(currentTripId()+'-trip');
+    if(!root) return;
+
+    root.querySelectorAll('.day-card').forEach(function(card){
+      var body=card.querySelector('.day-body');
+      var head=card.querySelector('.day-header');
+      if(!body || !head || card.dataset.uxEnhanced) return;
+      card.dataset.uxEnhanced='1';
+
+      /* Existing day cards already have their own click handlers.
+         We add only a small explicit affordance for mobile. */
+      if(window.innerWidth<=760){
+        var toggle=document.createElement('button');
+        toggle.type='button';
+        toggle.className='ux-detail-toggle';
+        toggle.innerHTML='<span>Dettagli completi</span><span>⌄</span>';
+        toggle.addEventListener('click',function(ev){
+          ev.stopPropagation();
+          var open=!body.classList.contains('ux-collapsed-by-ux');
+          if(open){
+            body.classList.add('ux-collapsed-by-ux');
+            toggle.classList.remove('open');
+          }else{
+            body.classList.remove('ux-collapsed-by-ux');
+            toggle.classList.add('open');
+          }
+        });
+        /* Keep the current open/closed state: open cards remain open. */
+        if(!card.classList.contains('open')){
+          body.classList.add('ux-collapsed-by-ux');
+        }else{
+          toggle.classList.add('open');
+        }
+        body.parentNode.insertBefore(toggle,body);
+      }
+    });
+  }
+
+  function addChicche(){
+    var root=document.getElementById(currentTripId()+'-trip');
+    if(!root) return;
+    var candidates=Array.from(root.querySelectorAll('.alert, .insider-tip, .tip-box'));
+    candidates.forEach(function(el){
+      if(el.dataset.uxChicca || !/chicca/i.test(el.textContent)) return;
+      el.dataset.uxChicca='1';
+      el.classList.add('ux-chicca');
+    });
+  }
+
+  function openTravelMode(){
+    var old=document.getElementById('uxTravelPanel');
+    if(old) old.remove();
+
+    var id=currentTripId(), meta=tripMeta[id]||tripMeta.alsace;
+    var panel=document.createElement('div');
+    panel.id='uxTravelPanel';
+    panel.className='ux-travel-panel open';
+
+    var sections=getSections(id);
+    var first=sections[0];
+    var firstTitle=first ? (first.querySelector('h2,h3')||{}).textContent : meta.title;
+    if(!firstTitle) firstTitle=meta.title;
+
+    panel.innerHTML=
+      '<div class="ux-travel-top"><h2>🚗 Modalità viaggio</h2><button class="ux-close" aria-label="Chiudi">×</button></div>'+
+      '<div class="ux-travel-body">'+
+        '<div class="ux-live-card">'+
+          '<h3>'+escapeHtml(firstTitle.replace(/\\s+/g,' ').trim())+'</h3>'+
+          '<div class="ux-live-meta">'+
+            '<span class="ux-pill">📱 Mobile first</span>'+
+            (meta.days?'<span class="ux-pill">📅 '+meta.days+' giorni</span>':'')+
+            '<span class="ux-pill">⚡ EV ready</span>'+
+          '</div>'+
+          '<p>Questa modalità mette davanti solo le informazioni operative. Il dettaglio completo resta nel road-book.</p>'+
+          '<div class="ux-live-actions">'+
+            '<button class="go" id="uxNextDay">▶ Prima tappa</button>'+
+            '<button id="uxCloseTravel">← Road-book</button>'+
+          '</div>'+
+        '</div>'+
+        '<div id="uxLiveDays"></div>'+
+      '</div>';
+
+    document.body.appendChild(panel);
+    panel.querySelector('.ux-close').onclick=closeTravelMode;
+    panel.querySelector('#uxCloseTravel').onclick=closeTravelMode;
+    panel.querySelector('#uxNextDay').onclick=function(){
+      closeTravelMode();
+      if(first) first.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+
+    var holder=panel.querySelector('#uxLiveDays');
+    sections.slice(0,12).forEach(function(sec,i){
+      var h=sec.querySelector('h2,h3');
+      var route=sec.querySelector('.day-route');
+      if(!h) return;
+      var card=document.createElement('div');
+      card.className='ux-live-card';
+      card.innerHTML=
+        '<h3>'+(i+1)+'. '+escapeHtml(h.textContent.replace(/\\s+/g,' ').trim())+'</h3>'+
+        (route?'<p><strong>'+escapeHtml(route.textContent.replace(/\\s+/g,' ').trim())+'</strong></p>':'')+
+        '<div class="ux-live-actions"><button class="go">Apri giornata</button></div>';
+      card.querySelector('button').onclick=function(){
+        closeTravelMode();
+        sec.scrollIntoView({behavior:'smooth',block:'start'});
+        setTimeout(function(){
+          var dayCard=sec.querySelector('.day-card');
+          if(dayCard && !dayCard.classList.contains('open')){
+            var head=dayCard.querySelector('.day-header');
+            if(head) head.click();
+          }
+        },250);
+      };
+      holder.appendChild(card);
+    });
+  }
+
+  function closeTravelMode(){
+    var p=document.getElementById('uxTravelPanel');
+    if(p) p.remove();
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g,function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  var oldSwitch=window.switchTrip;
+  window.switchTrip=function(id){
+    if(typeof oldSwitch==='function') oldSwitch(id);
+    setTimeout(function(){
+      refreshHud();
+      if(window.innerWidth<=760) addProgressiveDisclosure();
+      addChicche();
+      updateProgress();
+    },180);
+  };
+
+  window.addEventListener('DOMContentLoaded',function(){
+    buildHud();
+    refreshHud();
+    setTimeout(function(){
+      if(window.innerWidth<=760) addProgressiveDisclosure();
+      addChicche();
+      updateProgress();
+    },300);
+  });
+  window.addEventListener('scroll',updateProgress,{passive:true});
+  window.addEventListener('resize',function(){
+    refreshHud();
+  });
+})();
 </script>
 
 </body>
